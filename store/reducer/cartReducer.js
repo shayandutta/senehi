@@ -9,6 +9,7 @@ export const cartReducer = createSlice({
     initialState,
     reducers: {
         addIntoCart: (state, action) => {
+            state.products = (state.products || []).filter(Boolean)
             const payload = action.payload
             const existingProduct = state.products.findIndex(
                 (product) => product.productId === payload.productId && product.variantId === payload.variantId

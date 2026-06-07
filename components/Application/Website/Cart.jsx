@@ -9,7 +9,6 @@ import {
     SheetTrigger,
 } from "@/components/ui/sheet"
 import { useDispatch, useSelector } from "react-redux";
-import Image from "next/image";
 import imgPlaceholder from '@/public/assets/images/img-placeholder.webp'
 import { removeFromCart } from "@/store/reducer/cartReducer";
 import Link from "next/link";
@@ -28,7 +27,7 @@ const Cart = () => {
 
 
     useEffect(() => {
-        const cartProducts = cart.products
+        const cartProducts = (cart.products || []).filter(Boolean)
 
         const totalAmount = cartProducts.reduce((sum, product) => sum + (product.sellingPrice * product.qty), 0)
 
@@ -61,10 +60,10 @@ const Cart = () => {
                             Your Cart Is Empty.
                         </div>}
 
-                        {cart.products?.map(product => (
+                        {cart.products?.filter(Boolean).map(product => (
                             <div key={product.variantId} className="flex justify-between items-center gap-5 mb-4 border-b pb-4">
                                 <div className="flex gap-5 items-center">
-                                    <Image src={product?.media || imgPlaceholder.src} height={100} width={100} alt={product.name} className="w-20 h-20 rounded border" />
+                                    <img src={product?.media || imgPlaceholder.src} height={100} width={100} alt={product.name} className="w-20 h-20 rounded border object-cover" />
 
                                     <div >
                                         <h4 className="text-lg mb-1">{product.name}</h4>

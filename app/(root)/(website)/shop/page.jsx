@@ -1,16 +1,13 @@
 'use client'
 import Filter from '@/components/Application/Website/Filter'
 import Sorting from '@/components/Application/Website/Sorting'
-import WebsiteBreadcrumb from '@/components/Application/Website/WebsiteBreadcrumb'
-import { WEBSITE_SHOP } from '@/routes/WebsiteRoute'
+import { WEBSITE_SHOP, WEBSITE_HOME } from '@/routes/WebsiteRoute'
 import React, { useState } from 'react'
 import {
     Sheet,
     SheetContent,
-    SheetDescription,
     SheetHeader,
     SheetTitle,
-    SheetTrigger,
 } from "@/components/ui/sheet"
 import useWindowSize from '@/hooks/useWindowSize'
 import axios from 'axios'
@@ -18,57 +15,83 @@ import { useSearchParams } from 'next/navigation'
 import { useInfiniteQuery } from '@tanstack/react-query'
 import ProductBox from '@/components/Application/Website/ProductBox'
 import ButtonLoading from '@/components/Application/ButtonLoading'
-const breadcrumb = {
-    title: 'Shop',
-    links: [
-        { label: 'Shop', href: WEBSITE_SHOP }
-    ]
-}
+import { SlidersHorizontal } from 'lucide-react'
+import Link from 'next/link'
+
 const Shop = () => {
     const searchParams = useSearchParams().toString()
-    const [limit, setLimit] = useState(9)
+    const [limit] = useState(12)
     const [sorting, setSorting] = useState('default_sorting')
     const [isMobileFilter, setIsMobileFilter] = useState(false)
     const windowSize = useWindowSize()
 
-
     const fetchProduct = async (pageParam) => {
-        const { data: getProduct } = await axios.get(`/api/shop?page=${pageParam}&limit=${limit}&sort=${sorting}&${searchParams}`)
-
-        if (!getProduct.success) {
-            return
-        }
-
-        return getProduct.data
+        const { data } = await axios.get(`/api/shop?page=${pageParam}&limit=${limit}&sort=${sorting}&${searchParams}`)
+        if (!data.success) return { products: [], nextPage: null }
+        return data.data
     }
 
     const { error, data, isFetching, fetchNextPage, hasNextPage } = useInfiniteQuery({
         queryKey: ['products', limit, sorting, searchParams],
         queryFn: async ({ pageParam }) => await fetchProduct(pageParam),
         initialPageParam: 0,
-        getNextPageParam: (lastPage) => {
-            return lastPage.nextPage
-        }
+        getNextPageParam: (lastPage) => lastPage?.nextPage ?? undefined
     })
 
+    const allProducts = data?.pages.flatMap(p => p.products || []) || []
 
     return (
-        <div >
-            <WebsiteBreadcrumb props={breadcrumb} />
-            <section className='lg:flex lg:px-32 px-4 my-20'>
-                {windowSize.width > 1024 ?
+        <div className='min-h-screen bg-[#fdf8f5]'>
+            {/* Breadcrumb */}
+            <div className='bg-white border-b'>
+                <div className='lg:px-32 px-4 py-4 flex items-center gap-2 text-sm text-gray-500'>
+                    <Link href={WEBSITE_HOME} className='hover:text-primary'>Home</Link>
+                    <span>/</span>
+                    <span className='text-gray-800 font-medium'>Shop</span>
+                </div>
+            </div>
 
-                    <div className='w-72 me-4'>
-                        <div className='sticky top-0 bg-gray-50 p-4 rounded'>
-                            <Filter />
-                        </div>
+            <div className='lg:px-32 px-4 py-8'>
+                {/* Header row */}
+                <div className='flex justify-between items-center mb-6'>
+                    <div>
+                        <h1 className='text-2xl font-light'>
+                            Our <span className='font-semibold'>Collection</span>
+                        </h1>
+                        <p className='text-sm text-gray-500 mt-1'>
+                            {allProducts.length} products found
+                        </p>
                     </div>
-                    :
+                    <div className='flex items-center gap-3'>
+                        {windowSize.width < 1024 && (
+                            <button
+                                onClick={() => setIsMobileFilter(true)}
+                                className='flex items-center gap-2 border border-gray-300 rounded-lg px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors'
+                            >
+                                <SlidersHorizontal size={16} />
+                                Filter
+                            </button>
+                        )}
+                        <Sorting sorting={sorting} setSorting={setSorting} />
+                    </div>
+                </div>
 
+                <div className='lg:flex gap-8'>
+                    {/* Desktop Filter Sidebar */}
+                    {windowSize.width >= 1024 && (
+                        <div className='w-64 shrink-0'>
+                            <div className='sticky top-24 bg-white rounded-xl border border-gray-100 p-5 shadow-sm'>
+                                <h3 className='font-semibold text-sm uppercase tracking-wider text-gray-700 mb-4'>Filter</h3>
+                                <Filter />
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Mobile Filter Sheet */}
                     <Sheet open={isMobileFilter} onOpenChange={() => setIsMobileFilter(false)}>
-                        <SheetContent side='left' className="block">
-                            <SheetHeader className="border-b">
-                                <SheetTitle>Filter </SheetTitle>
+                        <SheetContent side='left'>
+                            <SheetHeader className='border-b pb-3'>
+                                <SheetTitle>Filter</SheetTitle>
                             </SheetHeader>
                             <div className='p-4 overflow-auto h-[calc(100vh-80px)]'>
                                 <Filter />
@@ -76,46 +99,36 @@ const Shop = () => {
                         </SheetContent>
                     </Sheet>
 
-                }
-
-
-                <div className='lg:w-[calc(100%-18rem)]'>
-                    <Sorting
-                        limit={limit}
-                        setLimit={setLimit}
-                        sorting={sorting}
-                        setSorting={setSorting}
-                        mobileFilterOpen={isMobileFilter}
-                        setMobileFilterOpen={setIsMobileFilter}
-                    />
-
-                    {isFetching && <div className='p-3 font-semibold text-center'>Loading...</div>}
-                    {error && <div className='p-3 font-semibold text-center'>{error.message}</div>}
-
-                    <div className='grid lg:grid-cols-3 grid-cols-2 lg:gap-10 gap-5 mt-10'>
-                        {data && data.pages.map(page => (
-                            page.products.map(product => (
+                    {/* Products */}
+                    <div className='flex-1'>
+                        {error && (
+                            <div className='text-center py-20 text-red-500 text-sm'>{error.message}</div>
+                        )}
+                        {!isFetching && allProducts.length === 0 && (
+                            <div className='text-center py-20'>
+                                <p className='text-gray-400 text-lg'>No products found.</p>
+                                <Link href={WEBSITE_SHOP} className='text-primary text-sm underline mt-2 inline-block'>Clear filters</Link>
+                            </div>
+                        )}
+                        <div className='grid xl:grid-cols-4 lg:grid-cols-3 sm:grid-cols-3 grid-cols-2 gap-4'>
+                            {allProducts.map(product => (
                                 <ProductBox key={product._id} product={product} />
-                            ))
-                        ))}
+                            ))}
+                        </div>
+                        {hasNextPage && (
+                            <div className='flex justify-center mt-10'>
+                                <ButtonLoading
+                                    type='button'
+                                    loading={isFetching}
+                                    onClick={() => fetchNextPage()}
+                                    text='Load More'
+                                    className='px-10 rounded-full border border-primary text-primary bg-transparent hover:bg-primary hover:text-white transition-colors'
+                                />
+                            </div>
+                        )}
                     </div>
-
-                    {/* load more button  */}
-
-                    <div className='flex justify-center mt-10'>
-                        {hasNextPage ?
-                            <ButtonLoading type="button" loading={isFetching} text="Load More" onClick={fetchNextPage} />
-                            :
-                            <>
-                                {!isFetching && <span>No more data to load.</span>}
-                            </>
-                        }
-                    </div>
-
                 </div>
-
-
-            </section>
+            </div>
         </div>
     )
 }

@@ -1,71 +1,102 @@
 'use client'
 import React from 'react'
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import Slider from "react-slick";
+import "slick-carousel/slick/slick.css"
+import "slick-carousel/slick/slick-theme.css"
+import Slider from "react-slick"
+import Link from 'next/link'
+import { WEBSITE_SHOP } from '@/routes/WebsiteRoute'
+import { LuChevronLeft, LuChevronRight } from 'react-icons/lu'
 
-import slider1 from '@/public/assets/images/slider-1.png'
-import slider2 from '@/public/assets/images/slider-2.png'
-import slider3 from '@/public/assets/images/slider-3.png'
-import slider4 from '@/public/assets/images/slider-4.png'
-import Image from 'next/image';
-import { LuChevronRight } from "react-icons/lu";
-import { LuChevronLeft } from "react-icons/lu";
+const slides = [
+    {
+        img: 'https://picsum.photos/seed/slide-1/1400/700.jpg',
+        tag: 'Celebrate Your Style',
+        title: 'Bright Looks for\nSpecial Moments',
+        cta: 'Shop Now',
+        href: WEBSITE_SHOP,
+    },
+    {
+        img: 'https://picsum.photos/seed/slide-2/1400/700.jpg',
+        tag: 'New Arrivals 2026',
+        title: 'Discover Heritage\nWeaves',
+        cta: 'Explore Now',
+        href: `${WEBSITE_SHOP}?category=sarees`,
+    },
+    {
+        img: 'https://picsum.photos/seed/slide-3/1400/700.jpg',
+        tag: 'Festive Season Special',
+        title: 'Bridal Collection\n2026',
+        cta: 'View Collection',
+        href: `${WEBSITE_SHOP}?category=bridal-sarees`,
+    },
+    {
+        img: 'https://picsum.photos/seed/slide-4/1400/700.jpg',
+        tag: 'Up to 40% Off',
+        title: 'Premium Sarees at\nBest Prices',
+        cta: 'Shop Sale',
+        href: WEBSITE_SHOP,
+    },
+]
 
-
-const ArrowNext = (props) => {
-    const { onClick } = props
-    return (
-        <button onClick={onClick} type='button' className='w-14 h-14 flex justify-center items-center rounded-full absolute z-10 top-1/2 -translate-y-1/2 bg-white right-10' >
-            <LuChevronRight size={25} className='text-gray-600' />
-        </button>
-    )
-}
-const ArrowPrev = (props) => {
-    const { onClick } = props
-    return (
-        <button onClick={onClick} type='button' className='w-14 h-14 flex justify-center items-center rounded-full absolute z-10 top-1/2 -translate-y-1/2 bg-white left-10' >
-            <LuChevronLeft size={25} className='text-gray-600' />
-        </button>
-    )
-}
+const ArrowNext = ({ onClick }) => (
+    <button onClick={onClick} type='button' className='w-12 h-12 flex justify-center items-center rounded-full absolute z-10 top-1/2 -translate-y-1/2 bg-white/80 backdrop-blur-sm right-6 hover:bg-white transition-colors shadow-md'>
+        <LuChevronRight size={22} className='text-gray-700' />
+    </button>
+)
+const ArrowPrev = ({ onClick }) => (
+    <button onClick={onClick} type='button' className='w-12 h-12 flex justify-center items-center rounded-full absolute z-10 top-1/2 -translate-y-1/2 bg-white/80 backdrop-blur-sm left-6 hover:bg-white transition-colors shadow-md'>
+        <LuChevronLeft size={22} className='text-gray-700' />
+    </button>
+)
 
 const MainSlider = () => {
     const settings = {
         dots: true,
         infinite: true,
-        speed: 500,
+        speed: 800,
         autoplay: true,
+        autoplaySpeed: 5000,
         nextArrow: <ArrowNext />,
         prevArrow: <ArrowPrev />,
-
         responsive: [
-            {
-                breakpoint: 480,
-                settings: {
-                    dots: false,
-                    arrow: false,
-                    nextArrow: '',
-                    prevArrow: ''
-                }
-            }
+            { breakpoint: 480, settings: { arrows: false } }
         ]
     }
+
     return (
-        <div>
+        <div className='relative'>
             <Slider {...settings}>
-                <div>
-                    <Image src={slider1.src} width={slider1.width} height={slider1.height} alt='slider 1' />
-                </div>
-                <div>
-                    <Image src={slider2.src} width={slider2.width} height={slider2.height} alt='slider 2' />
-                </div>
-                <div>
-                    <Image src={slider3.src} width={slider3.width} height={slider3.height} alt='slider 3' />
-                </div>
-                <div>
-                    <Image src={slider4.src} width={slider4.width} height={slider4.height} alt='slider 4' />
-                </div>
+                {slides.map((slide, i) => (
+                    <div key={i} className='relative'>
+                        <div className='relative h-[420px] sm:h-[520px] lg:h-[620px] overflow-hidden'>
+                            <img
+                                src={slide.img}
+                                alt={slide.title}
+                                className='w-full h-full object-cover object-top'
+                            />
+                            {/* Gradient overlay */}
+                            <div className='absolute inset-0 bg-gradient-to-r from-black/60 via-black/20 to-transparent' />
+                            {/* Content */}
+                            <div className='absolute inset-0 flex items-end pb-16 lg:px-32 px-8'>
+                                <div className='max-w-lg'>
+                                    <p className='text-xs font-semibold tracking-[0.3em] uppercase text-amber-400 mb-3'>
+                                        {slide.tag}
+                                    </p>
+                                    <h1 className='text-3xl sm:text-5xl font-light text-white leading-tight mb-6 whitespace-pre-line'>
+                                        {slide.title.split('\n')[0]}<br />
+                                        <span className='font-bold'>{slide.title.split('\n')[1]}</span>
+                                    </h1>
+                                    <Link
+                                        href={slide.href}
+                                        className='inline-block border border-white text-white px-8 py-3 rounded-full text-sm font-medium hover:bg-white hover:text-primary transition-all duration-300'
+                                    >
+                                        {slide.cta}
+                                    </Link>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                ))}
             </Slider>
         </div>
     )
