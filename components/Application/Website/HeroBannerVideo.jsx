@@ -5,7 +5,7 @@ import { WEBSITE_SHOP } from '@/routes/WebsiteRoute'
 
 const HeroBannerVideo = () => {
     return (
-        <section className='relative w-full h-[92vh] min-h-[500px] overflow-hidden bg-black'>
+        <section className='relative w-full h-[420px] sm:h-[520px] lg:h-[620px] overflow-hidden bg-black'>
             {/* Background video — autoplay, muted, loop */}
             {/* Replace the src below with your own video URL for best results */}
             <video
@@ -68,12 +68,6 @@ const HeroBannerVideo = () => {
                 </div>
             </div>
 
-            {/* Scroll indicator */}
-            <div className='absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 animate-bounce'>
-                <div className='w-5 h-8 border-2 border-white/40 rounded-full flex items-start justify-center pt-1.5'>
-                    <div className='w-1 h-2 bg-white/60 rounded-full' />
-                </div>
-            </div>
         </section>
     )
 }
