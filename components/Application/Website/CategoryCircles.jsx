@@ -22,7 +22,7 @@ const CategoryCircles = () => {
                     Shop By <span className='font-bold'>Category</span>
                 </h2>
             </div>
-            <div className='flex justify-center gap-5 sm:gap-8 lg:gap-10 flex-wrap'>
+            <div className='flex justify-start lg:justify-center gap-5 sm:gap-6 lg:gap-8 overflow-x-auto pb-2 flex-nowrap scrollbar-hide'>
                 {categories.map((cat) => (
                     <Link
                         key={cat.slug}
@@ -33,7 +33,7 @@ const CategoryCircles = () => {
                             {/* Outer decorative ring */}
                             <div className='absolute inset-0 rounded-full border-2 border-primary/0 group-hover:border-primary/60 transition-all duration-500 scale-110 group-hover:scale-100' />
                             {/* Circle */}
-                            <div className='w-20 h-20 sm:w-28 sm:h-28 lg:w-32 lg:h-32 rounded-full overflow-hidden border-4 border-white shadow-lg group-hover:shadow-xl group-hover:scale-105 transition-all duration-400 ring-2 ring-primary/20 group-hover:ring-primary/50'>
+                            <div className='w-20 h-20 sm:w-24 sm:h-24 lg:w-24 lg:h-24 rounded-full overflow-hidden border-4 border-white shadow-lg group-hover:shadow-xl group-hover:scale-105 transition-all duration-400 ring-2 ring-primary/20 group-hover:ring-primary/50'>
                                 <img
                                     src={cat.img}
                                     alt={cat.name}
