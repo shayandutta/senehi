@@ -1,4 +1,4 @@
-import MainSlider from '@/components/Application/Website/MainSlider'
+import HeroBannerVideo from '@/components/Application/Website/HeroBannerVideo'
 import MarqueeBar from '@/components/Application/Website/MarqueeBar'
 import CategoryCircles from '@/components/Application/Website/CategoryCircles'
 import FeaturedProduct from '@/components/Application/Website/FeaturedProduct'
@@ -17,10 +17,8 @@ import { TbCreditCard } from 'react-icons/tb'
 const Home = () => {
     return (
         <>
-            {/* Hero Slider */}
-            <section>
-                <MainSlider />
-            </section>
+            {/* Hero Video Banner */}
+            <HeroBannerVideo />
 
             {/* Announcement Marquee */}
             <MarqueeBar />

@@ -1,12 +1,8 @@
-'use client'
-import React, { useState } from 'react'
-import { FaPlay } from 'react-icons/fa'
+import React from 'react'
 import Link from 'next/link'
 import { WEBSITE_SHOP } from '@/routes/WebsiteRoute'
 
 const VideoSection = () => {
-    const [playing, setPlaying] = useState(false)
-
     return (
         <section className='lg:px-32 px-4 py-16 bg-[#fdf8f5]'>
             <div className='text-center mb-10'>
@@ -20,38 +16,15 @@ const VideoSection = () => {
             </div>
 
             <div className='grid lg:grid-cols-2 gap-8 items-center'>
-                {/* Video embed */}
+                {/* Video — autoplays muted on load */}
                 <div className='relative rounded-2xl overflow-hidden shadow-2xl aspect-video bg-black'>
-                    {playing ? (
-                        <iframe
-                            className='w-full h-full'
-                            src='https://www.youtube.com/embed/7vHMbHiKBKg?autoplay=1&rel=0'
-                            title='Saree Weaving Process'
-                            allow='autoplay; encrypted-media'
-                            allowFullScreen
-                        />
-                    ) : (
-                        <>
-                            <img
-                                src='https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=800&q=80'
-                                alt='Saree crafting video thumbnail'
-                                className='w-full h-full object-cover'
-                            />
-                            <div className='absolute inset-0 bg-black/40 flex items-center justify-center'>
-                                <button
-                                    onClick={() => setPlaying(true)}
-                                    className='w-20 h-20 bg-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-transform duration-300 group'
-                                    aria-label='Play video'
-                                >
-                                    <FaPlay size={24} className='text-primary ml-1 group-hover:scale-110 transition-transform' />
-                                </button>
-                            </div>
-                            <div className='absolute bottom-4 left-4 text-white'>
-                                <p className='text-xs font-semibold tracking-wide opacity-80'>PLAY VIDEO</p>
-                                <p className='text-lg font-bold'>The Art of Weaving</p>
-                            </div>
-                        </>
-                    )}
+                    <iframe
+                        className='w-full h-full'
+                        src='https://www.youtube.com/embed/oHXCUfYkxqM?autoplay=1&mute=1&loop=1&playlist=oHXCUfYkxqM&rel=0&modestbranding=1&showinfo=0'
+                        title='Saree Weaving — The Art of Indian Textiles'
+                        allow='autoplay; encrypted-media; fullscreen'
+                        allowFullScreen
+                    />
                 </div>
 
                 {/* Content */}

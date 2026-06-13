@@ -2,12 +2,12 @@ import React from 'react'
 import { FaInstagram } from 'react-icons/fa'
 
 const posts = [
-    { id: 1, img: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=400&q=80', alt: 'Saree look 1' },
-    { id: 2, img: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400&q=80', alt: 'Saree look 2' },
-    { id: 3, img: 'https://images.unsplash.com/photo-1620189507195-68309c04c4d0?w=400&q=80', alt: 'Saree look 3' },
-    { id: 4, img: 'https://images.unsplash.com/photo-1617307932691-67e9f9acbc1b?w=400&q=80', alt: 'Saree look 4' },
-    { id: 5, img: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&q=80', alt: 'Saree look 5' },
-    { id: 6, img: 'https://images.unsplash.com/photo-1594938298603-c8148c4b4503?w=400&q=80', alt: 'Saree look 6' },
+    { id: 1, img: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=400&h=400&fit=crop&q=80', alt: 'Saree look 1' },
+    { id: 2, img: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400&h=400&fit=crop&q=80', alt: 'Saree look 2' },
+    { id: 3, img: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=400&h=400&fit=crop&q=80', alt: 'Saree look 3' },
+    { id: 4, img: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&h=400&fit=crop&q=80', alt: 'Saree look 4' },
+    { id: 5, img: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=400&h=400&fit=crop&q=80', alt: 'Saree look 5' },
+    { id: 6, img: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=400&h=400&fit=crop&q=80', alt: 'Saree look 6' },
 ]
 
 const InstagramSection = () => {
