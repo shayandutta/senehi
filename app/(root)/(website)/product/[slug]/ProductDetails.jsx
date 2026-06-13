@@ -3,20 +3,24 @@
 import { WEBSITE_CART, WEBSITE_CHECKOUT, WEBSITE_PRODUCT_DETAILS, WEBSITE_SHOP } from "@/routes/WebsiteRoute"
 import Image from "next/image"
 import Link from "next/link"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { decode } from "entities"
 import { HiMinus, HiPlus } from "react-icons/hi2"
 import ButtonLoading from "@/components/Application/ButtonLoading"
 import { useDispatch, useSelector } from "react-redux"
 import { useRouter } from "next/navigation"
 import { addIntoCart } from "@/store/reducer/cartReducer"
+import { toggleWishlist } from "@/store/reducer/wishlistReducer"
 import { showToast } from "@/lib/showToast"
 import { Button } from "@/components/ui/button"
 import loadingSvg from '@/public/assets/images/loading.svg'
 import ProductReveiw from "@/components/Application/Website/ProductReveiw"
+import ProductBox from "@/components/Application/Website/ProductBox"
 import { IoStar } from "react-icons/io5"
-import { FaTruck, FaTag, FaShippingFast } from "react-icons/fa"
-import { MdOutlineVerified } from "react-icons/md"
+import { FaTruck, FaTag, FaShippingFast, FaHeart, FaExchangeAlt } from "react-icons/fa"
+import { FiHeart, FiShare2 } from "react-icons/fi"
+import { MdOutlineVerified, MdLocalShipping, MdSecurity } from "react-icons/md"
+import { RiExchangeLine } from "react-icons/ri"
 import {
     Accordion,
     AccordionContent,
@@ -24,15 +28,26 @@ import {
     AccordionTrigger,
 } from "@/components/ui/accordion"
 
+const RECENTLY_VIEWED_KEY = 'recently_viewed_products'
+const MAX_RECENTLY_VIEWED = 6
+
 const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
     const dispatch = useDispatch()
     const cartStore = useSelector(store => store.cartStore)
+    const wishlistItems = useSelector(store => store.wishlistStore?.items || [])
+    const isWishlisted = wishlistItems.includes(product._id)
     const router = useRouter()
 
     const [activeThumb, setActiveThumb] = useState()
     const [qty, setQty] = useState(1)
     const [isAddedIntoCart, setIsAddedIntoCart] = useState(false)
     const [isProductLoading, setIsProductLoading] = useState(false)
+    const [recentlyViewed, setRecentlyViewed] = useState([])
+
+    // Zoom state
+    const [zoom, setZoom] = useState(false)
+    const [zoomPos, setZoomPos] = useState({ x: 50, y: 50 })
+    const imgRef = useRef(null)
 
     useEffect(() => {
         setActiveThumb(variant?.media[0]?.secure_url)
@@ -45,6 +60,33 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
         }
         setIsProductLoading(false)
     }, [variant])
+
+    // Track recently viewed
+    useEffect(() => {
+        if (!product) return
+        const stored = JSON.parse(localStorage.getItem(RECENTLY_VIEWED_KEY) || '[]')
+        const current = {
+            _id: product._id,
+            name: product.name,
+            slug: product.slug,
+            sellingPrice: variant.sellingPrice,
+            mrp: variant.mrp,
+            discountPercentage: variant.discountPercentage,
+            media: variant.media,
+        }
+        const filtered = stored.filter(p => p._id !== product._id)
+        const updated = [current, ...filtered].slice(0, MAX_RECENTLY_VIEWED)
+        localStorage.setItem(RECENTLY_VIEWED_KEY, JSON.stringify(updated))
+        setRecentlyViewed(filtered.slice(0, 4))
+    }, [product._id])
+
+    const handleMouseMove = (e) => {
+        if (!imgRef.current) return
+        const rect = imgRef.current.getBoundingClientRect()
+        const x = ((e.clientX - rect.left) / rect.width) * 100
+        const y = ((e.clientY - rect.top) / rect.height) * 100
+        setZoomPos({ x, y })
+    }
 
     const handleAddToCart = () => {
         dispatch(addIntoCart({
@@ -77,6 +119,11 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
             qty,
         }))
         router.push(WEBSITE_CHECKOUT)
+    }
+
+    const handleWishlist = () => {
+        dispatch(toggleWishlist(product._id))
+        showToast('success', isWishlisted ? 'Removed from wishlist.' : 'Added to wishlist!')
     }
 
     const fmt = (n) => n.toLocaleString('en-IN', { style: 'currency', currency: 'INR' })
@@ -118,62 +165,106 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
                         ))}
                     </div>
                     <div className="xl:order-last xl:flex-1 xl:mb-0 mb-4">
-                        <div className="rounded-xl overflow-hidden border border-gray-100">
+                        <div
+                            ref={imgRef}
+                            className="rounded-xl overflow-hidden border border-gray-100 cursor-crosshair relative"
+                            onMouseEnter={() => setZoom(true)}
+                            onMouseLeave={() => setZoom(false)}
+                            onMouseMove={handleMouseMove}
+                            style={{ position: 'relative' }}
+                        >
                             <img
                                 src={activeThumb || '/assets/images/img-placeholder.webp'}
                                 alt={product.name}
                                 className="w-full max-h-[600px] object-cover object-top"
+                                style={zoom ? {
+                                    transform: 'scale(2)',
+                                    transformOrigin: `${zoomPos.x}% ${zoomPos.y}%`,
+                                    transition: 'transform 0.1s ease'
+                                } : {
+                                    transform: 'scale(1)',
+                                    transition: 'transform 0.2s ease'
+                                }}
                             />
+                            {!zoom && (
+                                <div className="absolute bottom-3 right-3 bg-black/50 text-white text-[10px] px-2 py-1 rounded-full font-medium">
+                                    Hover to zoom
+                                </div>
+                            )}
                         </div>
                     </div>
                 </div>
 
                 {/* Product Info */}
                 <div className="md:w-1/2 md:mt-0 mt-6">
-                    <div className="flex items-center gap-2 mb-2">
-                        <span className="bg-primary/10 text-primary text-xs font-semibold px-3 py-1 rounded-full">
-                            In Stock
+                    {/* Badges row */}
+                    <div className="flex items-center gap-2 mb-3 flex-wrap">
+                        <span className="bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-full">
+                            ✓ In Stock
+                        </span>
+                        <span className="bg-amber-100 text-amber-700 text-xs font-bold px-3 py-1 rounded-full">
+                            ⭐ Top Rated
+                        </span>
+                        <span className="bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full">
+                            🏆 Bestseller
                         </span>
                         <span className="text-xs text-gray-400">SKU: {variant?.sku || 'N/A'}</span>
                     </div>
 
-                    <h1 className="text-2xl sm:text-3xl font-semibold text-gray-900 mb-3">{product.name}</h1>
+                    <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">{product.name}</h1>
 
-                    {/* Rating */}
-                    <div className="flex items-center gap-2 mb-4">
+                    {/* Rating row */}
+                    <div className="flex items-center gap-3 mb-4 flex-wrap">
                         <div className="flex items-center gap-0.5">
                             {Array.from({ length: 5 }).map((_, i) => (
-                                <IoStar key={i} size={16} className="text-amber-400" />
+                                <IoStar key={i} size={18} className="text-amber-400" />
                             ))}
                         </div>
-                        <span className="text-sm text-gray-500">({reviewCount} Reviews)</span>
-                        <span className="text-sm text-green-600 font-medium flex items-center gap-1">
+                        <span className="text-sm text-gray-600 font-semibold">4.8</span>
+                        <span className="text-sm text-gray-400">({reviewCount} Reviews)</span>
+                        <span className="text-sm text-green-600 font-semibold flex items-center gap-1">
                             <MdOutlineVerified size={16} /> Verified Product
                         </span>
                     </div>
 
                     {/* Price */}
-                    <div className="flex items-baseline gap-3 mb-4 pb-4 border-b">
-                        <span className="text-3xl font-bold text-gray-900">{fmt(variant.sellingPrice)}</span>
+                    <div className="flex items-baseline gap-3 mb-5 pb-5 border-b">
+                        <span className="text-4xl font-black text-gray-900">{fmt(variant.sellingPrice)}</span>
                         <span className="text-lg line-through text-gray-400">{fmt(variant.mrp)}</span>
-                        <span className="bg-red-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">
+                        <span className="bg-red-500 text-white text-sm font-black px-3 py-1 rounded-full">
                             -{variant.discountPercentage}% OFF
                         </span>
                     </div>
 
-                    {/* Trust Badges */}
-                    <div className="space-y-2 mb-5">
-                        <div className="flex items-center gap-2 text-sm text-gray-600">
-                            <FaTruck size={14} className="text-primary" />
-                            <span>Estimate delivery time: <strong>3-5 days International</strong></span>
+                    {/* Trust badges row */}
+                    <div className="grid grid-cols-2 gap-3 mb-5">
+                        <div className="flex items-center gap-2 bg-gray-50 rounded-lg p-2.5">
+                            <MdLocalShipping size={18} className="text-primary shrink-0" />
+                            <div>
+                                <p className="text-xs font-bold text-gray-800">Free Shipping</p>
+                                <p className="text-[10px] text-gray-400">Orders above ₹999</p>
+                            </div>
                         </div>
-                        <div className="flex items-center gap-2 text-sm text-gray-600">
-                            <FaTag size={14} className="text-primary" />
-                            <span>Use code <strong className="text-primary">WELCOME10</strong> for 10% off on your first order</span>
+                        <div className="flex items-center gap-2 bg-gray-50 rounded-lg p-2.5">
+                            <RiExchangeLine size={18} className="text-primary shrink-0" />
+                            <div>
+                                <p className="text-xs font-bold text-gray-800">7-Day Exchange</p>
+                                <p className="text-[10px] text-gray-400">Damaged/wrong only</p>
+                            </div>
                         </div>
-                        <div className="flex items-center gap-2 text-sm text-gray-600">
-                            <FaShippingFast size={14} className="text-primary" />
-                            <span>Free shipping &amp; returns: On all orders over ₹999</span>
+                        <div className="flex items-center gap-2 bg-gray-50 rounded-lg p-2.5">
+                            <FaTag size={14} className="text-primary shrink-0" />
+                            <div>
+                                <p className="text-xs font-bold text-gray-800">Code: WELCOME10</p>
+                                <p className="text-[10px] text-gray-400">10% off first order</p>
+                            </div>
+                        </div>
+                        <div className="flex items-center gap-2 bg-gray-50 rounded-lg p-2.5">
+                            <MdSecurity size={18} className="text-primary shrink-0" />
+                            <div>
+                                <p className="text-xs font-bold text-gray-800">Secure Payment</p>
+                                <p className="text-[10px] text-gray-400">100% safe checkout</p>
+                            </div>
                         </div>
                     </div>
 
@@ -182,7 +273,7 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
 
                     {/* Color */}
                     <div className="mb-4">
-                        <p className="text-sm font-semibold mb-2">Color: <span className="font-normal text-gray-600">{variant?.color}</span></p>
+                        <p className="text-sm font-bold mb-2">Color: <span className="font-normal text-gray-600">{variant?.color}</span></p>
                         <div className="flex flex-wrap gap-2">
                             {colors.map(color => (
                                 <Link
@@ -199,7 +290,7 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
 
                     {/* Size */}
                     <div className="mb-5">
-                        <p className="text-sm font-semibold mb-2">Size: <span className="font-normal text-gray-600">{variant?.size}</span></p>
+                        <p className="text-sm font-bold mb-2">Size: <span className="font-normal text-gray-600">{variant?.size}</span></p>
                         <div className="flex flex-wrap gap-2">
                             {sizes.map(size => (
                                 <Link
@@ -216,12 +307,12 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
 
                     {/* Qty */}
                     <div className="mb-5">
-                        <p className="text-sm font-semibold mb-2">Quantity</p>
+                        <p className="text-sm font-bold mb-2">Quantity</p>
                         <div className="flex items-center h-11 border border-gray-300 rounded-full w-fit">
                             <button type="button" className="h-full w-11 flex justify-center items-center hover:text-primary" onClick={() => setQty(q => Math.max(1, q - 1))}>
                                 <HiMinus size={14} />
                             </button>
-                            <input type="text" value={qty} readOnly className="w-12 text-center border-none outline-none text-sm font-semibold" />
+                            <input type="text" value={qty} readOnly className="w-12 text-center border-none outline-none text-sm font-bold" />
                             <button type="button" className="h-full w-11 flex justify-center items-center hover:text-primary" onClick={() => setQty(q => q + 1)}>
                                 <HiPlus size={14} />
                             </button>
@@ -229,22 +320,38 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
                     </div>
 
                     {/* CTA Buttons */}
-                    <div className="space-y-3 mb-5">
+                    <div className="space-y-3 mb-4">
                         {!isAddedIntoCart ? (
                             <ButtonLoading
                                 type="button"
                                 text="Add To Cart"
-                                className="w-full rounded-full py-6 text-base cursor-pointer border-2 border-primary bg-transparent text-primary hover:bg-primary hover:text-white"
+                                className="w-full rounded-full py-6 text-base cursor-pointer border-2 border-primary bg-transparent text-primary hover:bg-primary hover:text-white font-bold"
                                 onClick={handleAddToCart}
                             />
                         ) : (
-                            <Button className="w-full rounded-full py-6 text-base" type="button" asChild>
+                            <Button className="w-full rounded-full py-6 text-base font-bold" type="button" asChild>
                                 <Link href={WEBSITE_CART}>Go To Cart</Link>
                             </Button>
                         )}
-                        <Button className="w-full rounded-full py-6 text-base bg-primary hover:bg-primary/90 cursor-pointer" type="button" onClick={handleBuyNow}>
+                        <Button className="w-full rounded-full py-6 text-base bg-primary hover:bg-primary/90 cursor-pointer font-bold" type="button" onClick={handleBuyNow}>
                             Buy It Now
                         </Button>
+                    </div>
+
+                    {/* Wishlist + Share row */}
+                    <div className="flex items-center gap-3 mb-5">
+                        <button
+                            type="button"
+                            onClick={handleWishlist}
+                            className={`flex items-center gap-2 px-5 py-2.5 rounded-full border-2 text-sm font-semibold transition-all ${isWishlisted ? 'border-primary bg-primary/10 text-primary' : 'border-gray-300 text-gray-600 hover:border-primary hover:text-primary'}`}
+                        >
+                            {isWishlisted ? <FaHeart size={14} className="text-primary" /> : <FiHeart size={14} />}
+                            {isWishlisted ? 'Wishlisted' : 'Add to Wishlist'}
+                        </button>
+                        <button type="button" className="flex items-center gap-2 px-5 py-2.5 rounded-full border-2 border-gray-300 text-sm font-semibold text-gray-600 hover:border-primary hover:text-primary transition-all">
+                            <FiShare2 size={14} />
+                            Share
+                        </button>
                     </div>
 
                     <p className="text-xs text-gray-400 text-center mb-6">I agree with <Link href="/terms-and-conditions" className="underline hover:text-primary">Terms &amp; Conditions</Link></p>
@@ -252,36 +359,67 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
                     {/* Accordion */}
                     <Accordion type="multiple" defaultValue={['desc']}>
                         <AccordionItem value="desc">
-                            <AccordionTrigger className="text-sm font-semibold hover:no-underline">Description</AccordionTrigger>
+                            <AccordionTrigger className="text-sm font-bold hover:no-underline">Description</AccordionTrigger>
                             <AccordionContent>
                                 <div className="text-sm text-gray-600 leading-relaxed" dangerouslySetInnerHTML={{ __html: decode(product.description) }} />
                             </AccordionContent>
                         </AccordionItem>
                         <AccordionItem value="shipping">
-                            <AccordionTrigger className="text-sm font-semibold hover:no-underline">Shipping and Returns</AccordionTrigger>
+                            <AccordionTrigger className="text-sm font-bold hover:no-underline">Shipping Information</AccordionTrigger>
                             <AccordionContent>
                                 <ul className="text-sm text-gray-600 space-y-2">
                                     <li>• Free shipping on orders above ₹999</li>
                                     <li>• Standard delivery: 5-7 business days</li>
                                     <li>• Express delivery: 2-3 business days (additional charges apply)</li>
-                                    <li>• Easy returns within 30 days of delivery</li>
+                                    <li>• Order tracking available after dispatch</li>
                                 </ul>
                             </AccordionContent>
                         </AccordionItem>
                         <AccordionItem value="return">
-                            <AccordionTrigger className="text-sm font-semibold hover:no-underline">Return Policies</AccordionTrigger>
+                            <AccordionTrigger className="text-sm font-bold hover:no-underline">Exchange Policy</AccordionTrigger>
                             <AccordionContent>
+                                <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-3">
+                                    <p className="text-sm font-bold text-amber-800 mb-1">⚠️ Exchange Policy — Please Read Carefully</p>
+                                    <p className="text-sm text-amber-700">We offer a <strong>7-day exchange</strong> policy from the date of delivery.</p>
+                                </div>
                                 <ul className="text-sm text-gray-600 space-y-2">
-                                    <li>• Items must be returned in original condition with tags</li>
-                                    <li>• Returns accepted within 30 days of delivery</li>
-                                    <li>• Refund processed within 5-7 business days</li>
-                                    <li>• Contact us at returns@sareeelegance.com</li>
+                                    <li className="flex items-start gap-2">
+                                        <span className="text-green-500 font-bold mt-0.5">✓</span>
+                                        <span>Exchange accepted for <strong>damaged products</strong> (manufacturing defect, torn fabric, broken embroidery)</span>
+                                    </li>
+                                    <li className="flex items-start gap-2">
+                                        <span className="text-green-500 font-bold mt-0.5">✓</span>
+                                        <span>Exchange accepted for <strong>wrong product</strong> delivered (different color, size, or style than ordered)</span>
+                                    </li>
+                                    <li className="flex items-start gap-2">
+                                        <span className="text-red-500 font-bold mt-0.5">✗</span>
+                                        <span>Exchange <strong>not accepted</strong> for change of mind, size issues, or personal preference</span>
+                                    </li>
+                                    <li className="flex items-start gap-2">
+                                        <span className="text-red-500 font-bold mt-0.5">✗</span>
+                                        <span>Items must be in <strong>original condition</strong> with all tags and packaging intact</span>
+                                    </li>
+                                    <li className="mt-2 text-xs text-gray-400">Contact us at <Link href="mailto:hello@sareeelegance.com" className="text-primary hover:underline">hello@sareeelegance.com</Link> within 7 days of delivery to initiate exchange.</li>
                                 </ul>
                             </AccordionContent>
                         </AccordionItem>
                     </Accordion>
                 </div>
             </div>
+
+            {/* Recently Viewed */}
+            {recentlyViewed.length > 0 && (
+                <section className="mb-16">
+                    <h2 className="text-2xl font-light mb-6">
+                        Recently <span className="font-bold">Viewed</span>
+                    </h2>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+                        {recentlyViewed.map((p, i) => (
+                            <ProductBox key={p._id} product={p} index={i} />
+                        ))}
+                    </div>
+                </section>
+            )}
 
             {/* Reviews */}
             <ProductReveiw productId={product._id} />

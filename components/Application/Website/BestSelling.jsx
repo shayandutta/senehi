@@ -61,9 +61,9 @@ const BestSelling = () => {
             </div>
             <div className='relative px-6'>
                 <Slider {...settings}>
-                    {data.map(product => (
+                    {data.map((product, i) => (
                         <div key={product._id} className='px-2'>
-                            <ProductBox product={product} />
+                            <ProductBox product={product} index={i} />
                         </div>
                     ))}
                 </Slider>

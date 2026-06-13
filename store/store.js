@@ -5,10 +5,12 @@ import localStorage from "redux-persist/es/storage"
 import createTransform from "redux-persist/es/createTransform"
 import authReducer from "./reducer/authReducer"
 import cartReducer  from "./reducer/cartReducer"
+import wishlistReducer from "./reducer/wishlistReducer"
 
 const rootReducer = combineReducers({
     authStore: authReducer,
-    cartStore: cartReducer
+    cartStore: cartReducer,
+    wishlistStore: wishlistReducer
 })
 
 const sanitizeCart = createTransform(

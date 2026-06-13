@@ -28,8 +28,8 @@ const FeaturedProduct = async ({ title = 'Featured Products', viewAllHref = WEBS
                 </Link>
             </div>
             <div className='grid md:grid-cols-4 grid-cols-2 sm:gap-6 gap-3'>
-                {products.map(product => (
-                    <ProductBox key={product._id} product={product} />
+                {products.map((product, i) => (
+                    <ProductBox key={product._id} product={product} index={i} />
                 ))}
             </div>
         </section>
