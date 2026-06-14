@@ -4,6 +4,8 @@ import { catchError, response } from '@/lib/helperFunction'
 import OrderModel from '@/models/Order.model'
 import { z } from 'zod'
 import { zSchema } from '@/lib/zodSchema'
+import { jwtVerify } from 'jose'
+import { cookies } from 'next/headers'
 
 const productSchema = z.object({
     productId: z.string().length(24),
@@ -42,6 +44,15 @@ function buildRequestHash(params, salt) {
 
 export async function POST(request) {
     try {
+        const cookieStore = await cookies()
+        const token = cookieStore.get('access_token')
+        if (!token) return response(false, 401, 'Please login to place an order.')
+        try {
+            await jwtVerify(token.value, new TextEncoder().encode(process.env.SECRET_KEY))
+        } catch {
+            return response(false, 401, 'Session expired. Please login again.')
+        }
+
         await connectDB()
         const payload = await request.json()
 
