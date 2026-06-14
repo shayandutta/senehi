@@ -7,23 +7,19 @@ import { Input } from '@/components/ui/input'
 import useFetch from '@/hooks/useFetch'
 import { showToast } from '@/lib/showToast'
 import { zSchema } from '@/lib/zodSchema'
-import { WEBSITE_ORDER_DETAILS, WEBSITE_PRODUCT_DETAILS, WEBSITE_SHOP } from '@/routes/WebsiteRoute'
+import { WEBSITE_PRODUCT_DETAILS, WEBSITE_SHOP } from '@/routes/WebsiteRoute'
 import { addIntoCart, clearCart } from '@/store/reducer/cartReducer'
 import { zodResolver } from '@hookform/resolvers/zod'
 import axios from 'axios'
 import Image from 'next/image'
 import Link from 'next/link'
-import React, { useActionState, useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useDispatch, useSelector } from 'react-redux'
 import { IoCloseCircleSharp } from "react-icons/io5";
 import { z } from 'zod'
 import { FaShippingFast } from "react-icons/fa";
 import { Textarea } from '@/components/ui/textarea'
-import Script from 'next/script'
-import { useRouter } from 'next/navigation'
-
-import loading from '@/public/assets/images/loading.svg'
 const breadCrumb = {
     title: 'Checkout',
     links: [
@@ -31,7 +27,6 @@ const breadCrumb = {
     ]
 }
 const Checkout = () => {
-    const router = useRouter()
     const dispatch = useDispatch()
     const cart = useSelector(store => store.cartStore)
     const authStore = useSelector(store => store.authStore)
@@ -47,7 +42,6 @@ const Checkout = () => {
     const [couponCode, setCouponCode] = useState('')
 
     const [placingOrder, setPlacingOrder] = useState(false)
-    const [savingOrder, setSavingOrder] = useState(false)
 
     // Saved address logic
     const SAVED_ADDRESS_KEY = 'saved_shipping_address'
@@ -178,30 +172,15 @@ const Checkout = () => {
         }
     }, [authStore])
 
-    // get order id 
-    const getOrderId = async (amount) => {
-        try {
-            const { data: orderIdData } = await axios.post('/api/payment/get-order-id', { amount })
-            if (!orderIdData.success) {
-                throw new Error(orderIdData.message)
-            }
-
-            return { success: true, order_id: orderIdData.data }
-
-        } catch (error) {
-            return { success: false, message: error.message }
-        }
-    }
-
     const deliverHere = () => {
         const a = savedAddress
-        const fields = ['name','email','phone','country','state','city','pincode','landmark','ordernote']
+        const fields = ['name', 'email', 'phone', 'country', 'state', 'city', 'pincode', 'landmark', 'ordernote']
         fields.forEach(f => orderForm.setValue(f, a[f] || ''))
         orderForm.handleSubmit(placeOrder)()
     }
 
     const placeOrder = async (formData) => {
-        // Save address for next visit (most recent = default)
+        // Save address for next visit
         const addressToSave = {
             name: formData.name, email: formData.email, phone: formData.phone,
             country: formData.country, state: formData.state, city: formData.city,
@@ -212,91 +191,57 @@ const Checkout = () => {
 
         setPlacingOrder(true)
         try {
-            const generateOrderId = await getOrderId(totalAmount)
-            if (!generateOrderId.success) {
-                throw new Error(generateOrderId.message)
-            }
+            const products = verifiedCartData.map(cartItem => ({
+                productId: cartItem.productId,
+                variantId: cartItem.variantId,
+                name: cartItem.name,
+                qty: cartItem.qty,
+                mrp: cartItem.mrp,
+                sellingPrice: cartItem.sellingPrice,
+            }))
 
-            const order_id = generateOrderId.order_id
+            const { data: initiateData } = await axios.post('/api/payment/payu-initiate', {
+                ...formData,
+                products,
+                subtotal,
+                discount,
+                couponDiscountAmount,
+                totalAmount,
+            })
 
-            const razOption = {
-                "key": process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
-                "amount": totalAmount * 100,
-                "currency": "INR",
-                "name": "E-store",
-                "description": "Payment for order",
-                "image": "https://res.cloudinary.com/dg7efdu9o/image/upload/v1750052410/logo-black_mb1rve.webp",
-                "order_id": order_id,
-                "handler": async function (response) {
-                    setSavingOrder(true)
-                    const products = verifiedCartData.map((cartItem) => (
-                        {
-                            productId: cartItem.productId,
-                            variantId: cartItem.variantId,
-                            name: cartItem.name,
-                            qty: cartItem.qty,
-                            mrp: cartItem.mrp,
-                            sellingPrice: cartItem.sellingPrice,
-                        }
-                    ))
+            if (!initiateData.success) throw new Error(initiateData.message)
 
-                    const { data: paymentResponseData } = await axios.post('/api/payment/save-order', {
-                        ...formData,
-                        ...response,
-                        products: products,
-                        subtotal: subtotal,
-                        discount: discount,
-                        couponDiscountAmount: couponDiscountAmount,
-                        totalAmount: totalAmount
-                    })
+            const payuParams = initiateData.data
 
-                    if (paymentResponseData.success) {
-                        showToast('success', paymentResponseData.message)
-                        dispatch(clearCart())
-                        orderForm.reset()
-                        router.push(WEBSITE_ORDER_DETAILS(response.razorpay_order_id))
-                        setSavingOrder(false)
-                    } else {
-                        showToast('error', paymentResponseData.message)
-                        setSavingOrder(false)
-                    }
-                },
-                "prefill": {
-                    "name": formData.name,
-                    "email": formData.email,
-                    "contact": formData.phone
-                },
+            // Dynamically build and submit a form to PayU
+            const form = document.createElement('form')
+            form.method = 'POST'
+            form.action = payuParams.action
 
-                "theme": {
-                    "color": "#7c3aed"
+            const fields = ['key', 'txnid', 'amount', 'productinfo', 'firstname', 'email',
+                'phone', 'surl', 'furl', 'hash', 'udf1']
+
+            fields.forEach(key => {
+                if (payuParams[key] !== undefined) {
+                    const input = document.createElement('input')
+                    input.type = 'hidden'
+                    input.name = key
+                    input.value = payuParams[key]
+                    form.appendChild(input)
                 }
-            }
+            })
 
-            const rzp = new Razorpay(razOption)
-            rzp.on('payment.failed', function (response) {
-                showToast('error', response.error.description)
-            });
-
-            rzp.open()
+            document.body.appendChild(form)
+            form.submit()
 
         } catch (error) {
             showToast('error', error.message)
-        } finally {
             setPlacingOrder(false)
         }
     }
 
     return (
         <div>
-
-            {savingOrder &&
-                <div className='h-screen w-screen fixed top-0 left-0 z-50 bg-black/10'>
-                    <div className='h-screen flex justify-center items-center'>
-                        <Image src={loading.src} height={80} width={80} alt='Loading' />
-                        <h4 className='font-semibold'>Order Confirming...</h4>
-                    </div>
-                </div>
-            }
 
             <WebsiteBreadcrumb props={breadCrumb} />
             {cart.count === 0
@@ -625,7 +570,6 @@ const Checkout = () => {
                 </div>
             }
 
-            <Script src='https://checkout.razorpay.com/v1/checkout.js' />
         </div>
     )
 }
