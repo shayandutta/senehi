@@ -50,7 +50,9 @@ const Checkout = () => {
     const [savedAddress, setSavedAddress] = useState(null)
     const [addressMode, setAddressMode] = useState('saved') // 'saved' | 'new'
 
+    const [authChecked, setAuthChecked] = useState(false)
     useEffect(() => {
+        setAuthChecked(true)
         if (!authStore.auth) {
             window.dispatchEvent(new CustomEvent('openLoginModal', { detail: { message: 'Please login or register to place an order' } }))
             router.replace('/')
@@ -248,6 +250,8 @@ const Checkout = () => {
             setPlacingOrder(false)
         }
     }
+
+    if (!authChecked || !authStore.auth) return null
 
     return (
         <div>

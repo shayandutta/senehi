@@ -33,6 +33,7 @@ const Header = () => {
     const [shopOpen, setShopOpen] = useState(false)
     const [showLoginModal, setShowLoginModal] = useState(false)
     const [loginModalMessage, setLoginModalMessage] = useState('')
+    const [loginModalSource, setLoginModalSource] = useState(null)
     const [scrolled, setScrolled] = useState(false)
     const pathname = usePathname()
     const isHome = pathname === '/'
@@ -46,6 +47,7 @@ const Header = () => {
     useEffect(() => {
         const handler = (e) => {
             setLoginModalMessage(e.detail?.message || '')
+            setLoginModalSource(e.detail?.source || null)
             setShowLoginModal(true)
         }
         window.addEventListener('openLoginModal', handler)
@@ -168,7 +170,16 @@ const Header = () => {
                 <Search isShow={showSearch} onClose={() => setShowSearch(false)} />
             </header>
 
-            <LoginModal isOpen={showLoginModal} onClose={() => { setShowLoginModal(false); setLoginModalMessage('') }} message={loginModalMessage} />
+            <LoginModal
+                isOpen={showLoginModal}
+                onClose={() => {
+                    if (loginModalSource === 'auto') localStorage.setItem('login_popup_dismissed', '1')
+                    setShowLoginModal(false)
+                    setLoginModalMessage('')
+                    setLoginModalSource(null)
+                }}
+                message={loginModalMessage}
+            />
         </>
     )
 }
