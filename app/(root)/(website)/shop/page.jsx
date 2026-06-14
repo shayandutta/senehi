@@ -1,6 +1,5 @@
 'use client'
 import Filter from '@/components/Application/Website/Filter'
-import Sorting from '@/components/Application/Website/Sorting'
 import { WEBSITE_SHOP, WEBSITE_HOME } from '@/routes/WebsiteRoute'
 import React, { useState } from 'react'
 import {
@@ -9,7 +8,14 @@ import {
     SheetHeader,
     SheetTitle,
 } from "@/components/ui/sheet"
-import useWindowSize from '@/hooks/useWindowSize'
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select"
+import { sortings } from '@/lib/utils'
 import axios from 'axios'
 import { useSearchParams } from 'next/navigation'
 import { useInfiniteQuery } from '@tanstack/react-query'
@@ -25,7 +31,6 @@ const Shop = () => {
     const [limit] = useState(12)
     const [sorting, setSorting] = useState('default_sorting')
     const [isMobileFilter, setIsMobileFilter] = useState(false)
-    const windowSize = useWindowSize()
 
     const fetchProduct = async (pageParam) => {
         const { data } = await axios.get(`/api/shop?page=${pageParam}&limit=${limit}&sort=${sorting}&${searchParams}`)
@@ -74,29 +79,34 @@ const Shop = () => {
                         )}
                     </div>
                     <div className='flex items-center gap-3'>
-                        {windowSize.width < 1024 && (
-                            <button
-                                onClick={() => setIsMobileFilter(true)}
-                                className='flex items-center gap-2 border border-gray-300 rounded-lg px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors'
-                            >
-                                <SlidersHorizontal size={16} />
-                                Filter
-                            </button>
-                        )}
-                        <Sorting sorting={sorting} setSorting={setSorting} />
+                        <button
+                            onClick={() => setIsMobileFilter(true)}
+                            className='lg:hidden flex items-center gap-2 border border-gray-300 rounded-lg px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors'
+                        >
+                            <SlidersHorizontal size={16} />
+                            Filter
+                        </button>
+                        <Select value={sorting} onValueChange={setSorting}>
+                            <SelectTrigger className='w-[160px] bg-white text-sm'>
+                                <SelectValue placeholder='Default Sorting' />
+                            </SelectTrigger>
+                            <SelectContent>
+                                {sortings.map(opt => (
+                                    <SelectItem key={opt.value} value={opt.value}>{opt.label}</SelectItem>
+                                ))}
+                            </SelectContent>
+                        </Select>
                     </div>
                 </div>
 
                 <div className='lg:flex gap-8'>
                     {/* Desktop Filter Sidebar */}
-                    {windowSize.width >= 1024 && (
-                        <div className='w-64 shrink-0'>
-                            <div className='sticky top-24 bg-white rounded-xl border border-gray-100 p-5 shadow-sm'>
-                                <h3 className='font-semibold text-sm uppercase tracking-wider text-gray-700 mb-4'>Filter</h3>
-                                <Filter />
-                            </div>
+                    <div className='hidden lg:block w-64 shrink-0'>
+                        <div className='sticky top-20 bg-white rounded-xl border border-gray-100 p-5 shadow-sm'>
+                            <h3 className='font-semibold text-sm uppercase tracking-wider text-gray-700 mb-4'>Filter</h3>
+                            <Filter />
                         </div>
-                    )}
+                    </div>
 
                     {/* Mobile Filter Sheet */}
                     <Sheet open={isMobileFilter} onOpenChange={() => setIsMobileFilter(false)}>

@@ -51,8 +51,8 @@ const Header = () => {
                 className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${transparent ? 'bg-gradient-to-b from-black/40 to-transparent' : 'bg-white shadow-sm'}`}
                 style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
             >
-                <div className='lg:px-16 px-4'>
-                    <div className='flex items-center py-1'>
+                <div className='lg:px-10 px-4'>
+                    <div className='flex items-center'>
 
                         {/* LEFT: Menu + Search */}
                         <div className='flex items-center gap-5 flex-1'>
@@ -72,7 +72,7 @@ const Header = () => {
                                 <img
                                     src='/assets/company/logo-nav.png'
                                     alt='Logo'
-                                    className='h-20 w-auto object-contain'
+                                    className='h-14 w-auto object-contain'
                                 />
                             </Link>
                         </div>

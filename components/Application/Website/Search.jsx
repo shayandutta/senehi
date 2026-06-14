@@ -42,14 +42,18 @@ const Search = ({ isShow, onClose }) => {
     const [searching, setSearching] = useState(false)
     const [loadingRec, setLoadingRec] = useState(false)
     const inputRef = useRef(null)
+    const mobileInputRef = useRef(null)
 
     // Load all products on open
     useEffect(() => {
         if (isShow) {
-            setTimeout(() => inputRef.current?.focus(), 100)
+            setTimeout(() => {
+                inputRef.current?.focus()
+                mobileInputRef.current?.focus()
+            }, 100)
             if (!allProducts.length) {
                 setLoadingRec(true)
-                fetch('/api/shop?limit=20&sort=default_sorting')
+                fetch('/api/shop?limit=40&sort=default_sorting')
                     .then(r => r.json())
                     .then(d => setAllProducts(d?.data?.products || []))
                     .catch(() => {})
@@ -165,13 +169,17 @@ const Search = ({ isShow, onClose }) => {
                 <Footer />
             </div>
 
-            {/* MOBILE: bar below header */}
-            <div className='lg:hidden absolute top-full left-0 w-full bg-white border-b border-gray-200 px-4 py-3 z-10 shadow-md'>
-                <div className='flex items-center gap-2'>
-                    <div className='flex items-center gap-3 border border-gray-300 rounded-2xl px-4 py-2 flex-1'>
-                        <IoSearchOutline size={18} className='text-gray-400 shrink-0' />
+            {/* MOBILE: full overlay */}
+            <div className='lg:hidden fixed inset-0 z-[100] bg-white flex flex-col'>
+                {/* Search bar */}
+                <div className='flex items-center border-b border-gray-200 px-4 py-3 gap-3 bg-white sticky top-0'>
+                    <button type='button' onClick={onClose} className='p-1 text-gray-500 shrink-0'>
+                        <IoMdClose size={22} />
+                    </button>
+                    <div className='flex items-center gap-2 border border-gray-300 rounded-full px-4 py-2 flex-1'>
+                        <IoSearchOutline size={16} className='text-gray-400 shrink-0' />
                         <input
-                            ref={inputRef}
+                            ref={mobileInputRef}
                             type='text'
                             value={query}
                             onChange={e => setQuery(e.target.value)}
@@ -181,10 +189,57 @@ const Search = ({ isShow, onClose }) => {
                         />
                         {query && <button type='button' onClick={() => setQuery('')}><IoMdClose size={16} className='text-gray-400' /></button>}
                     </div>
-                    <button type='button' onClick={() => handleSearch()}
-                        className='bg-primary text-white text-xs font-bold px-4 py-2.5 rounded-2xl shrink-0'>
-                        SEARCH
+                    <button type='button' onClick={() => handleSearch()} className='bg-primary text-white text-[11px] font-bold px-3 py-2 rounded-full shrink-0'>
+                        GO
                     </button>
+                </div>
+
+                {/* Scrollable content */}
+                <div className='flex-1 overflow-y-auto'>
+                    {/* Top searches — only when idle */}
+                    {!isSearching && (
+                        <div className='px-4 py-4 border-b border-gray-100'>
+                            <p className='text-[10px] font-black tracking-widest text-gray-500 uppercase mb-3'>Top Searches</p>
+                            <div className='flex flex-wrap gap-2'>
+                                {TOP_SEARCHES.map(term => (
+                                    <button key={term} onClick={() => handleSearch(term)}
+                                        className='border border-gray-300 text-gray-700 text-xs font-semibold px-3 py-1.5 rounded-full'>
+                                        {term}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+
+                    <div className='px-4 py-4'>
+                        <p className='text-[10px] font-black tracking-widest text-gray-500 uppercase mb-4'>
+                            {isSearching ? `Results for "${query}"` : 'Recommended For You'}
+                        </p>
+                        <div className='grid grid-cols-2 gap-3'>
+                            {isLoading
+                                ? Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} />)
+                                : topProducts.length > 0
+                                    ? topProducts.map(p => <ProductCard key={p._id} p={p} onClose={onClose} />)
+                                    : isSearching
+                                        ? <p className='col-span-2 text-sm text-gray-400 py-4'>No products found</p>
+                                        : Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} />)
+                            }
+                        </div>
+
+                        {isSearching && (
+                            <>
+                                <p className='text-[10px] font-black tracking-widest text-gray-500 uppercase mt-6 mb-4'>You May Also Like</p>
+                                <div className='grid grid-cols-2 gap-3'>
+                                    {loadingRec
+                                        ? Array.from({ length: 4 }).map((_, i) => <Skeleton key={i} />)
+                                        : youMayLike.length > 0
+                                            ? youMayLike.map(p => <ProductCard key={p._id} p={p} onClose={onClose} />)
+                                            : null
+                                    }
+                                </div>
+                            </>
+                        )}
+                    </div>
                 </div>
             </div>
         </>

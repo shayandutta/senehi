@@ -15,7 +15,7 @@ const Home = () => {
     return (
         <div className='bg-white'>
             {/* Hero pulled up to sit behind transparent fixed header */}
-            <div className='-mt-[70px]'>
+            <div className='-mt-16'>
                 <HeroBannerVideo />
             </div>
 
