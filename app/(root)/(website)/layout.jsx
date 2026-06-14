@@ -12,7 +12,7 @@ const nunito = Nunito({
 
 const layout = ({ children }) => {
     return (
-        <div className={nunito.className}>
+        <div className={`${nunito.className} overflow-x-hidden`}>
             <Header />
             <main className='pt-16'>
                 {children}
