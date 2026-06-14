@@ -15,7 +15,7 @@ const BrandTagline = () => {
                 </h2>
                 <Link
                     href="/about-us"
-                    className='inline-block border border-primary-foreground px-8 py-3 rounded-full text-sm font-medium hover:bg-primary-foreground hover:text-primary transition-all duration-300'
+                    className='inline-block border border-primary-foreground px-8 py-3  text-sm font-medium hover:bg-primary-foreground hover:text-primary transition-all duration-300'
                 >
                     Learn More
                 </Link>

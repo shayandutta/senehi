@@ -81,7 +81,7 @@ const Shop = () => {
                     <div className='flex items-center gap-3'>
                         <button
                             onClick={() => setIsMobileFilter(true)}
-                            className='lg:hidden flex items-center gap-2 border border-gray-300 rounded-lg px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors'
+                            className='lg:hidden flex items-center gap-2 border border-gray-300  px-4 py-2 text-sm font-medium hover:border-primary hover:text-primary transition-colors'
                         >
                             <SlidersHorizontal size={16} />
                             Filter
@@ -102,7 +102,7 @@ const Shop = () => {
                 <div className='lg:flex gap-8'>
                     {/* Desktop Filter Sidebar */}
                     <div className='hidden lg:block w-64 shrink-0'>
-                        <div className='sticky top-20 bg-white rounded-xl border border-gray-100 p-5 shadow-sm'>
+                        <div className='sticky top-20 bg-white  border border-gray-100 p-5 shadow-sm'>
                             <h3 className='font-semibold text-sm uppercase tracking-wider text-gray-700 mb-4'>Filter</h3>
                             <Filter />
                         </div>
@@ -143,7 +143,7 @@ const Shop = () => {
                                     loading={isFetching}
                                     onClick={() => fetchNextPage()}
                                     text='Load More'
-                                    className='px-10 rounded-full border border-primary text-primary bg-transparent hover:bg-primary hover:text-white transition-colors'
+                                    className='px-10  border border-primary text-primary bg-transparent hover:bg-primary hover:text-white transition-colors'
                                 />
                             </div>
                         )}

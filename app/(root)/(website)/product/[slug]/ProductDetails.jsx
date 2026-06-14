@@ -154,7 +154,7 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
                             <button
                                 key={thumb._id}
                                 onClick={() => setActiveThumb(thumb.secure_url)}
-                                className={`rounded-md overflow-hidden border-2 shrink-0 transition-all ${thumb.secure_url === activeThumb ? 'border-primary' : 'border-gray-200 hover:border-gray-400'}`}
+                                className={`overflow-hidden border-2 shrink-0 transition-all ${thumb.secure_url === activeThumb ? 'border-primary' : 'border-gray-200 hover:border-gray-400'}`}
                             >
                                 <img
                                     src={thumb?.secure_url || '/assets/images/img-placeholder.webp'}
@@ -167,7 +167,7 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
                     <div className="xl:order-last xl:flex-1 xl:mb-0 mb-4">
                         <div
                             ref={imgRef}
-                            className="rounded-xl overflow-hidden border border-gray-100 cursor-crosshair relative"
+                            className="overflow-hidden border border-gray-100 cursor-crosshair relative"
                             onMouseEnter={() => setZoom(true)}
                             onMouseLeave={() => setZoom(false)}
                             onMouseMove={handleMouseMove}
@@ -187,7 +187,7 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
                                 }}
                             />
                             {!zoom && (
-                                <div className="absolute bottom-3 right-3 bg-black/50 text-white text-[10px] px-2 py-1 rounded-full font-medium">
+                                <div className="absolute bottom-3 right-3 bg-black/50 text-white text-[10px] px-2 py-1  font-medium">
                                     Hover to zoom
                                 </div>
                             )}
@@ -199,13 +199,13 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
                 <div className="md:w-1/2 md:mt-0 mt-6">
                     {/* Badges row */}
                     <div className="flex items-center gap-2 mb-3 flex-wrap">
-                        <span className="bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-full">
+                        <span className="bg-green-100 text-green-700 text-xs font-bold px-3 py-1 ">
                             ✓ In Stock
                         </span>
-                        <span className="bg-amber-100 text-amber-700 text-xs font-bold px-3 py-1 rounded-full">
+                        <span className="bg-amber-100 text-amber-700 text-xs font-bold px-3 py-1 ">
                             ⭐ Top Rated
                         </span>
-                        <span className="bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full">
+                        <span className="bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 ">
                             🏆 Bestseller
                         </span>
                         <span className="text-xs text-gray-400">SKU: {variant?.sku || 'N/A'}</span>
@@ -231,35 +231,35 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
                     <div className="flex items-baseline gap-3 mb-5 pb-5 border-b">
                         <span className="text-4xl font-black text-gray-900">{fmt(variant.sellingPrice)}</span>
                         <span className="text-lg line-through text-gray-400">{fmt(variant.mrp)}</span>
-                        <span className="bg-red-500 text-white text-sm font-black px-3 py-1 rounded-full">
+                        <span className="bg-red-500 text-white text-sm font-black px-3 py-1 ">
                             -{variant.discountPercentage}% OFF
                         </span>
                     </div>
 
                     {/* Trust badges row */}
                     <div className="grid grid-cols-2 gap-3 mb-5">
-                        <div className="flex items-center gap-2 bg-gray-50 rounded-lg p-2.5">
+                        <div className="flex items-center gap-2 bg-gray-50  p-2.5">
                             <MdLocalShipping size={18} className="text-primary shrink-0" />
                             <div>
                                 <p className="text-xs font-bold text-gray-800">Free Shipping</p>
                                 <p className="text-[10px] text-gray-400">Orders above ₹999</p>
                             </div>
                         </div>
-                        <div className="flex items-center gap-2 bg-gray-50 rounded-lg p-2.5">
+                        <div className="flex items-center gap-2 bg-gray-50  p-2.5">
                             <RiExchangeLine size={18} className="text-primary shrink-0" />
                             <div>
                                 <p className="text-xs font-bold text-gray-800">7-Day Exchange</p>
                                 <p className="text-[10px] text-gray-400">Damaged/wrong only</p>
                             </div>
                         </div>
-                        <div className="flex items-center gap-2 bg-gray-50 rounded-lg p-2.5">
+                        <div className="flex items-center gap-2 bg-gray-50  p-2.5">
                             <FaTag size={14} className="text-primary shrink-0" />
                             <div>
                                 <p className="text-xs font-bold text-gray-800">Code: WELCOME10</p>
                                 <p className="text-[10px] text-gray-400">10% off first order</p>
                             </div>
                         </div>
-                        <div className="flex items-center gap-2 bg-gray-50 rounded-lg p-2.5">
+                        <div className="flex items-center gap-2 bg-gray-50  p-2.5">
                             <MdSecurity size={18} className="text-primary shrink-0" />
                             <div>
                                 <p className="text-xs font-bold text-gray-800">Secure Payment</p>
@@ -280,7 +280,7 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
                                     onClick={() => setIsProductLoading(true)}
                                     href={`${WEBSITE_PRODUCT_DETAILS(product.slug)}?color=${color}&size=${variant.size}`}
                                     key={color}
-                                    className={`border py-1 px-4 rounded-full text-sm cursor-pointer transition-all ${color === variant.color ? 'bg-primary text-white border-primary' : 'border-gray-300 hover:border-primary hover:text-primary'}`}
+                                    className={`border py-1 px-4  text-sm cursor-pointer transition-all ${color === variant.color ? 'bg-primary text-white border-primary' : 'border-gray-300 hover:border-primary hover:text-primary'}`}
                                 >
                                     {color}
                                 </Link>
@@ -297,7 +297,7 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
                                     onClick={() => setIsProductLoading(true)}
                                     href={`${WEBSITE_PRODUCT_DETAILS(product.slug)}?color=${variant.color}&size=${size}`}
                                     key={size}
-                                    className={`border py-1 px-4 rounded-full text-sm cursor-pointer transition-all ${size === variant.size ? 'bg-primary text-white border-primary' : 'border-gray-300 hover:border-primary hover:text-primary'}`}
+                                    className={`border py-1 px-4  text-sm cursor-pointer transition-all ${size === variant.size ? 'bg-primary text-white border-primary' : 'border-gray-300 hover:border-primary hover:text-primary'}`}
                                 >
                                     {size}
                                 </Link>
@@ -308,7 +308,7 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
                     {/* Qty */}
                     <div className="mb-5">
                         <p className="text-sm font-bold mb-2">Quantity</p>
-                        <div className="flex items-center h-11 border border-gray-300 rounded-full w-fit">
+                        <div className="flex items-center h-11 border border-gray-300  w-fit">
                             <button type="button" className="h-full w-11 flex justify-center items-center hover:text-primary" onClick={() => setQty(q => Math.max(1, q - 1))}>
                                 <HiMinus size={14} />
                             </button>
@@ -325,15 +325,15 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
                             <ButtonLoading
                                 type="button"
                                 text="Add To Cart"
-                                className="w-full rounded-full py-6 text-base cursor-pointer border-2 border-primary bg-transparent text-primary hover:bg-primary hover:text-white font-bold"
+                                className="w-full  py-6 text-base cursor-pointer border-2 border-primary bg-transparent text-primary hover:bg-primary hover:text-white font-bold"
                                 onClick={handleAddToCart}
                             />
                         ) : (
-                            <Button className="w-full rounded-full py-6 text-base font-bold" type="button" asChild>
+                            <Button className="w-full  py-6 text-base font-bold" type="button" asChild>
                                 <Link href={WEBSITE_CART}>Go To Cart</Link>
                             </Button>
                         )}
-                        <Button className="w-full rounded-full py-6 text-base bg-primary hover:bg-primary/90 cursor-pointer font-bold" type="button" onClick={handleBuyNow}>
+                        <Button className="w-full  py-6 text-base bg-primary hover:bg-primary/90 cursor-pointer font-bold" type="button" onClick={handleBuyNow}>
                             Buy It Now
                         </Button>
                     </div>
@@ -343,12 +343,12 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
                         <button
                             type="button"
                             onClick={handleWishlist}
-                            className={`flex items-center gap-2 px-5 py-2.5 rounded-full border-2 text-sm font-semibold transition-all ${isWishlisted ? 'border-primary bg-primary/10 text-primary' : 'border-gray-300 text-gray-600 hover:border-primary hover:text-primary'}`}
+                            className={`flex items-center gap-2 px-5 py-2.5  border-2 text-sm font-semibold transition-all ${isWishlisted ? 'border-primary bg-primary/10 text-primary' : 'border-gray-300 text-gray-600 hover:border-primary hover:text-primary'}`}
                         >
                             {isWishlisted ? <FaHeart size={14} className="text-primary" /> : <FiHeart size={14} />}
                             {isWishlisted ? 'Wishlisted' : 'Add to Wishlist'}
                         </button>
-                        <button type="button" className="flex items-center gap-2 px-5 py-2.5 rounded-full border-2 border-gray-300 text-sm font-semibold text-gray-600 hover:border-primary hover:text-primary transition-all">
+                        <button type="button" className="flex items-center gap-2 px-5 py-2.5  border-2 border-gray-300 text-sm font-semibold text-gray-600 hover:border-primary hover:text-primary transition-all">
                             <FiShare2 size={14} />
                             Share
                         </button>
@@ -378,7 +378,7 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
                         <AccordionItem value="return">
                             <AccordionTrigger className="text-sm font-bold hover:no-underline">Exchange Policy</AccordionTrigger>
                             <AccordionContent>
-                                <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-3">
+                                <div className="bg-amber-50 border border-amber-200  p-4 mb-3">
                                     <p className="text-sm font-bold text-amber-800 mb-1">⚠️ Exchange Policy — Please Read Carefully</p>
                                     <p className="text-sm text-amber-700">We offer a <strong>7-day exchange</strong> policy from the date of delivery.</p>
                                 </div>

@@ -18,7 +18,7 @@ const Orders = () => {
             <WebsiteBreadcrumb props={breadCrumbData} />
             <UserPanelLayout>
 
-                <div className='shadow rounded'>
+                <div className='shadow'>
                     <div className='p-5 text-xl font-semibold border-b'>
                         Orders
                     </div>

@@ -29,7 +29,7 @@ const ShopBySize = () => {
                             href={`${WEBSITE_SHOP}?category=kurties&size=${s.label}`}
                             className='flex flex-col items-center gap-3 group w-36 lg:w-auto'
                         >
-                            <div className='relative w-full overflow-hidden rounded-sm aspect-[3/4] bg-black'>
+                            <div className='relative w-full overflow-hidden  aspect-[3/4] bg-black'>
                                 <img
                                     src={s.img}
                                     alt={`Size ${s.label}`}

@@ -92,7 +92,7 @@ const Profile = () => {
         <div>
             <WebsiteBreadcrumb props={breadCrumbData} />
             <UserPanelLayout>
-                <div className='shadow rounded'>
+                <div className='shadow'>
                     <div className='p-5 text-xl font-semibold border-b'>
                         Profile
                     </div>
@@ -108,7 +108,7 @@ const Profile = () => {
                                                     <AvatarImage src={preview ? preview : userIcon.src} />
                                                     <div className='absolute z-50 w-full h-full top-1/2
                                                      left-1/2 -translate-x-1/2 -translate-y-1/2
-                                                      justify-center items-center border-2 border-violet-500 rounded-full group-hover:flex hidden cursor-pointer bg-black/20'>
+                                                      justify-center items-center border-2 border-violet-500  group-hover:flex hidden cursor-pointer bg-black/20'>
                                                         <FaCamera color='#7c3aed' />
                                                     </div>
                                                 </Avatar>

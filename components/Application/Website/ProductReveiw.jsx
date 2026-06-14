@@ -108,7 +108,7 @@ const ProductReveiw = ({ productId }) => {
 
 
     return (
-        <div className="shadow rounded border mb-20">
+        <div className="shadow border mb-20">
             <div className="p-3 bg-gray-50 border-b">
                 <h2 className="font-semibold text-2xl">Rating & Reviews</h2>
             </div>

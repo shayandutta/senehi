@@ -58,7 +58,7 @@ const LoginModal = ({ isOpen, onClose }) => {
     return (
         <div className='fixed inset-0 z-[100] flex items-center justify-center p-4'>
             <div className='absolute inset-0 bg-black/60 backdrop-blur-sm' onClick={onClose} />
-            <div className='relative bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden'>
+            <div className='relative bg-white  shadow-2xl w-full max-w-md overflow-hidden'>
                 {/* Header */}
                 <div className='bg-primary px-6 py-5 text-white'>
                     <div className='flex justify-between items-center'>
@@ -66,7 +66,7 @@ const LoginModal = ({ isOpen, onClose }) => {
                             <h2 className='text-xl font-bold'>Welcome Back</h2>
                             <p className='text-xs text-white/70 mt-0.5'>Sign in to your account</p>
                         </div>
-                        <button onClick={onClose} className='hover:bg-white/20 p-1.5 rounded-full transition-colors'>
+                        <button onClick={onClose} className='hover:bg-white/20 p-1.5  transition-colors'>
                             <IoMdClose size={20} />
                         </button>
                     </div>
@@ -89,7 +89,7 @@ const LoginModal = ({ isOpen, onClose }) => {
                                     value={form.email}
                                     onChange={e => setForm({ ...form, email: e.target.value })}
                                     placeholder='your@email.com'
-                                    className='w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary'
+                                    className='w-full border border-gray-300  px-4 py-2.5 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary'
                                 />
                             </div>
                             <div>
@@ -101,7 +101,7 @@ const LoginModal = ({ isOpen, onClose }) => {
                                         value={form.password}
                                         onChange={e => setForm({ ...form, password: e.target.value })}
                                         placeholder='••••••••'
-                                        className='w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary pr-10'
+                                        className='w-full border border-gray-300  px-4 py-2.5 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary pr-10'
                                     />
                                     <button type='button' className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-400' onClick={() => setShowPassword(!showPassword)}>
                                         {showPassword ? <FaRegEyeSlash size={16} /> : <FaRegEye size={16} />}
@@ -116,7 +116,7 @@ const LoginModal = ({ isOpen, onClose }) => {
                             <button
                                 type='submit'
                                 disabled={loading}
-                                className='w-full bg-primary text-white font-semibold py-3 rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-60 text-sm'
+                                className='w-full bg-primary text-white font-semibold py-3  hover:bg-primary/90 transition-colors disabled:opacity-60 text-sm'
                             >
                                 {loading ? 'Signing in...' : 'Sign In'}
                             </button>

@@ -39,7 +39,7 @@ const FlashSaleBanner = () => {
 
             {/* Flash sale badge at top */}
             <div className='relative z-10 flex justify-center pt-6'>
-                <div className='flex items-center gap-2 bg-amber-400 text-black font-black text-sm px-6 py-2 rounded-full shadow-lg animate-pulse'>
+                <div className='flex items-center gap-2 bg-amber-400 text-black font-black text-sm px-6 py-2  shadow-lg animate-pulse'>
                     <HiLightningBolt size={18} />
                     <span className='tracking-widest uppercase text-xs'>⚡ Flash Sale — Up to 60% Off ⚡</span>
                     <HiLightningBolt size={18} />
@@ -79,7 +79,7 @@ const FlashSaleBanner = () => {
                                 { val: time.s, label: 'SEC' },
                             ].map(({ val, label }, i) => (
                                 <React.Fragment key={label}>
-                                    <div className='bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl px-4 py-3 text-center min-w-[72px]'>
+                                    <div className='bg-white/10 backdrop-blur-sm border border-white/20  px-4 py-3 text-center min-w-[72px]'>
                                         <p className='text-4xl font-black text-white tabular-nums'>{pad(val)}</p>
                                         <p className='text-[10px] text-white/50 tracking-widest mt-1'>{label}</p>
                                     </div>
@@ -94,7 +94,7 @@ const FlashSaleBanner = () => {
                         <p className='text-white/50 text-sm'>Don&apos;t miss out on these exclusive deals!</p>
                         <Link
                             href={WEBSITE_SHOP}
-                            className='block bg-amber-400 text-black px-10 py-4 rounded-full text-base font-black hover:bg-amber-300 transition-all duration-200 hover:scale-105 shadow-lg shadow-amber-400/30 whitespace-nowrap'
+                            className='block bg-amber-400 text-black px-10 py-4  text-base font-black hover:bg-amber-300 transition-all duration-200 hover:scale-105 shadow-lg shadow-amber-400/30 whitespace-nowrap'
                         >
                             🛍 Shop the Sale
                         </Link>

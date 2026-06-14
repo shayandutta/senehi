@@ -21,27 +21,27 @@ const MyAccount = () => {
         <div>
             <WebsiteBreadcrumb props={breadCrumbData} />
             <UserPanelLayout>
-                <div className='shadow rounded'>
+                <div className='shadow'>
                     <div className='p-5 text-xl font-semibold border'>
                         Dashboard
                     </div>
                     <div className='p-5'>
                         <div className='grid lg:grid-cols-2 grid-cols-1 gap-10'>
-                            <div className='flex items-center justify-between gap-5 border rounded p-3'>
+                            <div className='flex items-center justify-between gap-5 border p-3'>
                                 <div>
                                     <h4 className='font-semibold text-lg mb-1'>Total Orders</h4>
                                     <span className='font-semibold text-gray-500'>{dashboardData?.data?.totalOrder || 0}</span>
                                 </div>
-                                <div className='w-16 h-16 bg-primary rounded-full flex justify-center items-center'>
+                                <div className='w-16 h-16 bg-primary  flex justify-center items-center'>
                                     <HiOutlineShoppingBag className='text-white' size={25} />
                                 </div>
                             </div>
-                            <div className='flex items-center justify-between gap-5 border rounded p-3'>
+                            <div className='flex items-center justify-between gap-5 border p-3'>
                                 <div>
                                     <h4 className='font-semibold text-lg mb-1'>Items In Cart</h4>
                                     <span className='font-semibold text-gray-500'>{cartStore?.count}</span>
                                 </div>
-                                <div className='w-16 h-16 bg-primary rounded-full flex justify-center items-center'>
+                                <div className='w-16 h-16 bg-primary  flex justify-center items-center'>
                                     <IoCartOutline className='text-white' size={25} />
                                 </div>
                             </div>

@@ -48,7 +48,7 @@ const Footer = () => {
                         href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`}
                         target='_blank'
                         rel='noopener noreferrer'
-                        className='inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white text-xs font-semibold px-4 py-2 rounded-full hover:bg-white/20 transition-colors'
+                        className='inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white text-xs font-semibold px-4 py-2  hover:bg-white/20 transition-colors'
                     >
                         <FaWhatsapp size={14} />
                         Chat with Us
@@ -111,7 +111,7 @@ const Footer = () => {
                     </ul>
 
                     {/* Store hours */}
-                    <div className='bg-white/5 rounded-lg p-4 border border-white/10'>
+                    <div className='bg-white/5  p-4 border border-white/10'>
                         <div className='flex items-center gap-2 mb-3'>
                             <IoTimeOutline size={16} className='text-white/50' />
                             <h5 className='text-white text-xs font-bold uppercase tracking-wider'>Store Hours</h5>
@@ -145,9 +145,9 @@ const Footer = () => {
                             <input
                                 type='email'
                                 placeholder='Your email address'
-                                className='bg-white/10 border border-white/20 text-white placeholder:text-white/30 rounded px-3 py-2 text-xs focus:outline-none focus:border-white/50'
+                                className='bg-white/10 border border-white/20 text-white placeholder:text-white/30 px-3 py-2 text-xs focus:outline-none focus:border-white/50'
                             />
-                            <button type='submit' className='bg-white text-gray-900 text-xs py-2 rounded font-bold hover:bg-white/90 transition-colors'>
+                            <button type='submit' className='bg-white text-gray-900 text-xs py-2 font-bold hover:bg-white/90 transition-colors'>
                                 Subscribe
                             </button>
                         </form>

@@ -91,7 +91,7 @@ const CartPage = () => {
                                         <td className='md:table-cell flex justify-between md:p-3 px-3 pb-2'>
                                             <span className='md:hidden font-medium'>Quantity</span>
                                             <div className='flex justify-center'>
-                                                <div className="flex justify-center items-center md:h-10 h-7 border w-fit rounded-full">
+                                                <div className="flex justify-center items-center md:h-10 h-7 border w-fit ">
 
                                                     <button type="button" className="h-full w-10 flex justify-center items-center cursor-pointer" onClick={() => dispatch(decreaseQuantity({ productId: product.productId, variantId: product.variantId }))}>
                                                         <HiMinus />
@@ -127,7 +127,7 @@ const CartPage = () => {
                     </div>
 
                     <div className='lg:w-[30%] w-full'>
-                        <div className='rounded bg-gray-50 p-5 sticky top-5'>
+                        <div className='bg-gray-50 p-5 sticky top-5'>
                             <h4 className='text-lg font-semibold mb-5'>Order Summary</h4>
                             <div>
                                 <table className='w-full'>
@@ -153,7 +153,7 @@ const CartPage = () => {
                                     </tbody>
                                 </table>
 
-                                <Button type="button" asChild className="w-full bg-black rounded-full mt-5 mb-3">
+                                <Button type="button" asChild className="w-full bg-black  mt-5 mb-3">
                                     <Link href={WEBSITE_CHECKOUT}>Proceed to Checkout</Link>
                                 </Button>
 

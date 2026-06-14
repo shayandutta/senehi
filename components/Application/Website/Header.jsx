@@ -82,7 +82,7 @@ const Header = () => {
                             <Link href='/wishlist' className='relative'>
                                 <FiHeart className={`transition-colors ${ic}`} size={21} />
                                 {wishlistItems.length > 0 && (
-                                    <span className='absolute -top-1.5 -right-1.5 w-4 h-4 bg-primary text-white text-[9px] font-bold rounded-full flex items-center justify-center'>
+                                    <span className='absolute -top-1.5 -right-1.5 w-4 h-4 bg-primary text-white text-[9px] font-bold  flex items-center justify-center'>
                                         {wishlistItems.length}
                                     </span>
                                 )}
@@ -135,7 +135,7 @@ const Header = () => {
                                     onClick={() => setIsMobileMenu(false)}
                                     className='flex items-center gap-4 px-5 py-3.5 border-b border-gray-100 hover:bg-gray-50 transition-colors'
                                 >
-                                    <div className='w-12 h-12 rounded-full overflow-hidden shrink-0 bg-gray-100'>
+                                    <div className='w-12 h-12  overflow-hidden shrink-0 bg-gray-100'>
                                         <img src={cat.img} alt={cat.name} className='w-full h-full object-cover' />
                                     </div>
                                     <span className='flex-1 text-[15px] font-medium text-gray-800'>{cat.name}</span>

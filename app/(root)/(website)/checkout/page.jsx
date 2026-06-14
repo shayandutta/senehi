@@ -320,7 +320,7 @@ const Checkout = () => {
 
                         {/* Saved address card */}
                         {savedAddress && addressMode === 'saved' && (
-                            <div className='border-2 border-primary/30 rounded-xl p-5 bg-primary/5 mb-6'>
+                            <div className='border-2 border-primary/30  p-5 bg-primary/5 mb-6'>
                                 <div className='flex items-start justify-between gap-4 mb-4'>
                                     <div>
                                         <p className='text-xs font-bold text-primary uppercase tracking-widest mb-2'>Delivering To</p>
@@ -333,21 +333,21 @@ const Checkout = () => {
                                             <p className='text-xs text-gray-400 mt-1'>Note: {savedAddress.ordernote}</p>
                                         )}
                                     </div>
-                                    <span className='bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap'>Default</span>
+                                    <span className='bg-green-100 text-green-700 text-xs font-bold px-3 py-1  whitespace-nowrap'>Default</span>
                                 </div>
                                 <div className='flex gap-3 flex-wrap'>
                                     <button
                                         type='button'
                                         onClick={deliverHere}
                                         disabled={placingOrder}
-                                        className='bg-primary text-white font-semibold px-6 py-2.5 rounded-full text-sm hover:bg-primary/90 transition-colors disabled:opacity-60'
+                                        className='bg-primary text-white font-semibold px-6 py-2.5  text-sm hover:bg-primary/90 transition-colors disabled:opacity-60'
                                     >
                                         {placingOrder ? 'Placing Order...' : 'Deliver Here →'}
                                     </button>
                                     <button
                                         type='button'
                                         onClick={() => setAddressMode('new')}
-                                        className='border-2 border-gray-300 text-gray-700 font-semibold px-6 py-2.5 rounded-full text-sm hover:border-primary hover:text-primary transition-colors'
+                                        className='border-2 border-gray-300 text-gray-700 font-semibold px-6 py-2.5  text-sm hover:border-primary hover:text-primary transition-colors'
                                     >
                                         + Use Different Address
                                     </button>
@@ -511,7 +511,7 @@ const Checkout = () => {
                                     </div>
 
                                     <div className='mb-3'>
-                                        <ButtonLoading type="submit" text="Place Order" loading={placingOrder} className="bg-black rounded-full px-5 cursor-pointer" />
+                                        <ButtonLoading type="submit" text="Place Order" loading={placingOrder} className="bg-black  px-5 cursor-pointer" />
                                     </div>
 
                                 </form>
@@ -521,7 +521,7 @@ const Checkout = () => {
 
                     </div>
                     <div className='lg:w-[40%] w-full'>
-                        <div className='rounded bg-gray-50 p-5 sticky top-5'>
+                        <div className='bg-gray-50 p-5 sticky top-5'>
                             <h4 className='text-lg font-semibold mb-5'>Order Summary</h4>
                             <div>
 
@@ -531,7 +531,7 @@ const Checkout = () => {
                                             <tr key={product.variantId}>
                                                 <td className='p-3'>
                                                     <div className='flex items-center gap-5'>
-                                                        <Image src={product.media} width={60} height={60} alt={product.name} className='rounded' />
+                                                        <Image src={product.media} width={60} height={60} alt={product.name} className='' />
                                                         <div>
                                                             <h4 className='font-medium line-clamp-1'>
                                                                 <Link href={WEBSITE_PRODUCT_DETAILS(product.url)}>{product.name}</Link>
@@ -607,7 +607,7 @@ const Checkout = () => {
                                             </form>
                                         </Form>
                                         :
-                                        <div className='flex justify-between py-1 px-5 rounded-lg bg-gray-200'>
+                                        <div className='flex justify-between py-1 px-5  bg-gray-200'>
                                             <div>
                                                 <span className='text-xs'>Coupon:</span>
                                                 <p className='text-sm font-semibold'>{couponCode}</p>

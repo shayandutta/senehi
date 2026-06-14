@@ -29,8 +29,8 @@ const ProductCard = ({ p, onClose }) => {
 const Skeleton = () => (
     <div className='animate-pulse'>
         <div className='aspect-[3/4] bg-gray-100 mb-2' />
-        <div className='h-3 bg-gray-100 rounded w-3/4 mb-1' />
-        <div className='h-3 bg-gray-100 rounded w-1/2' />
+        <div className='h-3 bg-gray-100 w-3/4 mb-1' />
+        <div className='h-3 bg-gray-100 w-1/2' />
     </div>
 )
 
@@ -131,7 +131,7 @@ const Search = ({ isShow, onClose }) => {
                         <div className='flex flex-wrap gap-2'>
                             {TOP_SEARCHES.map(term => (
                                 <button key={term} onClick={() => handleSearch(term)}
-                                    className='border border-gray-300 text-gray-700 text-xs font-semibold px-3 py-1.5 rounded-full hover:border-primary hover:text-primary transition-colors'>
+                                    className='border border-gray-300 text-gray-700 text-xs font-semibold px-3 py-1.5  hover:border-primary hover:text-primary transition-colors'>
                                     {term}
                                 </button>
                             ))}
@@ -176,7 +176,7 @@ const Search = ({ isShow, onClose }) => {
                     <button type='button' onClick={onClose} className='p-1 text-gray-500 shrink-0'>
                         <IoMdClose size={22} />
                     </button>
-                    <div className='flex items-center gap-2 border border-gray-300 rounded-full px-4 py-2 flex-1'>
+                    <div className='flex items-center gap-2 border border-gray-300  px-4 py-2 flex-1'>
                         <IoSearchOutline size={16} className='text-gray-400 shrink-0' />
                         <input
                             ref={mobileInputRef}
@@ -189,7 +189,7 @@ const Search = ({ isShow, onClose }) => {
                         />
                         {query && <button type='button' onClick={() => setQuery('')}><IoMdClose size={16} className='text-gray-400' /></button>}
                     </div>
-                    <button type='button' onClick={() => handleSearch()} className='bg-primary text-white text-[11px] font-bold px-3 py-2 rounded-full shrink-0'>
+                    <button type='button' onClick={() => handleSearch()} className='bg-primary text-white text-[11px] font-bold px-3 py-2  shrink-0'>
                         GO
                     </button>
                 </div>
@@ -203,7 +203,7 @@ const Search = ({ isShow, onClose }) => {
                             <div className='flex flex-wrap gap-2'>
                                 {TOP_SEARCHES.map(term => (
                                     <button key={term} onClick={() => handleSearch(term)}
-                                        className='border border-gray-300 text-gray-700 text-xs font-semibold px-3 py-1.5 rounded-full'>
+                                        className='border border-gray-300 text-gray-700 text-xs font-semibold px-3 py-1.5 '>
                                         {term}
                                     </button>
                                 ))}

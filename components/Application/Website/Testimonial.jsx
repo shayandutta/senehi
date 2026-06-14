@@ -121,7 +121,7 @@ const Testimonial = () => {
             <Slider {...settings}>
                 {testimonials.map((item, i) => (
                     <div key={i} className='px-3 pb-8'>
-                        <div className='bg-black/5 border border-black/10 rounded-2xl p-6 hover:bg-black/10 transition-colors duration-300 h-full'>
+                        <div className='bg-black/5 border border-black/10  p-6 hover:bg-black/10 transition-colors duration-300 h-full'>
                             <FaQuoteLeft size={24} className='text-black/25 mb-4' />
                             <p className='text-gray-800 text-sm leading-relaxed mb-5 line-clamp-4'>{item.review}</p>
                             <div className='flex items-center gap-1 mb-4'>
@@ -133,7 +133,7 @@ const Testimonial = () => {
                                 ))}
                             </div>
                             <div className='border-t border-black/10 pt-4 flex items-center gap-3'>
-                                <div className={`w-10 h-10 rounded-full ${item.color} flex items-center justify-center text-white font-bold text-sm shrink-0`}>
+                                <div className={`w-10 h-10  ${item.color} flex items-center justify-center text-white font-bold text-sm shrink-0`}>
                                     {item.avatar}
                                 </div>
                                 <div className='flex-1 min-w-0'>

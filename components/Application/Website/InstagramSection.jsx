@@ -57,7 +57,7 @@ const InstagramSection = () => {
                     href='https://www.instagram.com/wearzofashion?igsh=bW41YzJ6Nm1ob3g0'
                     target='_blank'
                     rel='noopener noreferrer'
-                    className='inline-flex items-center gap-2 border-2 border-gray-900 text-gray-900 font-semibold px-8 py-3 rounded-full hover:bg-gray-900 hover:text-white transition-colors text-sm'
+                    className='inline-flex items-center gap-2 border-2 border-gray-900 text-gray-900 font-semibold px-8 py-3  hover:bg-gray-900 hover:text-white transition-colors text-sm'
                 >
                     <FaInstagram size={16} />
                     Follow on Instagram

@@ -46,7 +46,7 @@ const Cart = ({ light = false }) => {
         <Sheet open={open} onOpenChange={setOpen} >
             <SheetTrigger className="relative bg-transparent border-0 outline-none">
                 <BsCart2 size={25} className={light ? 'text-white hover:text-white/70' : 'text-gray-500 hover:text-primary'} />
-                <span className="absolute bg-red-500 text-white text-xs rounded-full w-4 h-4 flex justify-center items-center -right-2 -top-1">{cart.count}</span>
+                <span className="absolute bg-red-500 text-white text-xs  w-4 h-4 flex justify-center items-center -right-2 -top-1">{cart.count}</span>
             </SheetTrigger>
             <SheetContent className="sm:max-w-[450px] w-full">
                 <SheetHeader className='py-2'>
@@ -63,7 +63,7 @@ const Cart = ({ light = false }) => {
                         {cart.products?.filter(Boolean).map(product => (
                             <div key={product.variantId} className="flex justify-between items-center gap-5 mb-4 border-b pb-4">
                                 <div className="flex gap-5 items-center">
-                                    <img src={product?.media || imgPlaceholder.src} height={100} width={100} alt={product.name} className="w-20 h-20 rounded border object-cover" />
+                                    <img src={product?.media || imgPlaceholder.src} height={100} width={100} alt={product.name} className="w-20 h-20 border object-cover" />
 
                                     <div >
                                         <h4 className="text-lg mb-1">{product.name}</h4>

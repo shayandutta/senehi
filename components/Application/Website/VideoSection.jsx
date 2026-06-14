@@ -17,7 +17,7 @@ const VideoSection = () => {
 
             <div className='grid lg:grid-cols-2 gap-8 items-center'>
                 {/* Video — autoplays muted on load */}
-                <div className='relative rounded-2xl overflow-hidden shadow-2xl aspect-video bg-black'>
+                <div className='relative  overflow-hidden shadow-2xl aspect-video bg-black'>
                     <iframe
                         className='w-full h-full'
                         src='https://www.youtube.com/embed/oHXCUfYkxqM?autoplay=1&mute=1&loop=1&playlist=oHXCUfYkxqM&rel=0&modestbranding=1&showinfo=0'
@@ -30,7 +30,7 @@ const VideoSection = () => {
                 {/* Content */}
                 <div className='space-y-6'>
                     <div className='flex gap-4 items-start'>
-                        <div className='w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center shrink-0 mt-1'>
+                        <div className='w-10 h-10 bg-primary/10  flex items-center justify-center shrink-0 mt-1'>
                             <span className='text-primary font-bold text-sm'>01</span>
                         </div>
                         <div>
@@ -39,7 +39,7 @@ const VideoSection = () => {
                         </div>
                     </div>
                     <div className='flex gap-4 items-start'>
-                        <div className='w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center shrink-0 mt-1'>
+                        <div className='w-10 h-10 bg-primary/10  flex items-center justify-center shrink-0 mt-1'>
                             <span className='text-primary font-bold text-sm'>02</span>
                         </div>
                         <div>
@@ -48,7 +48,7 @@ const VideoSection = () => {
                         </div>
                     </div>
                     <div className='flex gap-4 items-start'>
-                        <div className='w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center shrink-0 mt-1'>
+                        <div className='w-10 h-10 bg-primary/10  flex items-center justify-center shrink-0 mt-1'>
                             <span className='text-primary font-bold text-sm'>03</span>
                         </div>
                         <div>
@@ -58,7 +58,7 @@ const VideoSection = () => {
                     </div>
                     <Link
                         href={WEBSITE_SHOP}
-                        className='inline-flex items-center gap-2 bg-primary text-white font-semibold px-8 py-3 rounded-full hover:bg-primary/90 transition-colors text-sm'
+                        className='inline-flex items-center gap-2 bg-primary text-white font-semibold px-8 py-3  hover:bg-primary/90 transition-colors text-sm'
                     >
                         Shop Collection
                     </Link>

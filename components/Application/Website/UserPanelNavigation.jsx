@@ -28,16 +28,16 @@ const UserPanelNavigation = () => {
         }
     }
     return (
-        <div className='border shadow-sm p-4 rounded'>
+        <div className='border shadow-sm p-4'>
             <ul>
                 <li className='mb-2'>
-                    <Link href={USER_DASHBOARD} className={`block p-3 text-sm rounded hover:bg-primary hover:text-white ${pathname.startsWith(USER_DASHBOARD) ? 'bg-primary text-white' : ''}`} >Dashboard</Link>
+                    <Link href={USER_DASHBOARD} className={`block p-3 text-sm hover:bg-primary hover:text-white ${pathname.startsWith(USER_DASHBOARD) ? 'bg-primary text-white' : ''}`} >Dashboard</Link>
                 </li>
                 <li className='mb-2'>
-                    <Link href={USER_PROFILE} className={`block p-3 text-sm rounded hover:bg-primary hover:text-white ${pathname.startsWith(USER_PROFILE) ? 'bg-primary text-white' : ''}`} >Profile</Link>
+                    <Link href={USER_PROFILE} className={`block p-3 text-sm hover:bg-primary hover:text-white ${pathname.startsWith(USER_PROFILE) ? 'bg-primary text-white' : ''}`} >Profile</Link>
                 </li>
                 <li className='mb-2'>
-                    <Link href={USER_ORDERS} className={`block p-3 text-sm rounded hover:bg-primary hover:text-white ${pathname.startsWith(USER_ORDERS) ? 'bg-primary text-white' : ''}`} >Orders</Link>
+                    <Link href={USER_ORDERS} className={`block p-3 text-sm hover:bg-primary hover:text-white ${pathname.startsWith(USER_ORDERS) ? 'bg-primary text-white' : ''}`} >Orders</Link>
                 </li>
 
                 <li className='mb-2'>

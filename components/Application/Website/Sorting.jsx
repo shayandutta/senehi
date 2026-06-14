@@ -22,7 +22,7 @@ const Sorting = ({ limit, setLimit, sorting, setSorting, mobileFilterOpen, setMo
                 <li className='font-semibold'>Show</li>
                 {[9, 12, 18, 24].map(limitNumber => (
                     <li key={limitNumber}  >
-                        <button type='button' onClick={() => setLimit(limitNumber)} className={`${limitNumber === limit ? 'w-8 h-8 flex justify-center items-center rounded-full bg-primary text-white text-sm' : ''} `} >
+                        <button type='button' onClick={() => setLimit(limitNumber)} className={`${limitNumber === limit ? 'w-8 h-8 flex justify-center items-center  bg-primary text-white text-sm' : ''} `} >
                             {limitNumber}
                         </button>
                     </li>

@@ -39,12 +39,12 @@ const slides = [
 ]
 
 const ArrowNext = ({ onClick }) => (
-    <button onClick={onClick} type='button' className='w-12 h-12 flex justify-center items-center rounded-full absolute z-10 top-1/2 -translate-y-1/2 bg-white/80 backdrop-blur-sm right-6 hover:bg-white transition-colors shadow-md'>
+    <button onClick={onClick} type='button' className='w-12 h-12 flex justify-center items-center  absolute z-10 top-1/2 -translate-y-1/2 bg-white/80 backdrop-blur-sm right-6 hover:bg-white transition-colors shadow-md'>
         <LuChevronRight size={22} className='text-gray-700' />
     </button>
 )
 const ArrowPrev = ({ onClick }) => (
-    <button onClick={onClick} type='button' className='w-12 h-12 flex justify-center items-center rounded-full absolute z-10 top-1/2 -translate-y-1/2 bg-white/80 backdrop-blur-sm left-6 hover:bg-white transition-colors shadow-md'>
+    <button onClick={onClick} type='button' className='w-12 h-12 flex justify-center items-center  absolute z-10 top-1/2 -translate-y-1/2 bg-white/80 backdrop-blur-sm left-6 hover:bg-white transition-colors shadow-md'>
         <LuChevronLeft size={22} className='text-gray-700' />
     </button>
 )
@@ -88,7 +88,7 @@ const MainSlider = () => {
                                     </h1>
                                     <Link
                                         href={slide.href}
-                                        className='inline-block border border-white text-white px-8 py-3 rounded-full text-sm font-medium hover:bg-white hover:text-primary transition-all duration-300'
+                                        className='inline-block border border-white text-white px-8 py-3  text-sm font-medium hover:bg-white hover:text-primary transition-all duration-300'
                                     >
                                         {slide.cta}
                                     </Link>

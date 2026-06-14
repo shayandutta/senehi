@@ -72,7 +72,7 @@ const HeroBannerVideo = () => {
                 <div className='w-full px-8 lg:px-20 flex justify-end'>
                     <div className='text-right max-w-lg'>
                         {s.badge && (
-                            <div className='inline-block border-2 border-[#c9a84c] rounded-full px-4 py-1 mb-3'>
+                            <div className='inline-block border-2 border-[#c9a84c]  px-4 py-1 mb-3'>
                                 <span className='text-[#c9a84c] text-xs font-bold tracking-widest uppercase'>{s.badge}</span>
                             </div>
                         )}

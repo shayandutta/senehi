@@ -38,7 +38,7 @@ const TermsAndConditions = () => {
                 </ul>
 
                 <p className='mt-5'><b>4. Exchange Policy:</b></p>
-                <div className='mt-3 bg-amber-50 border border-amber-200 rounded-lg p-5'>
+                <div className='mt-3 bg-amber-50 border border-amber-200  p-5'>
                     <p className='font-bold text-amber-800 mb-2'>⚠️ Important: Please read our exchange policy carefully before placing an order.</p>
                     <ul className='list-none space-y-2 text-sm text-amber-900'>
                         <li><b>7-Day Exchange Window:</b> Exchanges must be requested within <b>7 days</b> of receiving your order. Requests after 7 days will not be accepted under any circumstances.</li>

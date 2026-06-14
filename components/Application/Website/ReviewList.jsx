@@ -15,7 +15,7 @@ const ReviewList = ({ review }) => {
                     width={55}
                     height={55}
                     alt='user icon'
-                    className='rounded-lg'
+                    className=''
                 />
             </div>
             <div className='w-[calc(100%-100px)]'>
