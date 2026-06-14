@@ -46,7 +46,7 @@ const Cart = ({ light = false }) => {
         <Sheet open={open} onOpenChange={setOpen} >
             <SheetTrigger className="relative bg-transparent border-0 outline-none">
                 <BsCart2 size={25} className={light ? 'text-white hover:text-white/70' : 'text-gray-500 hover:text-primary'} />
-                <span className="absolute bg-red-500 text-white text-xs  w-4 h-4 flex justify-center items-center -right-2 -top-1">{cart.count}</span>
+                <span className="absolute bg-red-500 text-white text-xs rounded-full w-4 h-4 flex justify-center items-center -right-2 -top-1">{cart.count}</span>
             </SheetTrigger>
             <SheetContent className="sm:max-w-[450px] w-full">
                 <SheetHeader className='py-2'>
