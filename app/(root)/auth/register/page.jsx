@@ -1,7 +1,7 @@
 'use client'
 import { Card, CardContent } from '@/components/ui/card'
 import React, { useState } from 'react'
-import Logo from '@/public/assets/images/logo-black.png'
+import Logo from '@/public/assets/company/logo-nav.png'
 import Image from 'next/image'
 import { zodResolver } from "@hookform/resolvers/zod"
 import { zSchema } from '@/lib/zodSchema'
@@ -67,7 +67,7 @@ const RegisterPage = () => {
         <Card className="w-[400px]">
             <CardContent>
                 <div className='flex justify-center'>
-                    <Image src={Logo.src} width={Logo.width} height={Logo.height} alt='logo' className='max-w-[150px]' />
+                    <Image src={Logo.src} width={Logo.width} height={Logo.height} alt='Saree Elegance' className='max-w-[160px] h-auto' />
                 </div>
                 <div className='text-center'>
                     <h1 className='text-3xl font-bold'>Create Account!</h1>

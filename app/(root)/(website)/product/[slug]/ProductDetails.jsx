@@ -34,6 +34,7 @@ const MAX_RECENTLY_VIEWED = 6
 const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
     const dispatch = useDispatch()
     const cartStore = useSelector(store => store.cartStore)
+    const auth = useSelector(store => store.authStore.auth)
     const wishlistItems = useSelector(store => store.wishlistStore?.items || [])
     const isWishlisted = wishlistItems.includes(product._id)
     const router = useRouter()
@@ -106,6 +107,10 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
     }
 
     const handleBuyNow = () => {
+        if (!auth) {
+            window.dispatchEvent(new CustomEvent('openLoginModal', { detail: { message: 'Please login or register to place an order' } }))
+            return
+        }
         dispatch(addIntoCart({
             productId: product._id,
             variantId: variant._id,

@@ -6,6 +6,7 @@ import CTABanner from '@/components/Application/Website/CTABanner'
 import FanCarousel from '@/components/Application/Website/FanCarousel'
 import ShopBySize from '@/components/Application/Website/ShopBySize'
 import Testimonial from '@/components/Application/Website/Testimonial'
+import AutoLoginPopup from '@/components/Application/Website/AutoLoginPopup'
 import { GiReturnArrow } from 'react-icons/gi'
 import { FaShippingFast } from 'react-icons/fa'
 import { BiSupport } from 'react-icons/bi'
@@ -14,6 +15,7 @@ import { TbCreditCard } from 'react-icons/tb'
 const Home = () => {
     return (
         <div className='bg-white'>
+            <AutoLoginPopup />
             {/* Hero pulled up to sit behind transparent fixed header */}
             <div className='-mt-16'>
                 <HeroBannerVideo />

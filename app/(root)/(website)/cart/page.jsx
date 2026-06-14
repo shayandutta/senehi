@@ -20,6 +20,7 @@ const breadCrumb = {
 const CartPage = () => {
     const dispatch = useDispatch()
     const cart = useSelector(store => store.cartStore)
+    const auth = useSelector(store => store.authStore.auth)
 
     const [subtotal, setSubTotal] = useState(0)
     const [discount, setDiscount] = useState(0)
@@ -153,8 +154,15 @@ const CartPage = () => {
                                     </tbody>
                                 </table>
 
-                                <Button type="button" asChild className="w-full bg-black  mt-5 mb-3">
-                                    <Link href={WEBSITE_CHECKOUT}>Proceed to Checkout</Link>
+                                <Button
+                                    type="button"
+                                    className="w-full bg-black mt-5 mb-3"
+                                    onClick={() => {
+                                        if (!auth) { window.dispatchEvent(new CustomEvent('openLoginModal', { detail: { message: 'Please login or register to place an order' } })); return }
+                                        window.location.href = WEBSITE_CHECKOUT
+                                    }}
+                                >
+                                    Proceed to Checkout
                                 </Button>
 
                                 <p className='text-center'>

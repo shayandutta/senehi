@@ -23,6 +23,7 @@ const Cart = ({ light = false }) => {
 
 
     const cart = useSelector(store => store.cartStore)
+    const auth = useSelector(store => store.authStore.auth)
     const dispatch = useDispatch()
 
 
@@ -97,12 +98,17 @@ const Cart = ({ light = false }) => {
                             <Button type="button" asChild variant="secondary" className="w-[200px]" onClick={() => setOpen(false)}>
                                 <Link href={WEBSITE_CART}>View Cart</Link>
                             </Button>
-                            <Button type="button" asChild className="w-[200px]" onClick={() => setOpen(false)}>
-                                {cart.count ?
-                                    <Link href={WEBSITE_CHECKOUT}>Checkout</Link>
-                                    :
-                                    <button type="button" onClick={() => showToast('error', 'Your cart is empty!')}>Checkout</button>
-                                }
+                            <Button
+                                type="button"
+                                className="w-[200px]"
+                                onClick={() => {
+                                    if (!cart.count) { showToast('error', 'Your cart is empty!'); return }
+                                    setOpen(false)
+                                    if (!auth) { window.dispatchEvent(new CustomEvent('openLoginModal', { detail: { message: 'Please login or register to place an order' } })); return }
+                                    window.location.href = WEBSITE_CHECKOUT
+                                }}
+                            >
+                                Checkout
                             </Button>
                         </div>
                     </div>
