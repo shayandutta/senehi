@@ -27,14 +27,14 @@ const initiateSchema = zSchema.pick({
 })
 
 function buildRequestHash(params, salt) {
-    // sha512(key|txnid|amount|productinfo|firstname|email|udf1|udf2|udf3|udf4|udf5|||||salt)
-    // = 16 elements, 15 pipes
+    // sha512(key|txnid|amount|productinfo|firstname|email|udf1|udf2|udf3|udf4|udf5||||||SALT)
+    // = 17 elements, 16 pipes. After udf5: 5 empties before salt (||||||SALT = 6 pipes)
     const str = [
         params.key, params.txnid, params.amount, params.productinfo,
         params.firstname, params.email,
         params.udf1 || '', // udf1
         '', '', '', '',    // udf2, udf3, udf4, udf5
-        '', '', '', '',    // 4 empty (the ||||| after udf5)
+        '', '', '', '', '', // 5 empties after udf5
         salt
     ].join('|')
     return crypto.createHash('sha512').update(str).digest('hex')
