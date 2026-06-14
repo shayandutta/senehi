@@ -32,6 +32,7 @@ const Header = () => {
     const [showSearch, setShowSearch] = useState(false)
     const [shopOpen, setShopOpen] = useState(false)
     const [showLoginModal, setShowLoginModal] = useState(false)
+    const [loginModalMessage, setLoginModalMessage] = useState('')
     const [scrolled, setScrolled] = useState(false)
     const pathname = usePathname()
     const isHome = pathname === '/'
@@ -40,6 +41,15 @@ const Header = () => {
         const onScroll = () => setScrolled(window.scrollY > 80)
         window.addEventListener('scroll', onScroll, { passive: true })
         return () => window.removeEventListener('scroll', onScroll)
+    }, [])
+
+    useEffect(() => {
+        const handler = (e) => {
+            setLoginModalMessage(e.detail?.message || '')
+            setShowLoginModal(true)
+        }
+        window.addEventListener('openLoginModal', handler)
+        return () => window.removeEventListener('openLoginModal', handler)
     }, [])
 
     const transparent = isHome && !scrolled
@@ -158,7 +168,7 @@ const Header = () => {
                 <Search isShow={showSearch} onClose={() => setShowSearch(false)} />
             </header>
 
-            <LoginModal isOpen={showLoginModal} onClose={() => setShowLoginModal(false)} />
+            <LoginModal isOpen={showLoginModal} onClose={() => { setShowLoginModal(false); setLoginModalMessage('') }} message={loginModalMessage} />
         </>
     )
 }

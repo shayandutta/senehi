@@ -16,6 +16,7 @@ import Link from 'next/link'
 import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { useDispatch, useSelector } from 'react-redux'
+import { useRouter } from 'next/navigation'
 import { IoCloseCircleSharp } from "react-icons/io5";
 import { z } from 'zod'
 import { FaShippingFast } from "react-icons/fa";
@@ -28,6 +29,7 @@ const breadCrumb = {
 }
 const Checkout = () => {
     const dispatch = useDispatch()
+    const router = useRouter()
     const cart = useSelector(store => store.cartStore)
     const authStore = useSelector(store => store.authStore)
     const [verifiedCartData, setVerifiedCartData] = useState([])
@@ -47,6 +49,13 @@ const Checkout = () => {
     const SAVED_ADDRESS_KEY = 'saved_shipping_address'
     const [savedAddress, setSavedAddress] = useState(null)
     const [addressMode, setAddressMode] = useState('saved') // 'saved' | 'new'
+
+    useEffect(() => {
+        if (!authStore.auth) {
+            window.dispatchEvent(new CustomEvent('openLoginModal', { detail: { message: 'Please login or register to place an order' } }))
+            router.replace('/')
+        }
+    }, [authStore.auth])
 
     useEffect(() => {
         const stored = localStorage.getItem(SAVED_ADDRESS_KEY)

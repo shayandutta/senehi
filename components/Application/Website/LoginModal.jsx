@@ -8,10 +8,12 @@ import { useDispatch } from 'react-redux'
 import { login } from '@/store/reducer/authReducer'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import Image from 'next/image'
+import Logo from '@/public/assets/company/logo-nav.png'
 import { USER_DASHBOARD, WEBSITE_REGISTER, WEBSITE_RESETPASSWORD } from '@/routes/WebsiteRoute'
 import OTPVerification from '@/components/Application/OTPVerification'
 
-const LoginModal = ({ isOpen, onClose }) => {
+const LoginModal = ({ isOpen, onClose, message }) => {
     const dispatch = useDispatch()
     const router = useRouter()
     const [loading, setLoading] = useState(false)
@@ -58,21 +60,21 @@ const LoginModal = ({ isOpen, onClose }) => {
     return (
         <div className='fixed inset-0 z-[100] flex items-center justify-center p-4'>
             <div className='absolute inset-0 bg-black/60 backdrop-blur-sm' onClick={onClose} />
-            <div className='relative bg-white  shadow-2xl w-full max-w-md overflow-hidden'>
-                {/* Header */}
-                <div className='bg-primary px-6 py-5 text-white'>
-                    <div className='flex justify-between items-center'>
-                        <div>
-                            <h2 className='text-xl font-bold'>Welcome Back</h2>
-                            <p className='text-xs text-white/70 mt-0.5'>Sign in to your account</p>
-                        </div>
-                        <button onClick={onClose} className='hover:bg-white/20 p-1.5  transition-colors'>
-                            <IoMdClose size={20} />
-                        </button>
-                    </div>
-                </div>
+            <div className='relative bg-white shadow-2xl w-full max-w-sm rounded-2xl overflow-hidden'>
 
-                <div className='px-6 py-6'>
+                <button
+                    onClick={onClose}
+                    className='absolute top-4 right-4 z-10 text-gray-400 hover:text-gray-700 transition-colors'
+                >
+                    <IoMdClose size={20} />
+                </button>
+
+                <div className='px-8 pt-8 pb-7'>
+                    {/* Logo */}
+                    <div className='flex justify-center mb-5'>
+                        <Image src={Logo.src} width={Logo.width} height={Logo.height} alt='Saree Elegance' className='max-w-[140px] h-auto' />
+                    </div>
+
                     {otpEmail ? (
                         <OTPVerification
                             email={otpEmail}
@@ -80,53 +82,64 @@ const LoginModal = ({ isOpen, onClose }) => {
                             onSubmit={handleOtpVerification}
                         />
                     ) : (
-                        <form onSubmit={handleSubmit} className='space-y-4'>
-                            <div>
-                                <label className='text-sm font-semibold text-gray-700 block mb-1.5'>Email Address</label>
-                                <input
-                                    type='email'
-                                    required
-                                    value={form.email}
-                                    onChange={e => setForm({ ...form, email: e.target.value })}
-                                    placeholder='your@email.com'
-                                    className='w-full border border-gray-300  px-4 py-2.5 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary'
-                                />
+                        <>
+                            <div className='text-center mb-5'>
+                                <h2 className='text-2xl font-bold text-gray-900'>Login Into Account</h2>
+                                <p className='text-sm text-gray-500 mt-1'>
+                                    {message || 'Sign in to continue'}
+                                </p>
                             </div>
-                            <div>
-                                <label className='text-sm font-semibold text-gray-700 block mb-1.5'>Password</label>
-                                <div className='relative'>
+
+                            <form onSubmit={handleSubmit} className='space-y-4'>
+                                <div>
+                                    <label className='text-sm font-medium text-gray-700 block mb-1'>Email</label>
                                     <input
-                                        type={showPassword ? 'text' : 'password'}
+                                        type='email'
                                         required
-                                        value={form.password}
-                                        onChange={e => setForm({ ...form, password: e.target.value })}
-                                        placeholder='••••••••'
-                                        className='w-full border border-gray-300  px-4 py-2.5 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary pr-10'
+                                        value={form.email}
+                                        onChange={e => setForm({ ...form, email: e.target.value })}
+                                        placeholder='example@gmail.com'
+                                        className='w-full border border-gray-300 px-3 py-2.5 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary rounded'
                                     />
-                                    <button type='button' className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-400' onClick={() => setShowPassword(!showPassword)}>
-                                        {showPassword ? <FaRegEyeSlash size={16} /> : <FaRegEye size={16} />}
-                                    </button>
                                 </div>
-                            </div>
-                            <div className='text-right'>
-                                <Link href={WEBSITE_RESETPASSWORD} onClick={onClose} className='text-xs text-primary hover:underline'>
-                                    Forgot password?
-                                </Link>
-                            </div>
-                            <button
-                                type='submit'
-                                disabled={loading}
-                                className='w-full bg-primary text-white font-semibold py-3  hover:bg-primary/90 transition-colors disabled:opacity-60 text-sm'
-                            >
-                                {loading ? 'Signing in...' : 'Sign In'}
-                            </button>
-                            <p className='text-center text-sm text-gray-500'>
-                                New customer?{' '}
-                                <Link href={WEBSITE_REGISTER} onClick={onClose} className='text-primary font-semibold hover:underline'>
-                                    Create an account
-                                </Link>
-                            </p>
-                        </form>
+                                <div>
+                                    <label className='text-sm font-medium text-gray-700 block mb-1'>Password</label>
+                                    <div className='relative'>
+                                        <input
+                                            type={showPassword ? 'text' : 'password'}
+                                            required
+                                            value={form.password}
+                                            onChange={e => setForm({ ...form, password: e.target.value })}
+                                            placeholder='***********'
+                                            className='w-full border border-gray-300 px-3 py-2.5 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary rounded pr-10'
+                                        />
+                                        <button type='button' className='absolute right-3 top-1/2 -translate-y-1/2 text-gray-400' onClick={() => setShowPassword(!showPassword)}>
+                                            {showPassword ? <FaRegEyeSlash size={15} /> : <FaRegEye size={15} />}
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <button
+                                    type='submit'
+                                    disabled={loading}
+                                    className='w-full bg-primary text-white font-semibold py-2.5 hover:bg-primary/90 transition-colors disabled:opacity-60 text-sm rounded'
+                                >
+                                    {loading ? 'Signing in...' : 'Login'}
+                                </button>
+
+                                <div className='text-center space-y-1.5'>
+                                    <p className='text-sm text-gray-500'>
+                                        Don't have an account?{' '}
+                                        <Link href={WEBSITE_REGISTER} onClick={onClose} className='text-primary underline font-medium'>
+                                            Create account!
+                                        </Link>
+                                    </p>
+                                    <Link href={WEBSITE_RESETPASSWORD} onClick={onClose} className='block text-sm text-primary underline'>
+                                        Forgot password?
+                                    </Link>
+                                </div>
+                            </form>
+                        </>
                     )}
                 </div>
             </div>
