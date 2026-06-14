@@ -6,11 +6,11 @@ import { sendMail } from '@/lib/sendMail'
 import { orderNotification } from '@/email/orderNotification'
 
 function verifyResponseHash(data, salt) {
-    // Reverse of request hash:
-    // sha512(salt|status||||||udf5|udf4|udf3|udf2|udf1|email|firstname|productinfo|amount|txnid|key)
+    // Reverse of request hash (16 elements, 15 pipes):
+    // sha512(salt|status|||||udf5|udf4|udf3|udf2|udf1|email|firstname|productinfo|amount|txnid|key)
     const str = [
         salt, data.status,
-        '', '', '', '', '',
+        '', '', '', '',    // 4 empty (reverse of the 4 empties after udf5)
         data.udf5 || '', data.udf4 || '', data.udf3 || '', data.udf2 || '', data.udf1 || '',
         data.email, data.firstname, data.productinfo,
         data.amount, data.txnid, data.key
