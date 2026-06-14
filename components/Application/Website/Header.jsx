@@ -82,7 +82,7 @@ const Header = () => {
                             <Link href='/wishlist' className='relative'>
                                 <FiHeart className={`transition-colors ${ic}`} size={21} />
                                 {wishlistItems.length > 0 && (
-                                    <span className='absolute -top-1.5 -right-1.5 w-4 h-4 bg-primary text-white text-[9px] font-bold  flex items-center justify-center'>
+                                    <span className='absolute -top-1.5 -right-1.5 w-4 h-4 bg-primary text-white text-[9px] font-bold rounded-full flex items-center justify-center'>
                                         {wishlistItems.length}
                                     </span>
                                 )}
