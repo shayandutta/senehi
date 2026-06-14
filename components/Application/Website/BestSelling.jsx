@@ -1,9 +1,5 @@
 'use client'
-import React from 'react'
-import "slick-carousel/slick/slick.css"
-import "slick-carousel/slick/slick-theme.css"
-import Slider from "react-slick"
-import { LuChevronLeft, LuChevronRight } from "react-icons/lu"
+import React, { useState, useEffect } from 'react'
 import ProductBox from './ProductBox'
 import Link from 'next/link'
 import { WEBSITE_SHOP } from '@/routes/WebsiteRoute'
@@ -11,47 +7,32 @@ import { IoIosArrowRoundForward } from 'react-icons/io'
 import { useQuery } from '@tanstack/react-query'
 import axios from 'axios'
 
-const ArrowNext = ({ onClick }) => (
-    <button onClick={onClick} type='button' className='w-10 h-10 flex justify-center items-center rounded-full absolute z-10 top-1/2 -translate-y-1/2 bg-white shadow-md border right-0 translate-x-1/2'>
-        <LuChevronRight size={18} className='text-gray-600' />
-    </button>
-)
-const ArrowPrev = ({ onClick }) => (
-    <button onClick={onClick} type='button' className='w-10 h-10 flex justify-center items-center rounded-full absolute z-10 top-1/2 -translate-y-1/2 bg-white shadow-md border left-0 -translate-x-1/2'>
-        <LuChevronLeft size={18} className='text-gray-600' />
-    </button>
-)
-
 const BestSelling = () => {
-    const { data, isLoading } = useQuery({
+    const [visibleCount, setVisibleCount] = useState(20)
+    const [perBatch, setPerBatch] = useState(20)
+
+    useEffect(() => {
+        const mobile = window.innerWidth < 768
+        setVisibleCount(mobile ? 10 : 20)
+        setPerBatch(mobile ? 10 : 20)
+    }, [])
+
+    const { data: allProducts, isLoading } = useQuery({
         queryKey: ['best-selling'],
         queryFn: async () => {
-            const { data } = await axios.get('/api/shop?limit=8&sort=default_sorting')
+            const { data } = await axios.get('/api/shop?limit=80&sort=default_sorting')
             return data?.data?.products || []
         }
     })
 
-    const settings = {
-        dots: false,
-        infinite: true,
-        speed: 500,
-        slidesToShow: 5,
-        slidesToScroll: 1,
-        nextArrow: <ArrowNext />,
-        prevArrow: <ArrowPrev />,
-        responsive: [
-            { breakpoint: 1280, settings: { slidesToShow: 4 } },
-            { breakpoint: 1024, settings: { slidesToShow: 3 } },
-            { breakpoint: 768, settings: { slidesToShow: 2 } },
-            { breakpoint: 480, settings: { slidesToShow: 1, arrows: false } },
-        ]
-    }
+    if (isLoading || !allProducts?.length) return null
 
-    if (isLoading || !data?.length) return null
+    const visible = allProducts.slice(0, visibleCount)
+    const hasMore = visibleCount < allProducts.length
 
     return (
-        <section className='lg:px-32 px-4 py-14'>
-            <div className='flex justify-between items-center mb-8'>
+        <section className='py-14'>
+            <div className='flex justify-between items-center mb-8 px-4 lg:px-8'>
                 <h2 className='sm:text-4xl text-2xl font-light'>
                     Best <span className='font-semibold'>Selling</span>
                 </h2>
@@ -59,15 +40,23 @@ const BestSelling = () => {
                     View All <IoIosArrowRoundForward size={18} />
                 </Link>
             </div>
-            <div className='relative px-6'>
-                <Slider {...settings}>
-                    {data.map((product, i) => (
-                        <div key={product._id} className='px-2'>
-                            <ProductBox product={product} index={i} />
-                        </div>
-                    ))}
-                </Slider>
+
+            <div className='grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 lg:gap-4 px-4 lg:px-8'>
+                {visible.map((product, i) => (
+                    <ProductBox key={product._id} product={product} index={i} />
+                ))}
             </div>
+
+            {hasMore && (
+                <div className='flex justify-center mt-10'>
+                    <button
+                        onClick={() => setVisibleCount(c => c + perBatch)}
+                        className='border-2 border-gray-900 text-gray-900 font-bold text-xs tracking-widest px-10 py-3 hover:bg-gray-900 hover:text-white transition-all duration-300'
+                    >
+                        LOAD MORE
+                    </button>
+                </div>
+            )}
         </section>
     )
 }

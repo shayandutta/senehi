@@ -26,17 +26,17 @@ const ProductBox = ({ product, index = 0 }) => {
     }
 
     return (
-        <div className='group rounded-xl overflow-hidden bg-white border border-gray-100 hover:shadow-xl transition-all duration-300 hover:-translate-y-1'>
+        <div className='group overflow-hidden bg-white border border-black hover:shadow-md transition-all duration-300'>
             <Link href={WEBSITE_PRODUCT_DETAILS(product.slug)}>
                 <div className='relative overflow-hidden'>
                     {/* Status badge */}
-                    <span className='absolute top-3 left-3 z-10 bg-black/75 text-white text-[9px] font-bold px-2.5 py-1 rounded-sm tracking-widest'>
+                    <span className='absolute top-2 left-2 z-10 bg-black/80 text-white text-[9px] font-bold px-2 py-0.5 tracking-widest'>
                         {badge}
                     </span>
 
                     {/* Discount badge */}
                     {disc > 0 && (
-                        <span className='absolute bottom-10 left-3 z-10 bg-primary text-white text-[10px] font-bold px-2 py-0.5 rounded-full'>
+                        <span className='absolute bottom-8 left-2 z-10 bg-primary text-white text-[9px] font-bold px-2 py-0.5'>
                             -{disc}%
                         </span>
                     )}
@@ -45,7 +45,7 @@ const ProductBox = ({ product, index = 0 }) => {
                     <button
                         type='button'
                         onClick={handleWishlist}
-                        className={`absolute top-2.5 right-2.5 z-10 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 shadow-md ${isWishlisted ? 'bg-primary text-white scale-110' : 'bg-white/90 text-gray-400 hover:bg-white hover:text-primary'}`}
+                        className={`absolute top-2 right-2 z-10 w-7 h-7 flex items-center justify-center transition-all duration-200 shadow ${isWishlisted ? 'bg-primary text-white' : 'bg-white/90 text-gray-400 hover:bg-white hover:text-primary'}`}
                         aria-label='Add to wishlist'
                     >
                         {isWishlisted ? <FaHeart size={13} /> : <FiHeart size={13} />}
@@ -54,7 +54,7 @@ const ProductBox = ({ product, index = 0 }) => {
                     <img
                         src={imgSrc}
                         alt={product?.media?.[0]?.alt || product?.name}
-                        className='w-full lg:h-[320px] sm:h-[260px] h-[200px] object-cover object-top group-hover:scale-105 transition-transform duration-500'
+                        className='w-full lg:h-[360px] sm:h-[300px] h-[240px] object-cover object-top group-hover:scale-105 transition-transform duration-500'
                     />
 
                     {/* Quick view overlay */}
@@ -62,7 +62,7 @@ const ProductBox = ({ product, index = 0 }) => {
                         Quick View
                     </div>
                 </div>
-                <div className='p-3'>
+                <div className='p-2'>
                     <h4 className='text-sm font-semibold text-gray-800 line-clamp-2 mb-1 group-hover:text-primary transition-colors'>
                         {product?.name}
                     </h4>

@@ -19,7 +19,9 @@ import { SlidersHorizontal } from 'lucide-react'
 import Link from 'next/link'
 
 const Shop = () => {
-    const searchParams = useSearchParams().toString()
+    const rawParams = useSearchParams()
+    const searchParams = rawParams.toString()
+    const searchQuery = rawParams.get('q') || ''
     const [limit] = useState(12)
     const [sorting, setSorting] = useState('default_sorting')
     const [isMobileFilter, setIsMobileFilter] = useState(false)
@@ -55,12 +57,21 @@ const Shop = () => {
                 {/* Header row */}
                 <div className='flex justify-between items-center mb-6'>
                     <div>
-                        <h1 className='text-2xl font-light'>
-                            Our <span className='font-semibold'>Collection</span>
-                        </h1>
-                        <p className='text-sm text-gray-500 mt-1'>
-                            {allProducts.length} products found
-                        </p>
+                        {searchQuery ? (
+                            <>
+                                <h1 className='text-2xl font-light'>
+                                    Results for <span className='font-bold'>&ldquo;{searchQuery}&rdquo;</span>
+                                </h1>
+                                <p className='text-sm text-gray-500 mt-1'>{allProducts.length} products found</p>
+                            </>
+                        ) : (
+                            <>
+                                <h1 className='text-2xl font-light'>
+                                    Our <span className='font-semibold'>Collection</span>
+                                </h1>
+                                <p className='text-sm text-gray-500 mt-1'>{allProducts.length} products found</p>
+                            </>
+                        )}
                     </div>
                     <div className='flex items-center gap-3'>
                         {windowSize.width < 1024 && (

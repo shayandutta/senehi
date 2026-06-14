@@ -4,28 +4,37 @@ import { WEBSITE_SHOP } from '@/routes/WebsiteRoute'
 
 const CTABanner = () => {
     return (
-        <section className='relative overflow-hidden bg-[#1a0a0e] min-h-[420px] flex items-center'>
-            <img
-                src='https://picsum.photos/seed/cta-banner/1400/420.jpg'
-                alt='Festive collection'
-                className='absolute inset-0 w-full h-full object-cover opacity-50'
-            />
-            <div className='relative z-10 lg:px-32 px-8 py-16 max-w-xl'>
-                <p className='text-xs font-semibold tracking-[0.3em] uppercase text-amber-400 mb-3'>
-                    Find Our Deals
-                </p>
-                <h2 className='text-3xl sm:text-5xl font-light text-white leading-tight mb-6'>
-                    Discover Festive<br />
-                    <span className='font-semibold'>Wardrobe Now on Sale</span>
-                </h2>
-                <Link
-                    href={WEBSITE_SHOP}
-                    className='inline-block border border-white text-white px-8 py-3 rounded-full text-sm font-medium hover:bg-white hover:text-primary transition-all duration-300'
-                >
-                    Don&apos;t Miss Out
-                </Link>
+        <section className='px-6 lg:px-16 py-8'>
+            <div className='flex overflow-hidden rounded-2xl bg-[#f5ede0]' style={{ minHeight: 240 }}>
+                {/* Left: text */}
+                <div className='flex-1 px-8 py-10 flex flex-col justify-center'>
+                    <p className='text-gray-800 text-xl sm:text-2xl font-light leading-snug'>
+                        One Outfit.<br />
+                        Multiple Functions?{' '}
+                        <span className='font-black italic text-primary' style={{ fontFamily: 'Georgia, serif' }}>Risky.</span>
+                    </p>
+                    <p className='text-gray-500 text-sm mt-2'>Don&apos;t settle for just one.</p>
+                    <div className='mt-4'>
+                        <p className='text-[11px] font-black tracking-widest text-gray-500 uppercase'>Kurties</p>
+                        <p className='text-xl font-light text-gray-900'>Starting at <span className='font-black text-2xl'>₹1895</span></p>
+                    </div>
+                    <Link
+                        href={`${WEBSITE_SHOP}?category=kurties`}
+                        className='inline-block mt-5 border-2 border-gray-800 text-gray-800 font-bold text-xs tracking-widest px-6 py-2.5 hover:bg-gray-800 hover:text-white transition-all duration-300 w-fit'
+                    >
+                        SHOP NOW
+                    </Link>
+                </div>
+
+                {/* Right: model image */}
+                <div className='w-[55%] shrink-0 hidden sm:block'>
+                    <img
+                        src='https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=800&h=500&fit=crop&q=85'
+                        alt='Kurta sets'
+                        className='w-full h-full object-cover object-top'
+                    />
+                </div>
             </div>
-            <div className='absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent pointer-events-none' />
         </section>
     )
 }

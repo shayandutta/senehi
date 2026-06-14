@@ -1,80 +1,84 @@
+'use client'
 import Link from 'next/link'
 import React from 'react'
 import { WEBSITE_SHOP } from '@/routes/WebsiteRoute'
 
 const categories = [
-    { name: 'Sarees', slug: 'sarees', img: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=300&q=80' },
-    { name: 'Anarkali Suits', slug: 'anarkali-suits', img: 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?w=300&q=80' },
-    { name: 'Kurta Sets', slug: 'kurta-sets', img: 'https://images.unsplash.com/photo-1594938298603-c8148c4b4503?w=300&q=80' },
-    { name: 'Lehengas', slug: 'lehengas', img: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=300&q=80' },
-    { name: 'Bridal Sarees', slug: 'bridal-sarees', img: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=300&q=80' },
-    { name: 'Designer Suits', slug: 'designer-suits', img: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=300&q=80' },
-    { name: 'Festive Wear', slug: 'festive-wear', img: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=300&q=80' },
-    { name: 'Party Wear', slug: 'party-wear', img: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=300&q=80' },
+    { name: 'Saree', slug: 'saree', img: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=300&h=400&fit=crop&q=80' },
+    { name: 'Lehenga', slug: 'lehenga', img: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=300&h=400&fit=crop&q=80' },
+    { name: 'Gown', slug: 'gown', img: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=300&h=400&fit=crop&q=80' },
+    { name: 'Salwar Suit', slug: 'salwar-suit', img: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=300&h=400&fit=crop&q=80' },
+    { name: 'Kurties', slug: 'kurties', img: 'https://picsum.photos/seed/kurties-cat/300/400' },
+    { name: 'Plazzo', slug: 'plazzo', img: 'https://images.unsplash.com/photo-1532375810709-75b1da00537c?w=300&h=400&fit=crop&q=80' },
 ]
 
-const CategoryItem = ({ cat }) => (
-    <Link
-        href={`${WEBSITE_SHOP}?category=${cat.slug}`}
-        className='flex flex-col items-center gap-3 group shrink-0'
-    >
-        <div className='relative'>
-            <div className='absolute inset-0 rounded-full border-2 border-primary/0 group-hover:border-primary/60 transition-all duration-500 scale-110 group-hover:scale-100' />
-            <div className='w-20 h-20 sm:w-24 sm:h-24 lg:w-24 lg:h-24 rounded-full overflow-hidden border-4 border-white shadow-lg group-hover:shadow-xl group-hover:scale-105 transition-all duration-400 ring-2 ring-primary/20 group-hover:ring-primary/50'>
-                <img
-                    src={cat.img}
-                    alt={cat.name}
-                    className='w-full h-full object-cover group-hover:scale-110 transition-transform duration-500'
-                />
-            </div>
+const Star = () => (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="#c9a84c" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z" />
+    </svg>
+)
+
+const SpecialCard = ({ label, href, w = 120, h = 160 }) => (
+    <Link href={href} className='flex flex-col items-center gap-2 shrink-0 group'>
+        <div
+            className='relative flex items-center justify-center overflow-hidden shadow-md group-hover:shadow-lg transition-shadow'
+            style={{ width: w, height: h, borderRadius: 14, background: 'oklch(0.34 0.165 18)' }}
+        >
+            {/* Corner stars */}
+            <span className='absolute top-2 left-2'><Star /></span>
+            <span className='absolute top-2 right-2'><Star /></span>
+            <span className='absolute bottom-2 left-2'><Star /></span>
+            <span className='absolute bottom-2 right-2'><Star /></span>
+            <span className='text-white font-black text-xl tracking-widest text-center leading-tight px-2'>
+                {label}
+            </span>
         </div>
-        <span className='text-xs sm:text-sm font-semibold text-center text-gray-700 group-hover:text-primary transition-colors max-w-[90px] leading-tight'>
-            {cat.name}
+        <span className='text-[11px] font-semibold tracking-widest uppercase text-gray-600 text-center'>
+            {label === 'SALE' ? 'Sale' : 'New Arrival'}
         </span>
     </Link>
 )
 
 const CategoryCircles = () => {
     return (
-        <section className='py-14 bg-white overflow-hidden'>
-            <div className='text-center mb-8 lg:px-32 px-4'>
-                <p className='text-xs font-bold tracking-widest text-primary uppercase mb-1'>Collections</p>
-                <h2 className='text-3xl sm:text-4xl font-light'>
-                    Shop By <span className='font-bold'>Category</span>
-                </h2>
-            </div>
-
-            {/* Desktop: static centered row */}
-            <div className='hidden lg:flex justify-center gap-8 lg:px-32 px-4'>
-                {categories.map((cat) => (
-                    <CategoryItem key={cat.slug} cat={cat} />
+        <section className='py-6'>
+            {/* Desktop: stretch edge to edge */}
+            <div className='hidden lg:flex justify-between items-start px-10'>
+                <SpecialCard label='SALE' href={`${WEBSITE_SHOP}?sale=true`} w={140} h={185} />
+                {categories.map(cat => (
+                    <Link key={cat.slug} href={`${WEBSITE_SHOP}?category=${cat.slug}`} className='flex flex-col items-center gap-2 group'>
+                        <div
+                            className='overflow-hidden shadow-md group-hover:shadow-lg transition-all group-hover:scale-[1.03] duration-300'
+                            style={{ width: 140, height: 185, borderRadius: 16 }}
+                        >
+                            <img src={cat.img} alt={cat.name} className='w-full h-full object-cover' onError={(e) => { e.target.style.display = 'none'; e.target.parentNode.style.background = '#111' }} />
+                        </div>
+                        <span className='text-[11px] font-semibold tracking-widest uppercase text-gray-600 text-center max-w-[130px]'>
+                            {cat.name}
+                        </span>
+                    </Link>
                 ))}
+                <SpecialCard label='NEW ARRIVAL' href={`${WEBSITE_SHOP}`} w={140} h={185} />
             </div>
 
-            {/* Mobile/Tablet: continuous auto-scroll marquee */}
-            <div className='lg:hidden relative'>
-                <style>{`
-                    @keyframes categoryScroll {
-                        0%   { transform: translateX(0); }
-                        100% { transform: translateX(-50%); }
-                    }
-                    .category-marquee {
-                        display: flex;
-                        gap: 1.5rem;
-                        width: max-content;
-                        animation: categoryScroll 18s linear infinite;
-                    }
-                    .category-marquee:hover {
-                        animation-play-state: paused;
-                    }
-                `}</style>
-                <div className='overflow-hidden py-2'>
-                    <div className='category-marquee'>
-                        {/* Render twice for seamless loop */}
-                        {[...categories, ...categories].map((cat, i) => (
-                            <CategoryItem key={`${cat.slug}-${i}`} cat={cat} />
-                        ))}
-                    </div>
+            {/* Mobile: horizontal scroll */}
+            <div className='lg:hidden overflow-x-auto scrollbar-hide px-4'>
+                <div className='flex gap-3 pb-2' style={{ width: 'max-content' }}>
+                    <SpecialCard label='SALE' href={`${WEBSITE_SHOP}?sale=true`} w={100} h={135} />
+                    {categories.map(cat => (
+                        <Link key={cat.slug} href={`${WEBSITE_SHOP}?category=${cat.slug}`} className='flex flex-col items-center gap-2 group'>
+                            <div
+                                className='overflow-hidden shadow-md'
+                                style={{ width: 100, height: 135, borderRadius: 12 }}
+                            >
+                                <img src={cat.img} alt={cat.name} className='w-full h-full object-cover' onError={(e) => { e.target.style.display = 'none'; e.target.parentNode.style.background = '#111' }} />
+                            </div>
+                            <span className='text-[10px] font-semibold tracking-wider uppercase text-gray-600 text-center max-w-[90px]'>
+                                {cat.name}
+                            </span>
+                        </Link>
+                    ))}
+                    <SpecialCard label='NEW ARRIVAL' href={`${WEBSITE_SHOP}`} w={100} h={135} />
                 </div>
             </div>
         </section>

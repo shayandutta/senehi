@@ -16,7 +16,7 @@ import { WEBSITE_CART, WEBSITE_CHECKOUT } from "@/routes/WebsiteRoute";
 import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { showToast } from "@/lib/showToast";
-const Cart = () => {
+const Cart = ({ light = false }) => {
     const [open, setOpen] = useState(false)
     const [subtotal, setSubTotal] = useState(0)
     const [discount, setDiscount] = useState(0)
@@ -44,8 +44,8 @@ const Cart = () => {
 
     return (
         <Sheet open={open} onOpenChange={setOpen} >
-            <SheetTrigger className="relative">
-                <BsCart2 size={25} className="text-gray-500 hover:text-primary" />
+            <SheetTrigger className="relative bg-transparent border-0 outline-none">
+                <BsCart2 size={25} className={light ? 'text-white hover:text-white/70' : 'text-gray-500 hover:text-primary'} />
                 <span className="absolute bg-red-500 text-white text-xs rounded-full w-4 h-4 flex justify-center items-center -right-2 -top-1">{cart.count}</span>
             </SheetTrigger>
             <SheetContent className="sm:max-w-[450px] w-full">

@@ -84,35 +84,35 @@ const Testimonial = () => {
     const avgRating = (testimonials.reduce((a, b) => a + b.rating, 0) / total).toFixed(1)
 
     return (
-        <section className='bg-gradient-to-br from-[#1a0a0e] to-[#2d1220] lg:px-32 px-4 py-20'>
+        <section className='lg:px-32 px-4 py-20'>
             {/* Header */}
             <div className='text-center mb-12'>
-                <p className='text-xs font-bold tracking-widest text-primary uppercase mb-2'>Testimonials</p>
-                <h2 className='text-3xl sm:text-4xl font-light text-white mb-3'>
-                    What Our <span className='font-bold text-primary'>Customers Say</span>
+                <p className='text-xs font-bold tracking-widest text-black/50 uppercase mb-2'>Testimonials</p>
+                <h2 className='text-3xl sm:text-4xl font-light text-gray-900 mb-3'>
+                    What Our <span className='font-bold text-gray-900'>Customers Say</span>
                 </h2>
-                <p className='text-white/50 text-sm mb-6'>Real reviews from real customers who love Saree Elegance</p>
+                <p className='text-black/60 text-sm mb-6'>Real reviews from real customers who love Saree Elegance</p>
 
                 {/* Rating summary */}
                 <div className='flex items-center justify-center gap-6 flex-wrap'>
                     <div className='text-center'>
-                        <p className='text-5xl font-black text-white'>{avgRating}</p>
+                        <p className='text-5xl font-black text-gray-900'>{avgRating}</p>
                         <div className='flex items-center gap-0.5 justify-center mt-1'>
                             {Array.from({ length: 5 }).map((_, i) => (
-                                <IoStar key={i} size={16} className='text-amber-400' />
+                                <IoStar key={i} size={16} className='text-amber-500' />
                             ))}
                         </div>
-                        <p className='text-white/40 text-xs mt-1'>Average Rating</p>
+                        <p className='text-black/50 text-xs mt-1'>Average Rating</p>
                     </div>
-                    <div className='h-12 w-px bg-white/20 hidden sm:block' />
+                    <div className='h-12 w-px bg-black/20 hidden sm:block' />
                     <div className='text-center'>
-                        <p className='text-5xl font-black text-white'>2.4K+</p>
-                        <p className='text-white/40 text-xs mt-1'>Happy Customers</p>
+                        <p className='text-5xl font-black text-gray-900'>2.4K+</p>
+                        <p className='text-black/50 text-xs mt-1'>Happy Customers</p>
                     </div>
-                    <div className='h-12 w-px bg-white/20 hidden sm:block' />
+                    <div className='h-12 w-px bg-black/20 hidden sm:block' />
                     <div className='text-center'>
-                        <p className='text-5xl font-black text-white'>98%</p>
-                        <p className='text-white/40 text-xs mt-1'>Would Recommend</p>
+                        <p className='text-5xl font-black text-gray-900'>98%</p>
+                        <p className='text-black/50 text-xs mt-1'>Would Recommend</p>
                     </div>
                 </div>
             </div>
@@ -121,34 +121,27 @@ const Testimonial = () => {
             <Slider {...settings}>
                 {testimonials.map((item, i) => (
                     <div key={i} className='px-3 pb-8'>
-                        <div className='bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors duration-300 h-full'>
-                            {/* Quote icon */}
-                            <FaQuoteLeft size={24} className='text-primary/40 mb-4' />
-
-                            {/* Review text */}
-                            <p className='text-white/80 text-sm leading-relaxed mb-5 line-clamp-4'>{item.review}</p>
-
-                            {/* Rating */}
+                        <div className='bg-black/5 border border-black/10 rounded-2xl p-6 hover:bg-black/10 transition-colors duration-300 h-full'>
+                            <FaQuoteLeft size={24} className='text-black/25 mb-4' />
+                            <p className='text-gray-800 text-sm leading-relaxed mb-5 line-clamp-4'>{item.review}</p>
                             <div className='flex items-center gap-1 mb-4'>
                                 {Array.from({ length: item.rating }).map((_, j) => (
-                                    <IoStar key={j} size={14} className='text-amber-400' />
+                                    <IoStar key={j} size={14} className='text-amber-500' />
                                 ))}
                                 {Array.from({ length: 5 - item.rating }).map((_, j) => (
-                                    <IoStar key={j + 5} size={14} className='text-white/20' />
+                                    <IoStar key={j + 5} size={14} className='text-black/20' />
                                 ))}
                             </div>
-
-                            {/* Divider */}
-                            <div className='border-t border-white/10 pt-4 flex items-center gap-3'>
+                            <div className='border-t border-black/10 pt-4 flex items-center gap-3'>
                                 <div className={`w-10 h-10 rounded-full ${item.color} flex items-center justify-center text-white font-bold text-sm shrink-0`}>
                                     {item.avatar}
                                 </div>
                                 <div className='flex-1 min-w-0'>
                                     <div className='flex items-center gap-1'>
-                                        <p className='font-bold text-sm text-white'>{item.name}</p>
-                                        <MdVerified size={14} className='text-primary shrink-0' />
+                                        <p className='font-bold text-sm text-gray-900'>{item.name}</p>
+                                        <MdVerified size={14} className='text-blue-600 shrink-0' />
                                     </div>
-                                    <p className='text-xs text-white/40 truncate'>{item.location} • {item.product}</p>
+                                    <p className='text-xs text-black/50 truncate'>{item.location} • {item.product}</p>
                                 </div>
                             </div>
                         </div>

@@ -14,7 +14,7 @@ const layout = ({ children }) => {
     return (
         <div className={nunito.className}>
             <Header />
-            <main>
+            <main className='pt-[70px]'>
                 {children}
             </main>
             <Footer />

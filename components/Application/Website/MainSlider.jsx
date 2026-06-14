@@ -20,14 +20,14 @@ const slides = [
         tag: 'New Arrivals 2026',
         title: 'Discover Heritage\nWeaves',
         cta: 'Explore Now',
-        href: `${WEBSITE_SHOP}?category=sarees`,
+        href: `${WEBSITE_SHOP}?category=saree`,
     },
     {
         img: 'https://picsum.photos/seed/slide-3/1400/700.jpg',
         tag: 'Festive Season Special',
         title: 'Bridal Collection\n2026',
         cta: 'View Collection',
-        href: `${WEBSITE_SHOP}?category=bridal-sarees`,
+        href: `${WEBSITE_SHOP}?category=lehenga`,
     },
     {
         img: 'https://picsum.photos/seed/slide-4/1400/700.jpg',

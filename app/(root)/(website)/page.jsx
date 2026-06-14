@@ -1,14 +1,11 @@
 import HeroBannerVideo from '@/components/Application/Website/HeroBannerVideo'
-import MarqueeBar from '@/components/Application/Website/MarqueeBar'
 import CategoryCircles from '@/components/Application/Website/CategoryCircles'
-import FeaturedProduct from '@/components/Application/Website/FeaturedProduct'
-import BrandTagline from '@/components/Application/Website/BrandTagline'
 import BestSelling from '@/components/Application/Website/BestSelling'
-import FlashSaleBanner from '@/components/Application/Website/FlashSaleBanner'
+import StealTheDeal from '@/components/Application/Website/StealTheDeal'
 import CTABanner from '@/components/Application/Website/CTABanner'
+import FanCarousel from '@/components/Application/Website/FanCarousel'
+import ShopBySize from '@/components/Application/Website/ShopBySize'
 import Testimonial from '@/components/Application/Website/Testimonial'
-import VideoSection from '@/components/Application/Website/VideoSection'
-import InstagramSection from '@/components/Application/Website/InstagramSection'
 import { GiReturnArrow } from 'react-icons/gi'
 import { FaShippingFast } from 'react-icons/fa'
 import { BiSupport } from 'react-icons/bi'
@@ -16,50 +13,29 @@ import { TbCreditCard } from 'react-icons/tb'
 
 const Home = () => {
     return (
-        <>
-            {/* Hero Video Banner */}
-            <HeroBannerVideo />
+        <div className='bg-white'>
+            {/* Hero pulled up to sit behind transparent fixed header */}
+            <div className='-mt-[70px]'>
+                <HeroBannerVideo />
+            </div>
 
-            {/* Announcement Marquee */}
-            <MarqueeBar />
-
-            {/* Category Circles */}
             <CategoryCircles />
+            <StealTheDeal />
+            <CTABanner />
+            <FanCarousel />
+            <ShopBySize />
 
-            {/* Curated For You */}
-            <FeaturedProduct title="Curated for You" limit={8} />
-
-            {/* Best Selling Slider */}
-            <section className='bg-[#fdf8f5]'>
+            {/* Bestsellers */}
+            <section className='py-12'>
                 <BestSelling />
             </section>
 
-            {/* Brand Tagline */}
-            <BrandTagline />
-
-            {/* Video Section */}
-            <VideoSection />
-
-            {/* Top Trending Collection */}
-            <FeaturedProduct title="Top Trending Collection" limit={4} />
-
-            {/* Flash Sale Banner */}
-            <FlashSaleBanner />
-
-            {/* Featured Collection */}
-            <FeaturedProduct title="Featured Collection" limit={8} />
-
-            {/* Happy Customers / Testimonials */}
+            {/* Testimonials + Trust Badges — single gradient block */}
+            <div style={{ background: 'linear-gradient(180deg, #f9b8d4 0%, #fad4e8 50%, #f9b8d4 100%)' }}>
             <Testimonial />
 
-            {/* Instagram Integration */}
-            <InstagramSection />
-
-            {/* CTA Banner */}
-            <CTABanner />
-
             {/* Trust Badges */}
-            <section className='lg:px-32 px-4 border-t py-12 bg-white'>
+            <section className='lg:px-32 px-4 py-12'>
                 <div className='grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 gap-8'>
                     {[
                         { icon: <FaShippingFast size={28} />, title: 'Free Shipping', desc: 'For orders over ₹999' },
@@ -68,16 +44,17 @@ const Home = () => {
                         { icon: <TbCreditCard size={28} />, title: 'Flexible Payment', desc: 'Pay with multiple credit cards' },
                     ].map(({ icon, title, desc }) => (
                         <div key={title} className='flex items-start gap-4'>
-                            <div className='text-primary mt-1'>{icon}</div>
+                            <div className='text-gray-900 mt-1'>{icon}</div>
                             <div>
                                 <h3 className='font-semibold text-gray-900'>{title}</h3>
-                                <p className='text-sm text-gray-500'>{desc}</p>
+                                <p className='text-sm text-black/60'>{desc}</p>
                             </div>
                         </div>
                     ))}
                 </div>
             </section>
-        </>
+            </div>
+        </div>
     )
 }
 
