@@ -1,11 +1,19 @@
 'use client'
 import React, { useState, useEffect, useCallback } from 'react'
 
-const slides = [
-    { img: '/assets/company/banner-test.jpeg' },
+const desktopSlides = [
+    { img: '/assets/company/banner-web-1.png' },
+    { img: '/assets/company/banner-web-2.png' },
+    { img: '/assets/company/banner-web-3.png' },
 ]
 
-const HeroBannerVideo = () => {
+const mobileSlides = [
+    { img: '/assets/company/banner-mob-1.png' },
+    { img: '/assets/company/banner-mob-2.png' },
+    { img: '/assets/company/banner-mob-3.png' },
+]
+
+const BannerSlider = ({ slides, mobile }) => {
     const [active, setActive] = useState(0)
     const [transitioning, setTransitioning] = useState(false)
     const touchStartX = React.useRef(null)
@@ -13,16 +21,10 @@ const HeroBannerVideo = () => {
     const goTo = useCallback((idx) => {
         if (transitioning) return
         setTransitioning(true)
-        setTimeout(() => {
-            setActive(idx)
-            setTransitioning(false)
-        }, 300)
+        setTimeout(() => { setActive(idx); setTransitioning(false) }, 300)
     }, [transitioning])
 
-    const handleTouchStart = (e) => {
-        touchStartX.current = e.touches[0].clientX
-    }
-
+    const handleTouchStart = (e) => { touchStartX.current = e.touches[0].clientX }
     const handleTouchEnd = (e) => {
         if (touchStartX.current === null) return
         const diff = touchStartX.current - e.changedTouches[0].clientX
@@ -33,15 +35,13 @@ const HeroBannerVideo = () => {
     }
 
     useEffect(() => {
-        const t = setInterval(() => {
-            goTo((active + 1) % slides.length)
-        }, 5000)
+        const t = setInterval(() => goTo((active + 1) % slides.length), 5000)
         return () => clearInterval(t)
     }, [active, goTo])
 
     return (
         <section
-            className='relative w-full overflow-hidden'
+            className={`relative w-full overflow-hidden ${mobile ? 'block md:hidden' : 'hidden md:block'}`}
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
         >
@@ -50,13 +50,10 @@ const HeroBannerVideo = () => {
                     key={i}
                     src={sl.img}
                     alt=''
-                    className={`w-full md:h-auto md:block h-[70vw] object-cover object-center transition-opacity duration-700 ${i === active ? 'opacity-100' : 'opacity-0 absolute inset-0'}`}
+                    className={`w-full h-auto block transition-opacity duration-700 ${i === active ? 'opacity-100' : 'opacity-0 absolute inset-0'}`}
                     aria-hidden={i !== active}
                 />
             ))}
-
-
-            {/* Dot indicators */}
             <div className='absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2 z-10'>
                 {slides.map((_, i) => (
                     <button
@@ -68,6 +65,15 @@ const HeroBannerVideo = () => {
                 ))}
             </div>
         </section>
+    )
+}
+
+const HeroBannerVideo = () => {
+    return (
+        <>
+            <BannerSlider slides={mobileSlides} mobile={true} />
+            <BannerSlider slides={desktopSlides} mobile={false} />
+        </>
     )
 }
 

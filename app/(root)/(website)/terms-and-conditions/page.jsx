@@ -57,7 +57,7 @@ const TermsAndConditions = () => {
                                 <li>Color variations due to screen display differences</li>
                             </ul>
                         </li>
-                        <li><b>How to Initiate Exchange:</b> Email us at <a href='mailto:hello@sareeelegance.com' className='text-primary underline'>hello@sareeelegance.com</a> within 7 days with your order number, clear photos of the damage/wrong product, and a brief description. Our team will review and respond within 2 business days.</li>
+                        <li><b>How to Initiate Exchange:</b> Email us at <a href='mailto:wearzofashion@gmail.com' className='text-primary underline'>wearzofashion@gmail.com</a> within 7 days with your order number, clear photos of the damage/wrong product, and a brief description. Our team will review and respond within 2 business days.</li>
                     </ul>
                     <p className='text-xs text-amber-600 mt-3'>Note: We do not offer cash refunds. All eligible cases will be resolved through product exchange only.</p>
                 </div>
