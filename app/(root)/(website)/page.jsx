@@ -28,7 +28,7 @@ const Home = () => {
             <ShopBySize />
 
             {/* Bestsellers */}
-            <section className='py-12'>
+            <section className='pt-0 pb-12'>
                 <BestSelling />
             </section>
 
