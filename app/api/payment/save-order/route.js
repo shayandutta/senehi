@@ -22,8 +22,10 @@ export async function POST(request) {
         })
 
         const orderSchema = zSchema.pick({
-            name: true, email: true, phone: true, country: true, state: true, city: true, pincode: true, landmark: true, ordernote: true
+            name: true, email: true, phone: true, state: true, city: true, pincode: true, ordernote: true
         }).extend({
+            country: z.string().optional(),
+            landmark: z.string().optional(),
             userId: z.string().optional(),
             razorpay_payment_id: z.string().min(3, 'Payment id is required.'),
             razorpay_order_id: z.string().min(3, 'Order id is required.'),

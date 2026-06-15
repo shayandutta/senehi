@@ -50,6 +50,13 @@ const Checkout = () => {
     const [savedAddress, setSavedAddress] = useState(null)
     const [addressMode, setAddressMode] = useState('saved') // 'saved' | 'new'
 
+    useEffect(() => {
+        const script = document.createElement('script')
+        script.src = 'https://checkout.razorpay.com/v1/checkout.js'
+        document.body.appendChild(script)
+        return () => { if (document.body.contains(script)) document.body.removeChild(script) }
+    }, [])
+
     const [authChecked, setAuthChecked] = useState(false)
     useEffect(() => {
         setAuthChecked(true)
@@ -150,11 +157,9 @@ const Checkout = () => {
         name: true,
         email: true,
         phone: true,
-        country: true,
         state: true,
         city: true,
         pincode: true,
-        landmark: true,
         ordernote: true
     }).extend({
         userId: z.string().optional()
@@ -166,11 +171,9 @@ const Checkout = () => {
             name: '',
             email: '',
             phone: '',
-            country: '',
             state: '',
             city: '',
             pincode: '',
-            landmark: '',
             ordernote: '',
             userId: authStore?.auth?._id,
         }
@@ -185,7 +188,7 @@ const Checkout = () => {
 
     const deliverHere = () => {
         const a = savedAddress
-        const fields = ['name', 'email', 'phone', 'country', 'state', 'city', 'pincode', 'landmark', 'ordernote']
+        const fields = ['name', 'email', 'phone', 'state', 'city', 'pincode', 'ordernote']
         fields.forEach(f => orderForm.setValue(f, a[f] || ''))
         orderForm.handleSubmit(placeOrder)()
     }
@@ -194,8 +197,8 @@ const Checkout = () => {
         // Save address for next visit
         const addressToSave = {
             name: formData.name, email: formData.email, phone: formData.phone,
-            country: formData.country, state: formData.state, city: formData.city,
-            pincode: formData.pincode, landmark: formData.landmark, ordernote: formData.ordernote || ''
+            state: formData.state, city: formData.city,
+            pincode: formData.pincode, ordernote: formData.ordernote || ''
         }
         localStorage.setItem(SAVED_ADDRESS_KEY, JSON.stringify(addressToSave))
         setSavedAddress(addressToSave)
@@ -211,39 +214,48 @@ const Checkout = () => {
                 sellingPrice: cartItem.sellingPrice,
             }))
 
-            const { data: initiateData } = await axios.post('/api/payment/payu-initiate', {
-                ...formData,
-                products,
-                subtotal,
-                discount,
-                couponDiscountAmount,
-                totalAmount,
-            })
+            const { data: orderIdData } = await axios.post('/api/payment/get-order-id', { amount: totalAmount })
+            if (!orderIdData.success) throw new Error(orderIdData.message)
 
-            if (!initiateData.success) throw new Error(initiateData.message)
+            const razorpayOrderId = orderIdData.data
 
-            const payuParams = initiateData.data
+            const options = {
+                key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
+                amount: totalAmount * 100,
+                currency: 'INR',
+                name: 'Ayesha',
+                description: 'Order Payment',
+                order_id: razorpayOrderId,
+                handler: async (razorpayResponse) => {
+                    try {
+                        const { data: saveData } = await axios.post('/api/payment/save-order', {
+                            ...formData,
+                            ...razorpayResponse,
+                            products,
+                            subtotal,
+                            discount,
+                            couponDiscountAmount,
+                            totalAmount,
+                        })
+                        if (!saveData.success) throw new Error(saveData.message)
+                        showToast('success', 'Order placed successfully!')
+                        dispatch(clearCart())
+                        router.push(`/order-details/${razorpayResponse.razorpay_order_id}`)
+                    } catch (err) {
+                        showToast('error', err.message)
+                    }
+                },
+                prefill: {
+                    name: formData.name,
+                    email: formData.email,
+                    contact: formData.phone,
+                },
+                theme: { color: '#1c1917' },
+                modal: { ondismiss: () => setPlacingOrder(false) }
+            }
 
-            // Dynamically build and submit a form to PayU
-            const form = document.createElement('form')
-            form.method = 'POST'
-            form.action = payuParams.action
-
-            const fields = ['key', 'txnid', 'amount', 'productinfo', 'firstname', 'email',
-                'phone', 'surl', 'furl', 'hash', 'udf1']
-
-            fields.forEach(key => {
-                if (payuParams[key] !== undefined) {
-                    const input = document.createElement('input')
-                    input.type = 'hidden'
-                    input.name = key
-                    input.value = payuParams[key]
-                    form.appendChild(input)
-                }
-            })
-
-            document.body.appendChild(form)
-            form.submit()
+            const rzp = new window.Razorpay(options)
+            rzp.open()
 
         } catch (error) {
             showToast('error', error.message)
@@ -285,10 +297,10 @@ const Checkout = () => {
                                         <p className='font-bold text-gray-900 text-lg'>{savedAddress.name}</p>
                                         <p className='text-sm text-gray-600 mt-1'>{savedAddress.phone} &nbsp;•&nbsp; {savedAddress.email}</p>
                                         <p className='text-sm text-gray-700 mt-2 leading-relaxed'>
-                                            {[savedAddress.landmark, savedAddress.city, savedAddress.state, savedAddress.pincode, savedAddress.country].filter(Boolean).join(', ')}
+                                            {[savedAddress.city, savedAddress.state, savedAddress.pincode].filter(Boolean).join(', ')}
                                         </p>
                                         {savedAddress.ordernote && (
-                                            <p className='text-xs text-gray-400 mt-1'>Note: {savedAddress.ordernote}</p>
+                                            <p className='text-xs text-gray-400 mt-1'>Address: {savedAddress.ordernote}</p>
                                         )}
                                     </div>
                                     <span className='bg-green-100 text-green-700 text-xs font-bold px-3 py-1  whitespace-nowrap'>Default</span>
@@ -374,22 +386,6 @@ const Checkout = () => {
                                     <div className='mb-3'>
                                         <FormField
                                             control={orderForm.control}
-                                            name='country'
-                                            render={({ field }) => (
-                                                <FormItem>
-                                                    <FormControl>
-                                                        <Input placeholder="Country*" {...field} />
-                                                    </FormControl>
-                                                    <FormMessage />
-                                                </FormItem>
-                                            )}
-                                        >
-
-                                        </FormField>
-                                    </div>
-                                    <div className='mb-3'>
-                                        <FormField
-                                            control={orderForm.control}
                                             name='state'
                                             render={({ field }) => (
                                                 <FormItem>
@@ -435,22 +431,6 @@ const Checkout = () => {
 
                                         </FormField>
                                     </div>
-                                    <div className='mb-3'>
-                                        <FormField
-                                            control={orderForm.control}
-                                            name='landmark'
-                                            render={({ field }) => (
-                                                <FormItem>
-                                                    <FormControl>
-                                                        <Input placeholder="Landmark*" {...field} />
-                                                    </FormControl>
-                                                    <FormMessage />
-                                                </FormItem>
-                                            )}
-                                        >
-
-                                        </FormField>
-                                    </div>
                                     <div className='mb-3 col-span-2'>
                                         <FormField
                                             control={orderForm.control}
@@ -458,7 +438,7 @@ const Checkout = () => {
                                             render={({ field }) => (
                                                 <FormItem>
                                                     <FormControl>
-                                                        <Textarea placeholder="Enter order note" />
+                                                        <Textarea placeholder="Full address*" {...field} />
                                                     </FormControl>
                                                     <FormMessage />
                                                 </FormItem>
