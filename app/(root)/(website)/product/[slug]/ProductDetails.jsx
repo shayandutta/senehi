@@ -17,7 +17,7 @@ import loadingSvg from '@/public/assets/images/loading.svg'
 import ProductReveiw from "@/components/Application/Website/ProductReveiw"
 import ProductBox from "@/components/Application/Website/ProductBox"
 import { IoStar } from "react-icons/io5"
-import { FaTruck, FaTag, FaShippingFast, FaHeart, FaExchangeAlt } from "react-icons/fa"
+import { FaTruck, FaTag, FaShippingFast, FaHeart, FaExchangeAlt, FaCcPaypal, FaCcVisa, FaCcMastercard, FaCcAmex } from "react-icons/fa"
 import { FiHeart, FiShare2 } from "react-icons/fi"
 import { MdOutlineVerified, MdLocalShipping, MdSecurity } from "react-icons/md"
 import { RiExchangeLine } from "react-icons/ri"
@@ -236,7 +236,7 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
                     <div className="flex items-baseline gap-3 mb-5 pb-5 border-b">
                         <span className="text-4xl font-black text-gray-900">{fmt(variant.sellingPrice)}</span>
                         <span className="text-lg line-through text-gray-400">{fmt(variant.mrp)}</span>
-                        <span className="bg-red-500 text-white text-sm font-black px-3 py-1 ">
+                        <span className="bg-red-500 text-white text-sm font-black px-3 py-1 whitespace-nowrap">
                             -{variant.discountPercentage}% OFF
                         </span>
                     </div>
@@ -341,6 +341,20 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
                         <Button className="w-full  py-6 text-base bg-primary hover:bg-primary/90 cursor-pointer font-bold" type="button" onClick={handleBuyNow}>
                             Buy It Now
                         </Button>
+                    </div>
+
+                    {/* Payment methods */}
+                    <div className="mb-4">
+                        <p className="text-sm font-black text-gray-900 uppercase tracking-widest text-center mb-3">We Accept</p>
+                        <div className="flex items-center justify-center gap-4">
+                            <img src="/assets/company/visa.png" alt="Visa" className="h-14 object-contain" />
+                            <img src="/assets/company/MasterCard_Logo.svg.png" alt="Mastercard" className="h-14 object-contain" />
+                            <img src="/assets/company/American-Express-Color.png" alt="American Express" className="h-14 object-contain" />
+                        </div>
+                        <p className="text-center text-sm font-black text-gray-900 mt-2.5 flex items-center justify-center gap-1.5">
+                            <FaTruck size={15} className="text-primary" />
+                            Cash on Delivery (COD) Also Accepted
+                        </p>
                     </div>
 
                     {/* Wishlist + Share row */}
