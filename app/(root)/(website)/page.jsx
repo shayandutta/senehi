@@ -32,12 +32,10 @@ const Home = () => {
                 <BestSelling />
             </section>
 
-            {/* Testimonials + Trust Badges — single gradient block */}
-            <div style={{ background: 'linear-gradient(180deg, #f9b8d4 0%, #fad4e8 50%, #f9b8d4 100%)' }}>
             <Testimonial />
 
             {/* Trust Badges */}
-            <section className='lg:px-32 px-4 py-12'>
+            <section className='lg:px-32 px-4 py-12' style={{ background: 'linear-gradient(180deg, #f5ede0 0%, #fdf7f0 50%, #f5ede0 100%)' }}>
                 <div className='grid lg:grid-cols-4 sm:grid-cols-2 grid-cols-1 gap-8'>
                     {[
                         { icon: <FaShippingFast size={28} />, title: 'Free Shipping', desc: 'For orders over ₹999' },
@@ -55,7 +53,6 @@ const Home = () => {
                     ))}
                 </div>
             </section>
-            </div>
         </div>
     )
 }
