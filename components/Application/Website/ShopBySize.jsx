@@ -14,7 +14,7 @@ const sizes = [
 
 const ShopBySize = () => {
     return (
-        <section className='py-12 px-4 lg:px-16 bg-white'>
+        <section className='pt-12 pb-4 px-4 lg:px-16 bg-white'>
             <h2 className='text-center text-lg sm:text-xl font-black tracking-widest text-primary uppercase mb-6'>
                 Shop Kurta Sets by Size
             </h2>

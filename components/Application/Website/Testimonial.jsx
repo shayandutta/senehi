@@ -91,8 +91,8 @@ const Testimonial = () => {
             {/* Slider */}
             <Slider {...settings}>
                 {testimonials.map((item, i) => (
-                    <div key={i} className='px-1.5 pb-10 h-full'>
-                        <div className='bg-white border border-gray-200 rounded-xl shadow-sm flex flex-col h-full'>
+                    <div key={i} className='px-1.5 pb-10'>
+                        <div className='bg-white border border-gray-200 rounded-xl shadow-sm flex flex-col' style={{height: '260px'}}>
                             {/* Photo — fixed height */}
                             <div className='p-2.5 pb-0 shrink-0'>
                                 <div className='w-full h-28 overflow-hidden rounded-lg'>
@@ -115,7 +115,6 @@ const Testimonial = () => {
                                         ))}
                                     </div>
                                     <p className='font-black text-xs text-gray-900 uppercase tracking-wide'>{item.name}</p>
-                                    <p className='text-[10px] text-gray-400'>{item.location}</p>
                                 </div>
                             </div>
                         </div>
