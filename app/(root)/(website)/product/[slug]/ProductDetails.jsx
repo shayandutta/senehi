@@ -418,7 +418,7 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
                                         <span className="text-red-500 font-bold mt-0.5">✗</span>
                                         <span>Items must be in <strong>original condition</strong> with all tags and packaging intact</span>
                                     </li>
-                                    <li className="mt-2 text-xs text-gray-400">Contact us at <Link href="mailto:hello@sareeelegance.com" className="text-primary hover:underline">hello@sareeelegance.com</Link> within 7 days of delivery to initiate exchange.</li>
+                                    <li className="mt-2 text-xs text-gray-400">Contact us at <Link href="mailto:wearzofashion@gmail.com" className="text-primary hover:underline">wearzofashion@gmail.com</Link> within 7 days of delivery to initiate exchange.</li>
                                 </ul>
                             </AccordionContent>
                         </AccordionItem>

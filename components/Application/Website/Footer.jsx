@@ -98,15 +98,19 @@ const Footer = () => {
                     <ul className='space-y-3 mb-6'>
                         <li className='flex gap-2 text-white/60 text-sm'>
                             <IoLocationOutline size={16} className='mt-0.5 shrink-0 text-white/50' />
-                            <span>Kashi Silk Market, Shop No. 42, Vishwanath Gali, Varanasi, UP 221001</span>
+                            <span>Arjun Nagar Shopping Centre, Shop No. 6, Sagar to Puna Road, Surat, Gujarat 395010</span>
                         </li>
                         <li className='flex gap-2 text-white/60 text-sm'>
                             <MdOutlinePhone size={16} className='mt-0.5 shrink-0 text-white/50' />
-                            <Link href="tel:+91-9876543210" className='hover:text-white transition-colors'>+91-9876543210</Link>
+                            <Link href="tel:+917970140889" className='hover:text-white transition-colors'>+91 79701 40889</Link>
                         </li>
                         <li className='flex gap-2 text-white/60 text-sm'>
                             <MdOutlineMail size={16} className='mt-0.5 shrink-0 text-white/50' />
-                            <Link href="mailto:hello@sareeelegance.com" className='hover:text-white transition-colors'>hello@sareeelegance.com</Link>
+                            <Link href="mailto:wearzofashion@gmail.com" className='hover:text-white transition-colors'>wearzofashion@gmail.com</Link>
+                        </li>
+                        <li className='flex gap-2 text-white/60 text-sm'>
+                            <span className='text-white/50 text-xs mt-0.5 shrink-0 font-bold'>GST</span>
+                            <span>23INBPK3165G125</span>
                         </li>
                     </ul>
 
