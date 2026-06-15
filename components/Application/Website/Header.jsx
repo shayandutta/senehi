@@ -84,7 +84,7 @@ const Header = () => {
                                 <img
                                     src='/assets/company/logo-nav.png'
                                     alt='Logo'
-                                    className='h-20 w-auto object-contain'
+                                    className={`h-20 w-auto object-contain transition-opacity duration-300 ${transparent ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
                                 />
                             </Link>
                         </div>

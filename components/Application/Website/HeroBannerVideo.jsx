@@ -2,9 +2,7 @@
 import React, { useState, useEffect, useCallback } from 'react'
 
 const slides = [
-    { img: '/assets/company/banner1.jpg' },
-    { img: '/assets/company/banner2.jpg' },
-    { img: '/assets/company/banner3.jpg' },
+    { img: '/assets/company/banner-test.jpeg' },
 ]
 
 const HeroBannerVideo = () => {
@@ -43,7 +41,7 @@ const HeroBannerVideo = () => {
 
     return (
         <section
-            className='relative w-full h-[60vh] min-h-[400px] overflow-hidden bg-white'
+            className='relative w-full overflow-hidden'
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
         >
@@ -52,7 +50,7 @@ const HeroBannerVideo = () => {
                     key={i}
                     src={sl.img}
                     alt=''
-                    className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-700 ${i === active ? 'opacity-100' : 'opacity-0'}`}
+                    className={`w-full md:h-auto md:block h-[70vw] object-cover object-center transition-opacity duration-700 ${i === active ? 'opacity-100' : 'opacity-0 absolute inset-0'}`}
                     aria-hidden={i !== active}
                 />
             ))}
