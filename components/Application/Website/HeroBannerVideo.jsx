@@ -41,28 +41,30 @@ const BannerSlider = ({ slides, mobile }) => {
 
     return (
         <section
-            className={`relative w-full overflow-hidden ${mobile ? 'block md:hidden' : 'hidden md:block'}`}
+            className={`relative bg-white px-4 lg:px-8 pt-4 ${mobile ? 'block md:hidden' : 'hidden md:block'}`}
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
         >
-            {slides.map((sl, i) => (
-                <img
-                    key={i}
-                    src={sl.img}
-                    alt=''
-                    className={`w-full h-auto block transition-opacity duration-700 ${i === active ? 'opacity-100' : 'opacity-0 absolute inset-0'}`}
-                    aria-hidden={i !== active}
-                />
-            ))}
-            <div className='absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2 z-10'>
-                {slides.map((_, i) => (
-                    <button
+            <div className='relative overflow-hidden rounded-2xl'>
+                {slides.map((sl, i) => (
+                    <img
                         key={i}
-                        onClick={() => goTo(i)}
-                        className={`rounded-full transition-all duration-300 ${i === active ? 'w-6 h-2 bg-white' : 'w-2 h-2 bg-white/50'}`}
-                        aria-label={`Slide ${i + 1}`}
+                        src={sl.img}
+                        alt=''
+                        className={`w-full h-auto block transition-opacity duration-700 ${i === active ? 'opacity-100' : 'opacity-0 absolute inset-0'}`}
+                        aria-hidden={i !== active}
                     />
                 ))}
+                <div className='absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2 z-10'>
+                    {slides.map((_, i) => (
+                        <button
+                            key={i}
+                            onClick={() => goTo(i)}
+                            className={`rounded-full transition-all duration-300 ${i === active ? 'w-6 h-2 bg-white' : 'w-2 h-2 bg-white/50'}`}
+                            aria-label={`Slide ${i + 1}`}
+                        />
+                    ))}
+                </div>
             </div>
         </section>
     )

@@ -17,12 +17,12 @@ import Search from './Search'
 import LoginModal from './LoginModal'
 
 const categories = [
-    { name: 'Saree', slug: 'saree', img: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=80&h=80&fit=crop&q=80' },
-    { name: 'Lehenga', slug: 'lehenga', img: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=80&h=80&fit=crop&q=80' },
-    { name: 'Gown', slug: 'gown', img: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=80&h=80&fit=crop&q=80' },
-    { name: 'Salwar Suit', slug: 'salwar-suit', img: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=80&h=80&fit=crop&q=80' },
-    { name: 'Kurties', slug: 'kurties', img: 'https://picsum.photos/seed/kurties-cat/80/80' },
-    { name: 'Plazzo', slug: 'plazzo', img: 'https://images.unsplash.com/photo-1532375810709-75b1da00537c?w=80&h=80&fit=crop&q=80' },
+    { name: 'Uncovered Xorai', slug: 'uncovered-xorai', img: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=80&h=80&fit=crop&q=80' },
+    { name: 'Premium Handloom', slug: 'premium-handloom', img: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=80&h=80&fit=crop&q=80' },
+    { name: 'Miniature Xorai', slug: 'miniature-xorai', img: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=80&h=80&fit=crop&q=80' },
+    { name: 'Budget Gamusa', slug: 'budget-gamusa', img: 'https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=80&h=80&fit=crop&q=80' },
+    { name: 'Bihu and Gifts', slug: 'bihu-and-gifts', img: 'https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=80&h=80&fit=crop&q=80' },
+    { name: 'Bell Metal Crafts', slug: 'bell-metal-crafts', img: 'https://images.unsplash.com/photo-1609862400820-a9cf1eeafc81?w=80&h=80&fit=crop&q=80' },
 ]
 
 const Header = () => {
@@ -69,12 +69,12 @@ const Header = () => {
                         {/* LEFT: Menu + Search */}
                         <div className='flex items-center gap-5 flex-1'>
                             <button type='button' className={`flex items-center gap-1.5 transition-colors ${ic}`} onClick={() => setIsMobileMenu(true)}>
-                                <HiMiniBars3 size={20} />
-                                <span className='text-[10px] font-bold tracking-[0.15em] hidden sm:block'>MENU</span>
+                                <HiMiniBars3 size={26} />
+                                <span className='text-sm font-bold tracking-[0.15em] hidden sm:block'>MENU</span>
                             </button>
                             <button type='button' className={`flex items-center gap-1.5 transition-colors ${ic}`} onClick={() => setShowSearch(s => !s)}>
-                                <IoIosSearch size={20} />
-                                <span className='text-[10px] font-bold tracking-[0.15em] hidden sm:block'>SEARCH</span>
+                                <IoIosSearch size={26} />
+                                <span className='text-sm font-bold tracking-[0.15em] hidden sm:block'>SEARCH</span>
                             </button>
                         </div>
 
@@ -82,9 +82,9 @@ const Header = () => {
                         <div className='flex-shrink-0'>
                             <Link href={WEBSITE_HOME}>
                                 <img
-                                    src='/assets/company/logo-nav.png'
-                                    alt='Logo'
-                                    className={`h-20 w-auto object-contain transition-opacity duration-300 ${transparent ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
+                                    src='/assets/senehi/main%20logo.png'
+                                    alt='Senehi'
+                                    className='h-20 w-auto object-contain'
                                 />
                             </Link>
                         </div>

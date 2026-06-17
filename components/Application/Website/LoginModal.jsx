@@ -9,7 +9,6 @@ import { login } from '@/store/reducer/authReducer'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
-import Logo from '@/public/assets/company/logo-nav.png'
 import { USER_DASHBOARD, WEBSITE_REGISTER, WEBSITE_RESETPASSWORD } from '@/routes/WebsiteRoute'
 import OTPVerification from '@/components/Application/OTPVerification'
 
@@ -72,7 +71,7 @@ const LoginModal = ({ isOpen, onClose, message }) => {
                 <div className='px-8 pt-8 pb-7'>
                     {/* Logo */}
                     <div className='flex justify-center mb-5'>
-                        <Image src={Logo.src} width={Logo.width} height={Logo.height} alt='Saree Elegance' className='max-w-[140px] h-auto' />
+                        <Image src='/assets/senehi/main%20logo.png' width={160} height={60} alt='Senehi' className='max-w-[140px] h-auto' />
                     </div>
 
                     {otpEmail ? (
