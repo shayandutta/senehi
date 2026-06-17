@@ -10,12 +10,12 @@ import { FiTwitter } from 'react-icons/fi'
 import { USER_DASHBOARD, WEBSITE_HOME, WEBSITE_LOGIN, WEBSITE_REGISTER, WEBSITE_SHOP } from '@/routes/WebsiteRoute'
 
 const categories = [
-    { name: 'Saree', slug: 'saree' },
-    { name: 'Lehenga', slug: 'lehenga' },
-    { name: 'Gown', slug: 'gown' },
-    { name: 'Salwar Suit', slug: 'salwar-suit' },
-    { name: 'Kurties', slug: 'kurties' },
-    { name: 'Plazzo', slug: 'plazzo' },
+    { name: 'Uncovered Xorai', slug: 'uncovered-xorai' },
+    { name: 'Premium Handloom', slug: 'premium-handloom' },
+    { name: 'Miniature Xorai', slug: 'miniature-xorai' },
+    { name: 'Budget Gamusa', slug: 'budget-gamusa' },
+    { name: 'Bihu and Gifts', slug: 'bihu-and-gifts' },
+    { name: 'Bell Metal Crafts', slug: 'bell-metal-crafts' },
 ]
 
 const WHATSAPP_NUMBER = '917970140889'
@@ -30,7 +30,7 @@ const Footer = () => {
                 {/* Brand */}
                 <div className='lg:col-span-1 md:col-span-2'>
                     <div className='mb-4'>
-                        <img src='/assets/company/logo-footer.png' alt='Logo' className='h-16 w-auto object-contain' />
+                        <img src='/assets/senehi/main%20logo.png' alt='Logo' className='h-16 w-auto object-contain' />
                     </div>
                     <p className='text-sm text-white/60 leading-relaxed mb-6'>
                         We only carry designs we believe in — ethically made, authentically crafted. From our looms to your wardrobe, every saree tells a story.

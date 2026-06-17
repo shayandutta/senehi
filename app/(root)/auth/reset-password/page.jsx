@@ -1,7 +1,6 @@
 'use client'
 import { Card, CardContent } from '@/components/ui/card'
 import React, { useState } from 'react'
-import Logo from '@/public/assets/company/logo-nav.png'
 import Image from 'next/image'
 import { zodResolver } from "@hookform/resolvers/zod"
 import { zSchema } from '@/lib/zodSchema'
@@ -78,7 +77,7 @@ const ResetPassword = () => {
         <Card className="w-[400px]">
             <CardContent>
                 <div className='flex justify-center'>
-                    <Image src={Logo.src} width={Logo.width} height={Logo.height} alt='Saree Elegance' className='max-w-[160px] h-auto' />
+                    <Image src='/assets/senehi/main%20logo.png' width={160} height={60} alt='Senehi' className='max-w-[160px] h-auto' />
                 </div>
 
                 {!otpEmail

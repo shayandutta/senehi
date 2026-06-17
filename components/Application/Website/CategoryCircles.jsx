@@ -2,83 +2,122 @@
 import Link from 'next/link'
 import React from 'react'
 import { WEBSITE_SHOP } from '@/routes/WebsiteRoute'
+import { GiRingingBell, GiRolledCloth, GiBasket, GiHoneycomb, GiBamboo, GiClothes } from 'react-icons/gi'
+import { IoIosArrowForward } from 'react-icons/io'
 
 const categories = [
-    { name: 'Saree', slug: 'saree', img: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=300&h=400&fit=crop&q=80' },
-    { name: 'Lehenga', slug: 'lehenga', img: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=300&h=400&fit=crop&q=80' },
-    { name: 'Gown', slug: 'gown', img: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=300&h=400&fit=crop&q=80' },
-    { name: 'Salwar Suit', slug: 'salwar-suit', img: 'https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=300&h=400&fit=crop&q=80' },
-    { name: 'Kurties', slug: 'kurties', img: 'https://picsum.photos/seed/kurties-cat/300/400' },
-    { name: 'Plazzo', slug: 'plazzo', img: 'https://images.unsplash.com/photo-1532375810709-75b1da00537c?w=300&h=400&fit=crop&q=80' },
+    {
+        name: 'Uncovered Xorai',
+        slug: 'uncovered-xorai',
+        img: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=500&h=500&fit=crop&q=80',
+        Icon: GiRingingBell,
+    },
+    {
+        name: 'Premium Handloom',
+        slug: 'premium-handloom',
+        img: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=500&h=500&fit=crop&q=80',
+        Icon: GiRolledCloth,
+    },
+    {
+        name: 'Miniature Xorai',
+        slug: 'miniature-xorai',
+        img: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=500&h=500&fit=crop&q=80',
+        Icon: GiRingingBell,
+    },
+    {
+        name: 'Budget Gamusa',
+        slug: 'budget-gamusa',
+        img: 'https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=500&h=500&fit=crop&q=80',
+        Icon: GiClothes,
+    },
+    {
+        name: 'Bihu and Gifts',
+        slug: 'bihu-and-gifts',
+        img: 'https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=500&h=500&fit=crop&q=80',
+        Icon: GiHoneycomb,
+    },
+    {
+        name: 'Bell Metal Crafts',
+        slug: 'bell-metal-crafts',
+        img: 'https://images.unsplash.com/photo-1609862400820-a9cf1eeafc81?w=500&h=500&fit=crop&q=80',
+        Icon: GiBasket,
+    },
 ]
 
-const Star = () => (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="#c9a84c" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z" />
-    </svg>
-)
+const Tile = ({ cat }) => {
+    const { Icon } = cat
+    return (
+        <Link href={`${WEBSITE_SHOP}?category=${cat.slug}`} className='group flex flex-col items-center gap-2'>
+            {/* Square image with icon badge */}
+            <div className='relative w-full' style={{ paddingBottom: '100%' }}>
+                <div className='absolute inset-0 rounded-xl overflow-hidden shadow-sm group-hover:shadow-md transition-shadow duration-300'>
+                    <img
+                        src={cat.img}
+                        alt={cat.name}
+                        className='w-full h-full object-cover group-hover:scale-105 transition-transform duration-500'
+                        onError={e => { e.target.src = '/assets/images/img-placeholder.webp' }}
+                    />
+                    {/* Subtle dark gradient at bottom for icon contrast */}
+                    <div className='absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/30 to-transparent' />
+                </div>
+                {/* Icon badge — bottom center, overlapping image */}
+                <div className='absolute -bottom-4 left-1/2 -translate-x-1/2 w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-md border border-gray-100 z-10'>
+                    <Icon size={17} style={{ color: '#7B1D1D' }} />
+                </div>
+            </div>
 
-const SpecialCard = ({ label, href, w = 120, h = 160 }) => (
-    <Link href={href} className='flex flex-col items-center gap-2 shrink-0 group'>
-        <div
-            className='relative flex items-center justify-center overflow-hidden shadow-md group-hover:shadow-lg transition-shadow'
-            style={{ width: w, height: h, borderRadius: 14, background: 'oklch(0.34 0.165 18)' }}
-        >
-            {/* Corner stars */}
-            <span className='absolute top-2 left-2'><Star /></span>
-            <span className='absolute top-2 right-2'><Star /></span>
-            <span className='absolute bottom-2 left-2'><Star /></span>
-            <span className='absolute bottom-2 right-2'><Star /></span>
-            <span className='text-white font-black text-xl tracking-widest text-center leading-tight px-2'>
-                {label}
-            </span>
-        </div>
-        <span className='text-[11px] font-semibold tracking-widest uppercase text-gray-600 text-center'>
-            {label === 'SALE' ? 'Sale' : 'New Arrival'}
-        </span>
-    </Link>
-)
+            {/* Text */}
+            <div className='mt-5 text-center'>
+                <p className='text-[13px] font-semibold text-gray-800 group-hover:text-[#7B1D1D] transition-colors leading-snug'>
+                    {cat.name}
+                </p>
+                <p className='text-[11px] text-gray-500 flex items-center justify-center gap-0.5 mt-0.5 group-hover:text-[#7B1D1D] transition-colors'>
+                    Explore Collection <IoIosArrowForward size={11} />
+                </p>
+            </div>
+        </Link>
+    )
+}
 
 const CategoryCircles = () => {
     return (
-        <section className='py-6'>
-            {/* Desktop: stretch edge to edge */}
-            <div className='hidden lg:flex justify-between items-start px-10'>
-                <SpecialCard label='SALE' href={`${WEBSITE_SHOP}?sale=true`} w={140} h={185} />
-                {categories.map(cat => (
-                    <Link key={cat.slug} href={`${WEBSITE_SHOP}?category=${cat.slug}`} className='flex flex-col items-center gap-2 group'>
-                        <div
-                            className='overflow-hidden shadow-md group-hover:shadow-lg transition-all group-hover:scale-[1.03] duration-300'
-                            style={{ width: 140, height: 185, borderRadius: 16 }}
-                        >
-                            <img src={cat.img} alt={cat.name} className='w-full h-full object-cover' onError={(e) => { e.target.style.display = 'none'; e.target.parentNode.style.background = '#111' }} />
-                        </div>
-                        <span className='text-[11px] font-semibold tracking-widest uppercase text-gray-600 text-center max-w-[130px]'>
-                            {cat.name}
-                        </span>
-                    </Link>
-                ))}
-                <SpecialCard label='NEW ARRIVAL' href={`${WEBSITE_SHOP}`} w={140} h={185} />
+        <section className='bg-white px-4 lg:px-8 py-8'>
+            {/* Desktop: 6-col grid */}
+            <div className='hidden lg:grid grid-cols-6 gap-6'>
+                {categories.map(cat => <Tile key={cat.slug} cat={cat} />)}
             </div>
 
             {/* Mobile: horizontal scroll */}
-            <div className='lg:hidden overflow-x-auto scrollbar-hide px-4'>
-                <div className='flex gap-3 pb-2' style={{ width: 'max-content' }}>
-                    <SpecialCard label='SALE' href={`${WEBSITE_SHOP}?sale=true`} w={100} h={135} />
+            <div className='lg:hidden overflow-x-auto scrollbar-hide -mx-4 px-4'>
+                <div className='flex gap-4 pb-2' style={{ width: 'max-content' }}>
                     {categories.map(cat => (
-                        <Link key={cat.slug} href={`${WEBSITE_SHOP}?category=${cat.slug}`} className='flex flex-col items-center gap-2 group'>
-                            <div
-                                className='overflow-hidden shadow-md'
-                                style={{ width: 100, height: 135, borderRadius: 12 }}
-                            >
-                                <img src={cat.img} alt={cat.name} className='w-full h-full object-cover' onError={(e) => { e.target.style.display = 'none'; e.target.parentNode.style.background = '#111' }} />
+                        <Link
+                            key={cat.slug}
+                            href={`${WEBSITE_SHOP}?category=${cat.slug}`}
+                            className='group flex flex-col items-center gap-2'
+                            style={{ width: 110 }}
+                        >
+                            <div className='relative' style={{ width: 110, paddingBottom: 110 }}>
+                                <div className='absolute inset-0 rounded-xl overflow-hidden shadow-sm'>
+                                    <img
+                                        src={cat.img}
+                                        alt={cat.name}
+                                        className='w-full h-full object-cover group-hover:scale-105 transition-transform duration-500'
+                                        onError={e => { e.target.src = '/assets/images/img-placeholder.webp' }}
+                                    />
+                                </div>
+                                <div className='absolute -bottom-4 left-1/2 -translate-x-1/2 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow border border-gray-100 z-10'>
+                                    <cat.Icon size={14} style={{ color: '#7B1D1D' }} />
+                                </div>
                             </div>
-                            <span className='text-[10px] font-semibold tracking-wider uppercase text-gray-600 text-center max-w-[90px]'>
-                                {cat.name}
-                            </span>
+                            <div className='mt-5 text-center'>
+                                <p className='text-[11px] font-semibold text-gray-800'>{cat.name}</p>
+                                <p className='text-[10px] text-gray-500 flex items-center justify-center gap-0.5 mt-0.5'>
+                                    Explore <IoIosArrowForward size={9} />
+                                </p>
+                            </div>
                         </Link>
                     ))}
-                    <SpecialCard label='NEW ARRIVAL' href={`${WEBSITE_SHOP}`} w={100} h={135} />
                 </div>
             </div>
         </section>

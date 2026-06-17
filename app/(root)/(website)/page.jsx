@@ -16,10 +16,7 @@ const Home = () => {
     return (
         <div className='bg-white'>
             <AutoLoginPopup />
-            {/* Hero pulled up to sit behind transparent fixed header */}
-            <div className='-mt-16'>
-                <HeroBannerVideo />
-            </div>
+            <HeroBannerVideo />
 
             <CategoryCircles />
             <StealTheDeal />

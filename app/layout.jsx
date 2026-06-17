@@ -1,16 +1,16 @@
 import GlobalProvider from "@/components/Application/GlobalProvider";
 import "./globals.css";
-import { Assistant } from 'next/font/google'
+import { Plus_Jakarta_Sans } from 'next/font/google'
 import { ToastContainer } from 'react-toastify';
-const assistantFont = Assistant({
+const assistantFont = Plus_Jakarta_Sans({
   weight: ['400', '500', '600', '700', '800'],
   subsets: ['latin'],
   display: 'swap'
 })
 
 export const metadata = {
-  title: "Saree Elegance",
-  description: "Premium Indian ethnic wear — Sarees, Lehengas, Gowns, Kurties & more",
+  title: "Senehi",
+  description: "Authentic Assam products — Tradition, Elegance, Affection",
 };
 
 export const viewport = {
