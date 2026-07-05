@@ -1,4 +1,3 @@
-'use client'
 import SuperAdminSidebar from '@/components/Application/SuperAdmin/AppSidebar'
 import ThemeProvider from '@/components/Application/Admin/ThemeProvider'
 import Topbar from '@/components/Application/Admin/Topbar'
