@@ -1,79 +1,53 @@
 import { connectDB } from "@/lib/databaseConnection";
 import { catchError, response } from "@/lib/helperFunction";
 import { isAuthenticated } from "@/lib/authentication";
+import { getVendorScope } from "@/lib/getVendorScope";
 import OrderModel from "@/models/Order.model";
 
 export async function PUT(request) {
     try {
-        const auth = await isAuthenticated('admin')
-        if (!auth.isAuth) {
-            return response(false, 403, 'Unauthorized.')
-        }
+        const auth = await isAuthenticated(['admin', 'vendor', 'superadmin'])
+        if (!auth.isAuth) return response(false, 403, 'Unauthorized.')
 
         await connectDB()
-        const payload = await request.json()
+        const vendorScope = await getVendorScope(auth)
+        if (vendorScope === false) return response(false, 403, 'Vendor not approved.')
 
-        const ids = payload.ids || []
-        const deleteType = payload.deleteType
+        const { ids, deleteType } = await request.json()
+        if (!Array.isArray(ids) || !ids.length) return response(false, 400, 'Invalid or empty id list.')
+        if (!['SD', 'RSD'].includes(deleteType)) return response(false, 400, 'Delete type must be SD or RSD.')
 
-        if (!Array.isArray(ids) || ids.length === 0) {
-            return response(false, 400, 'Invalid or empty id list.')
-        }
+        const ownerFilter = { _id: { $in: ids }, ...(vendorScope ? { 'products.vendor': vendorScope.vendorId } : {}) }
+        const data = await OrderModel.find(ownerFilter).lean()
+        if (!data.length) return response(false, 404, 'Data not found.')
 
-        const data = await OrderModel.find({ _id: { $in: ids } }).lean()
-        if (!data.length) {
-            return response(false, 404, 'Data not found.')
-        }
+        const updateVal = deleteType === 'SD' ? new Date().toISOString() : null
+        await OrderModel.updateMany(ownerFilter, { $set: { deletedAt: updateVal } })
 
-        if (!['SD', 'RSD'].includes(deleteType)) {
-            return response(false, 400, 'Invalid delet operation. Delete type should be SD or RSD for this route.')
-        }
-
-        if (deleteType === 'SD') {
-            await OrderModel.updateMany({ _id: { $in: ids } }, { $set: { deletedAt: new Date().toISOString() } });
-        } else {
-            await OrderModel.updateMany({ _id: { $in: ids } }, { $set: { deletedAt: null } });
-        }
-
-
-        return response(true, 200, deleteType === 'SD' ? 'Data moved into trash.' : "Data restored.")
-
+        return response(true, 200, deleteType === 'SD' ? 'Data moved into trash.' : 'Data restored.')
     } catch (error) {
         return catchError(error)
     }
 }
 
-
 export async function DELETE(request) {
-
     try {
-        const auth = await isAuthenticated('admin')
-        if (!auth.isAuth) {
-            return response(false, 403, 'Unauthorized.')
-        }
+        const auth = await isAuthenticated(['admin', 'vendor', 'superadmin'])
+        if (!auth.isAuth) return response(false, 403, 'Unauthorized.')
 
         await connectDB()
-        const payload = await request.json()
+        const vendorScope = await getVendorScope(auth)
+        if (vendorScope === false) return response(false, 403, 'Vendor not approved.')
 
-        const ids = payload.ids || []
-        const deleteType = payload.deleteType
+        const { ids } = await request.json()
+        if (!Array.isArray(ids) || !ids.length) return response(false, 400, 'Invalid or empty id list.')
 
-        if (!Array.isArray(ids) || ids.length === 0) {
-            return response(false, 400, 'Invalid or empty id list.')
-        }
+        const ownerFilter = { _id: { $in: ids }, ...(vendorScope ? { 'products.vendor': vendorScope.vendorId } : {}) }
+        const data = await OrderModel.find(ownerFilter).lean()
+        if (!data.length) return response(false, 404, 'Data not found.')
 
-        const data = await OrderModel.find({ _id: { $in: ids } }).lean()
-        if (!data.length) {
-            return response(false, 404, 'Data not found.')
-        }
-
-        if (!deleteType === 'PD') {
-            return response(false, 400, 'Invalid delet operation. Delete type should be PD for this route.')
-        }
-
-        await OrderModel.deleteMany({ _id: { $in: ids } })
-
-        return response(true, 200, 'Data deleted permanently')
+        await OrderModel.deleteMany(ownerFilter)
+        return response(true, 200, 'Data deleted permanently.')
     } catch (error) {
         return catchError(error)
     }

@@ -5,7 +5,7 @@ import UserModel from "@/models/User.model";
  
 export async function PUT(request) {
     try {
-        const auth = await isAuthenticated('admin')
+        const auth = await isAuthenticated(['admin', 'superadmin'])
         if (!auth.isAuth) {
             return response(false, 403, 'Unauthorized.')
         }
@@ -47,7 +47,7 @@ export async function PUT(request) {
 export async function DELETE(request) {
 
     try {
-        const auth = await isAuthenticated('admin')
+        const auth = await isAuthenticated(['admin', 'superadmin'])
         if (!auth.isAuth) {
             return response(false, 403, 'Unauthorized.')
         }

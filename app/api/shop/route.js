@@ -2,6 +2,7 @@ import { connectDB } from "@/lib/databaseConnection";
 import { catchError, response } from "@/lib/helperFunction";
 import CategoryModel from "@/models/Category.model";
 import ProductModel from "@/models/Product.model";
+import VendorModel from "@/models/Vendor.model";
 
 export async function GET(request) {
     try {
@@ -17,6 +18,7 @@ export async function GET(request) {
         const maxPrice = parseInt(searchParams.get('maxPrice')) || 100000
         const categorySlug = searchParams.get('category')
         const search = searchParams.get('q')
+        const vendorSlug = searchParams.get('vendor')
 
 
 
@@ -44,13 +46,18 @@ export async function GET(request) {
             categoryId = categoryData.map(category => category._id)
         }
 
-        // match stage  
-        let matchStage = {}
-        if (categoryId.length > 0) matchStage.category = { $in: categoryId }  // filter by category   
-
-        if (search) {
-            matchStage.name = { $regex: search, $options: 'i' }
+        // resolve vendor slug → id
+        let vendorId = null
+        if (vendorSlug) {
+            const v = await VendorModel.findOne({ storeSlug: vendorSlug, status: 'approved', deletedAt: null }).select('_id').lean()
+            if (v) vendorId = v._id
         }
+
+        // match stage
+        let matchStage = { deletedAt: null }
+        if (categoryId.length > 0) matchStage.category = { $in: categoryId }
+        if (search) matchStage.name = { $regex: search, $options: 'i' }
+        if (vendorId) matchStage.vendor = vendorId
 
 
         // aggregation pipeline  

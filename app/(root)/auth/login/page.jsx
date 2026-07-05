@@ -21,7 +21,7 @@ import { FaRegEye } from "react-icons/fa6";
 import { FcGoogle } from "react-icons/fc";
 import { signIn } from "next-auth/react";
 import Link from 'next/link'
-import { USER_DASHBOARD, WEBSITE_REGISTER, WEBSITE_RESETPASSWORD } from '@/routes/WebsiteRoute'
+import { USER_DASHBOARD, WEBSITE_REGISTER, WEBSITE_REGISTER_VENDOR, WEBSITE_RESETPASSWORD } from '@/routes/WebsiteRoute'
 import axios from 'axios'
 import { showToast } from '@/lib/showToast'
 import OTPVerification from '@/components/Application/OTPVerification'
@@ -29,6 +29,15 @@ import { useDispatch } from 'react-redux'
 import { login } from '@/store/reducer/authReducer'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { ADMIN_DASHBOARD } from '@/routes/AdminPanelRoute'
+import { VENDOR_DASHBOARD } from '@/routes/VendorPanelRoute'
+import { SUPERADMIN_DASHBOARD } from '@/routes/SuperAdminRoute'
+
+function getDashboardByRole(role) {
+    if (role === 'superadmin') return SUPERADMIN_DASHBOARD
+    if (role === 'vendor') return VENDOR_DASHBOARD
+    if (role === 'admin') return ADMIN_DASHBOARD
+    return USER_DASHBOARD
+}
 const LoginPage = () => {
     const dispatch = useDispatch()
     const searchParams = useSearchParams()
@@ -86,7 +95,7 @@ const LoginPage = () => {
             if (searchParams.has('callback')) {
                 router.push(searchParams.get('callback'))
             } else {
-                otpResponse.data.role === 'admin' ? router.push(ADMIN_DASHBOARD) : router.push(USER_DASHBOARD)
+                router.push(getDashboardByRole(otpResponse.data.role))
             }
 
         } catch (error) {
@@ -173,8 +182,12 @@ const LoginPage = () => {
                                             <p>Don't have account?</p>
                                             <Link href={WEBSITE_REGISTER} className='text-primary underline'>Create account!</Link>
                                         </div>
-                                        <div className='mt-3'>
+                                        <div className='mt-2'>
                                             <Link href={WEBSITE_RESETPASSWORD} className='text-primary underline'>Forgot password?</Link>
+                                        </div>
+                                        <div className='mt-3 pt-3 border-t'>
+                                            <p className='text-sm text-muted-foreground'>Want to sell on our platform?</p>
+                                            <Link href={WEBSITE_REGISTER_VENDOR} className='text-primary underline text-sm font-medium'>Become a Vendor →</Link>
                                         </div>
                                     </div>
                                 </form>

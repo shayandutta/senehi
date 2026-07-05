@@ -4,6 +4,7 @@ import ProductModel from "@/models/Product.model";
 import MediaModel from "@/models/Media.model";
 import ProductVariantModel from "@/models/ProductVariant.model";
 import ReviewModel from "@/models/Review.model";
+import VendorModel from "@/models/Vendor.model";
 
 export async function GET(request, { params }) {
     try {
@@ -28,8 +29,8 @@ export async function GET(request, { params }) {
 
         filter.slug = slug
 
-        // get product 
-        const getProduct = await ProductModel.findOne(filter).populate('media', 'secure_url').lean()
+        // get product
+        const getProduct = await ProductModel.findOne(filter).populate('media', 'secure_url').populate('vendor', 'storeName storeSlug logo status').lean()
 
         if (!getProduct) {
             return response(false, 404, 'Product not found.')

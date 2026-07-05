@@ -4,8 +4,13 @@ const userSchema = new mongoose.Schema({
     role: {
         type: String,
         required: true,
-        enum: ['user', 'admin'],
+        enum: ['user', 'admin', 'vendor', 'superadmin'],
         default: 'user'
+    },
+    vendorProfile: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Vendor',
+        default: null
     },
     name: {
         type: String,
