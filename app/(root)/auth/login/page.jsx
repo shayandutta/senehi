@@ -18,6 +18,8 @@ import ButtonLoading from '@/components/Application/ButtonLoading'
 import { z } from 'zod'
 import { FaRegEyeSlash } from "react-icons/fa";
 import { FaRegEye } from "react-icons/fa6";
+import { FcGoogle } from "react-icons/fc";
+import { signIn } from "next-auth/react";
 import Link from 'next/link'
 import { USER_DASHBOARD, WEBSITE_REGISTER, WEBSITE_RESETPASSWORD } from '@/routes/WebsiteRoute'
 import axios from 'axios'
@@ -150,6 +152,21 @@ const LoginPage = () => {
                                     </div>
                                     <div className='mb-3'>
                                         <ButtonLoading loading={loading} type="submit" text="Login" className="w-full cursor-pointer" />
+                                    </div>
+                                    <div className='flex items-center my-4 gap-3'>
+                                        <div className='flex-1 h-px bg-border' />
+                                        <span className='text-xs text-muted-foreground'>or</span>
+                                        <div className='flex-1 h-px bg-border' />
+                                    </div>
+                                    <div className='mb-3'>
+                                        <button
+                                            type='button'
+                                            onClick={() => signIn('google', { callbackUrl: '/api/auth/google-bridge' })}
+                                            className='w-full flex items-center justify-center gap-2 border border-border rounded-md py-2 px-4 text-sm font-medium hover:bg-accent transition cursor-pointer'
+                                        >
+                                            <FcGoogle size={18} />
+                                            Continue with Google
+                                        </button>
                                     </div>
                                     <div className='text-center'>
                                         <div className='flex justify-center items-center gap-1'>

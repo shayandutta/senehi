@@ -37,17 +37,19 @@ const OrderDetails = async ({ params }) => {
                                 </tr>
                             </thead>
                             <tbody>
-                                {orderData && orderData?.data?.products?.map((product) => (
-                                    <tr key={product.variantId._id} className="md:table-row block border-b">
+                                {orderData?.data?.products?.map((product, i) => (
+                                    <tr key={product._id || i} className="md:table-row block border-b">
                                         <td className="p-3">
                                             <div className="flex items-center gap-5">
-                                                <Image src={product?.variantId?.media[0]?.secure_url || placeholderImg.src} width={60} height={60} alt="product" className="" />
+                                                <Image src={product?.variantId?.media?.[0]?.secure_url || placeholderImg.src} width={60} height={60} alt={product.name} />
                                                 <div>
                                                     <h4 className="text-lg line-clamp-1">
-                                                        <Link href={WEBSITE_PRODUCT_DETAILS(product?.productId?.slug)}>{product?.productId?.name}</Link>
-                                                        <p>Color: {product?.variantId?.color}</p>
-                                                        <p>Size: {product?.variantId?.size}</p>
+                                                        {product?.productId?.slug
+                                                            ? <Link href={WEBSITE_PRODUCT_DETAILS(product.productId.slug)}>{product.name}</Link>
+                                                            : product.name}
                                                     </h4>
+                                                    {product?.variantId?.color && <p className="text-sm">Color: {product.variantId.color}</p>}
+                                                    {product?.variantId?.size && <p className="text-sm">Size: {product.variantId.size}</p>}
                                                 </div>
                                             </div>
                                         </td>

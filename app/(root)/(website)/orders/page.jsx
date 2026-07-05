@@ -1,65 +1,69 @@
 'use client'
-import Loading from '@/components/Application/Loading'
 import UserPanelLayout from '@/components/Application/Website/UserPanelLayout'
-import WebsiteBreadcrumb from '@/components/Application/Website/WebsiteBreadcrumb'
 import useFetch from '@/hooks/useFetch'
 import { WEBSITE_ORDER_DETAILS } from '@/routes/WebsiteRoute'
 import Link from 'next/link'
 import React from 'react'
-const breadCrumbData = {
-    title: 'Orders',
-    links: [{ label: 'Orders' }]
-}
+import { HiOutlineShoppingBag } from 'react-icons/hi2'
+import { LuChevronRight } from 'react-icons/lu'
+
 const Orders = () => {
-    const { data: orderData, loading } = useFetch("/api/user-order")
+    const { data: orderData, loading } = useFetch('/api/user-order')
+    const orders = orderData?.data || []
 
     return (
-        <div>
-            <WebsiteBreadcrumb props={breadCrumbData} />
-            <UserPanelLayout>
+        <UserPanelLayout>
+            <h1 className='text-2xl font-bold text-gray-900 mb-6'>My Orders</h1>
 
-                <div className='shadow'>
-                    <div className='p-5 text-xl font-semibold border-b'>
-                        Orders
-                    </div>
-                    <div className='p-5'>
-                        {loading ?
-                            <div className='text-center py-5'>Loading...</div>
-                            :
-                            <div className='overflow-auto'>
-
-                                <table className='w-full'>
-                                    <thead>
-                                        <tr>
-                                            <th className='text-start p-2 text-sm border-b text-nowrap text-gray-500'>Sr.No.</th>
-                                            <th className='text-start p-2 text-sm border-b text-nowrap text-gray-500'>Order id</th>
-                                            <th className='text-start p-2 text-sm border-b text-nowrap text-gray-500'>Total Item</th>
-                                            <th className='text-start p-2 text-sm border-b text-nowrap text-gray-500'>Amount</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-
-                                        {orderData && orderData?.data?.map((order, i) => (
-                                            <tr key={order._id}>
-                                                <td className='text-start text-sm text-gray-500 p-2 font-bold'>{i + 1}</td>
-                                                <td className='text-start text-sm text-gray-500 p-2'><Link className='underline hover:text-blue-500 underline-offset-2' href={WEBSITE_ORDER_DETAILS(order.order_id)}>{order.order_id}</Link></td>
-                                                <td className='text-start text-sm text-gray-500 p-2 '>
-                                                    {order.products.length}
-                                                </td>
-                                                <td className='text-start text-sm text-gray-500 p-2 '>
-                                                    {order.totalAmount.toLocaleString('en-In', { style: 'currency', currency: 'INR' })}
-                                                </td>
-                                            </tr>
-                                        ))}
-                                    </tbody>
-                                </table>
-                            </div>
-                        }
-
-                    </div>
+            <div className='bg-white rounded-2xl border border-gray-100 overflow-hidden'>
+                <div className='px-6 py-4 border-b border-gray-100'>
+                    <p className='text-sm text-gray-500'>{orders.length} order{orders.length !== 1 ? 's' : ''} total</p>
                 </div>
-            </UserPanelLayout>
-        </div>
+
+                {loading ? (
+                    <div className='space-y-px'>
+                        {Array.from({ length: 4 }).map((_, i) => (
+                            <div key={i} className='animate-pulse flex items-center justify-between px-6 py-5'>
+                                <div className='space-y-2'>
+                                    <div className='h-3 bg-gray-100 w-40 rounded' />
+                                    <div className='h-3 bg-gray-100 w-24 rounded' />
+                                </div>
+                                <div className='h-3 bg-gray-100 w-20 rounded' />
+                            </div>
+                        ))}
+                    </div>
+                ) : orders.length === 0 ? (
+                    <div className='flex flex-col items-center justify-center py-20 text-center'>
+                        <HiOutlineShoppingBag size={48} className='text-gray-200 mb-4' />
+                        <p className='text-gray-400 font-medium'>No orders yet</p>
+                        <p className='text-gray-300 text-sm mt-1'>Your orders will appear here once placed.</p>
+                        <Link href='/shop' className='mt-6 inline-block bg-primary text-white px-8 py-2.5 rounded-xl text-sm font-semibold hover:opacity-90 transition-opacity'>
+                            Start Shopping
+                        </Link>
+                    </div>
+                ) : (
+                    <div className='divide-y divide-gray-50'>
+                        {orders.map((order) => (
+                            <Link key={order._id} href={WEBSITE_ORDER_DETAILS(order.order_id)} className='flex items-center justify-between px-6 py-5 hover:bg-gray-50 transition-colors group'>
+                                <div className='flex items-center gap-4'>
+                                    <div className='w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0'>
+                                        <HiOutlineShoppingBag size={18} className='text-primary' />
+                                    </div>
+                                    <div>
+                                        <p className='text-sm font-semibold text-gray-800 font-mono'>{order.order_id}</p>
+                                        <p className='text-xs text-gray-400 mt-0.5'>{order.products.length} item{order.products.length !== 1 ? 's' : ''}</p>
+                                    </div>
+                                </div>
+                                <div className='flex items-center gap-3'>
+                                    <p className='text-sm font-bold text-gray-900'>{order.totalAmount.toLocaleString('en-IN', { style: 'currency', currency: 'INR' })}</p>
+                                    <LuChevronRight size={16} className='text-gray-300 group-hover:text-primary transition-colors' />
+                                </div>
+                            </Link>
+                        ))}
+                    </div>
+                )}
+            </div>
+        </UserPanelLayout>
     )
 }
 

@@ -103,17 +103,18 @@ const FanCarousel = () => {
                     if (offset < -items.length / 2) offset += items.length
 
                     const abs = Math.abs(offset)
-                    if (abs > 3) return null
+                    if (abs > 4) return null
                     const sign = Math.sign(offset) || 1
                     const isActive = offset === 0
                     const img = item.media?.[0]?.secure_url || item.media?.[0]?.thumbnail_url
 
-                    const xSlots = { 0: 0, 1: 210, 2: 380, 3: 520 }
+                    const xSlots = { 0: 0, 1: 210, 2: 380, 3: 520, 4: 640 }
                     const configs = {
                         0: { w: 210, h: 340, rotY: 0,          z: 30, op: 1    },
-                        1: { w: 175, h: 275, rotY: sign * 38,  z: 20, op: 0.93 },
+                        1: { w: 175, h: 275, rotY: sign * 52,  z: 20, op: 0.93 },
                         2: { w: 142, h: 220, rotY: sign * 54,  z: 10, op: 0.78 },
-                        3: { w: 115, h: 178, rotY: sign * 65,  z: 5,  op: 0    },
+                        3: { w: 115, h: 178, rotY: sign * 65,  z: 5,  op: 0.55 },
+                        4: { w: 90,  h: 142, rotY: sign * 72,  z: 2,  op: 0    },
                     }
                     const c = configs[abs]
                     const tx = sign * xSlots[abs]
@@ -130,7 +131,7 @@ const FanCarousel = () => {
                         opacity: c.op,
                         transform: `translateX(${tx}px) rotateY(${c.rotY}deg)`,
                         transition: 'all 0.55s cubic-bezier(0.4,0,0.2,1)',
-                        pointerEvents: abs > 2 ? 'none' : 'auto',
+                        pointerEvents: abs > 3 ? 'none' : 'auto',
                     }
 
                     const inner = (

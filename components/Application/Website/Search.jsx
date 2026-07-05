@@ -1,5 +1,4 @@
 'use client'
-import { WEBSITE_SHOP } from '@/routes/WebsiteRoute'
 import { useRouter } from 'next/navigation'
 import { useState, useEffect, useRef } from 'react'
 import { IoSearchOutline } from 'react-icons/io5'
@@ -82,7 +81,7 @@ const Search = ({ isShow, onClose }) => {
     const handleSearch = (q) => {
         const term = q || query
         if (!term.trim()) return
-        router.push(`${WEBSITE_SHOP}?q=${encodeURIComponent(term)}`)
+        router.push(`/search?q=${encodeURIComponent(term)}`)
         onClose?.()
     }
 

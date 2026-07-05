@@ -156,7 +156,7 @@ const CartPage = () => {
 
                                 <Button
                                     type="button"
-                                    className="w-full bg-black mt-5 mb-3"
+                                    className="w-full bg-black text-white mt-5 mb-3"
                                     onClick={() => {
                                         if (!auth) { window.dispatchEvent(new CustomEvent('openLoginModal', { detail: { message: 'Please login or register to place an order' } })); return }
                                         window.location.href = WEBSITE_CHECKOUT

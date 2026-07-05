@@ -188,9 +188,16 @@ const Checkout = () => {
 
     const deliverHere = () => {
         const a = savedAddress
-        const fields = ['name', 'email', 'phone', 'state', 'city', 'pincode', 'ordernote']
-        fields.forEach(f => orderForm.setValue(f, a[f] || ''))
-        orderForm.handleSubmit(placeOrder)()
+        placeOrder({
+            name: a.name || '',
+            email: a.email || '',
+            phone: a.phone || '',
+            state: a.state || '',
+            city: a.city || '',
+            pincode: a.pincode || '',
+            ordernote: a.ordernote || '',
+            userId: authStore?.auth?._id,
+        })
     }
 
     const placeOrder = async (formData) => {
@@ -240,7 +247,7 @@ const Checkout = () => {
                         if (!saveData.success) throw new Error(saveData.message)
                         showToast('success', 'Order placed successfully!')
                         dispatch(clearCart())
-                        router.push(`/order-details/${razorpayResponse.razorpay_order_id}`)
+                        window.location.href = `/order-details/${razorpayResponse.razorpay_order_id}`
                     } catch (err) {
                         showToast('error', err.message)
                     }

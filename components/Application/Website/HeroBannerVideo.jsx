@@ -1,16 +1,16 @@
 'use client'
 import React, { useState, useEffect, useCallback } from 'react'
+import axios from 'axios'
 
-const desktopSlides = [
-    { img: '/assets/company/banner-web-1.png' },
-    { img: '/assets/company/banner-web-2.png' },
-    { img: '/assets/company/banner-web-3.png' },
+const STATIC_DESKTOP = [
+    '/assets/company/banner-web-1.png',
+    '/assets/company/banner-web-2.png',
+    '/assets/company/banner-web-3.png',
 ]
-
-const mobileSlides = [
-    { img: '/assets/company/banner-mob-1.png' },
-    { img: '/assets/company/banner-mob-2.png' },
-    { img: '/assets/company/banner-mob-3.png' },
+const STATIC_MOBILE = [
+    '/assets/company/banner-mob-1.png',
+    '/assets/company/banner-mob-2.png',
+    '/assets/company/banner-mob-3.png',
 ]
 
 const BannerSlider = ({ slides, mobile }) => {
@@ -37,19 +37,19 @@ const BannerSlider = ({ slides, mobile }) => {
     useEffect(() => {
         const t = setInterval(() => goTo((active + 1) % slides.length), 5000)
         return () => clearInterval(t)
-    }, [active, goTo])
+    }, [active, goTo, slides.length])
 
     return (
         <section
-            className={`relative bg-white px-4 lg:px-8 pt-4 ${mobile ? 'block md:hidden' : 'hidden md:block'}`}
+            className={`relative bg-white px-4 lg:px-8 pt-10 ${mobile ? 'block md:hidden' : 'hidden md:block'}`}
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
         >
-            <div className='relative overflow-hidden rounded-2xl'>
+            <div className='relative overflow-hidden rounded-xl'>
                 {slides.map((sl, i) => (
                     <img
                         key={i}
-                        src={sl.img}
+                        src={sl}
                         alt=''
                         className={`w-full h-auto block transition-opacity duration-700 ${i === active ? 'opacity-100' : 'opacity-0 absolute inset-0'}`}
                         aria-hidden={i !== active}
@@ -71,6 +71,22 @@ const BannerSlider = ({ slides, mobile }) => {
 }
 
 const HeroBannerVideo = () => {
+    const [desktopSlides, setDesktopSlides] = useState(STATIC_DESKTOP)
+    const [mobileSlides, setMobileSlides] = useState(STATIC_MOBILE)
+
+    useEffect(() => {
+        axios.get('/api/banner').then(res => {
+            if (!res.data.success || !res.data.data?.length) return
+            const banners = res.data.data.sort((a, b) => a.slot - b.slot)
+
+            const desktop = banners.map((b, i) => b.desktop?.secure_url || STATIC_DESKTOP[i])
+            const mobile = banners.map((b, i) => b.mobile?.secure_url || STATIC_MOBILE[i])
+
+            setDesktopSlides(desktop)
+            setMobileSlides(mobile)
+        }).catch(() => {})
+    }, [])
+
     return (
         <>
             <BannerSlider slides={mobileSlides} mobile={true} />

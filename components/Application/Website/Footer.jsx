@@ -23,7 +23,7 @@ const WHATSAPP_MESSAGE = 'Hello! I need help with my order.'
 
 const Footer = () => {
     return (
-        <footer className='text-white' style={{ background: '#1c1917' }}>
+        <footer className='text-white' style={{ background: '#1A0D04' }}>
 
             {/* Main footer */}
             <div className='grid lg:grid-cols-5 md:grid-cols-2 grid-cols-1 gap-10 py-14 lg:px-32 px-6'>

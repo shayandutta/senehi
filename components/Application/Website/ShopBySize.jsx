@@ -11,10 +11,12 @@ import { useDispatch, useSelector } from 'react-redux'
 import { toggleWishlist } from '@/store/reducer/wishlistReducer'
 import { WEBSITE_PRODUCT_DETAILS } from '@/routes/WebsiteRoute'
 
-const GAMUSA_TYPES = [
-    { label: 'Budget Gamusa', slug: 'budget-gamusa' },
-    { label: 'Miniature Xorai', slug: 'miniature-xorai' },
-    { label: 'Bihu & Gifts', slug: 'bihu-and-gifts' },
+const ALL_CATEGORIES = [
+    'uncovered-xorai',
+    'premium-handloom',
+    'budget-gamusa',
+    'bihu-and-gifts',
+    'bell-metal-crafts',
 ]
 
 const ProductCard = ({ product }) => {
@@ -38,7 +40,6 @@ const ProductCard = ({ product }) => {
                 />
             </div>
 
-            {/* Wishlist */}
             <button
                 type='button'
                 onClick={e => { e.preventDefault(); e.stopPropagation(); dispatch(toggleWishlist(product._id)) }}
@@ -53,10 +54,9 @@ const ProductCard = ({ product }) => {
                 </span>
             )}
 
-            {/* Bottom info bar */}
             <div className='absolute bottom-0 left-0 right-0 bg-black/70 backdrop-blur-sm px-3 py-2'>
                 <p className='text-white text-xs font-semibold truncate'>{product.name}</p>
-                <p className='text-[#f0c040] text-xs font-bold mt-0.5'>
+                <p className='text-[#C9A543] text-xs font-bold mt-0.5'>
                     {product.sellingPrice.toLocaleString('en-IN', { style: 'currency', currency: 'INR' })}
                 </p>
             </div>
@@ -64,55 +64,42 @@ const ProductCard = ({ product }) => {
     )
 }
 
-const CategoryStrip = ({ slug, label }) => {
-    const { data, isLoading } = useQuery({
-        queryKey: ['gamusa-strip', slug],
+const ShopBySize = () => {
+    const { data: products, isLoading } = useQuery({
+        queryKey: ['handpicked-all-categories'],
         queryFn: async () => {
-            const { data } = await axios.get(`/api/shop?category=${slug}&limit=6`)
-            return data?.data?.products || []
+            const results = await Promise.all(
+                ALL_CATEGORIES.map(slug =>
+                    axios.get(`/api/shop?category=${slug}&limit=2`)
+                        .then(r => r.data?.data?.products || [])
+                        .catch(() => [])
+                )
+            )
+            return results.flat()
         },
         staleTime: 5 * 60 * 1000,
     })
 
-    if (isLoading || !data?.length) return null
+    if (isLoading || !products?.length) return null
 
-    return (
-        <div className='mb-10'>
-            <div className='flex items-center justify-between mb-4'>
-                <h3 className='text-base font-bold text-gray-800'>{label}</h3>
-                <Link
-                    href={`${WEBSITE_SHOP}?category=${slug}`}
-                    className='text-xs font-semibold text-primary flex items-center gap-0.5 hover:underline'
-                >
-                    View All <IoIosArrowRoundForward size={14} />
-                </Link>
-            </div>
-            <div className='grid grid-cols-3 lg:grid-cols-6 gap-3'>
-                {data.map(p => <ProductCard key={p._id} product={p} />)}
-            </div>
-        </div>
-    )
-}
-
-const ShopBySize = () => {
     return (
         <section className='py-12 px-4 lg:px-8 bg-[#fdf8f4]'>
             <div className='flex items-center justify-between mb-8'>
                 <div>
                     <p className='text-xs font-bold tracking-[0.2em] text-primary uppercase mb-1'>Handpicked for You</p>
-                    <h2 className='text-xl lg:text-2xl font-bold text-gray-900'>Gamusas & More</h2>
+                    <h2 className='text-xl lg:text-2xl font-bold text-gray-900'>From Our Collections</h2>
                 </div>
                 <Link
-                    href={`${WEBSITE_SHOP}?category=budget-gamusa`}
+                    href={WEBSITE_SHOP}
                     className='text-sm font-semibold text-gray-600 hover:text-primary flex items-center gap-1 transition-colors'
                 >
-                    All Gamusas <IoIosArrowRoundForward size={16} />
+                    View All <IoIosArrowRoundForward size={16} />
                 </Link>
             </div>
 
-            {GAMUSA_TYPES.map(({ slug, label }) => (
-                <CategoryStrip key={slug} slug={slug} label={label} />
-            ))}
+            <div className='grid grid-cols-3 lg:grid-cols-5 gap-3'>
+                {products.map(p => <ProductCard key={p._id} product={p} />)}
+            </div>
         </section>
     )
 }
