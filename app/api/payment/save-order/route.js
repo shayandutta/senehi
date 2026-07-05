@@ -4,6 +4,8 @@ import { catchError, response } from "@/lib/helperFunction";
 import { sendMail } from "@/lib/sendMail";
 import { zSchema } from "@/lib/zodSchema";
 import OrderModel from "@/models/Order.model";
+import ProductModel from "@/models/Product.model";
+import VendorModel from "@/models/Vendor.model";
 import { validatePaymentVerification } from "razorpay/dist/utils/razorpay-utils";
 import { z } from "zod";
 
@@ -61,6 +63,26 @@ export async function POST(request) {
             paymentVerification = true
         }
 
+        // Enrich products with vendor + commission data
+        const productIds = validatedData.products.map(p => p.productId)
+        const productDocs = await ProductModel.find({ _id: { $in: productIds } }).select('vendor').lean()
+        const productVendorMap = {}
+        productDocs.forEach(p => { productVendorMap[p._id.toString()] = p.vendor })
+
+        const vendorIds = [...new Set(productDocs.map(p => p.vendor?.toString()).filter(Boolean))]
+        const vendorDocs = await VendorModel.find({ _id: { $in: vendorIds } }).select('commissionRate').lean()
+        const vendorCommissionMap = {}
+        vendorDocs.forEach(v => { vendorCommissionMap[v._id.toString()] = v.commissionRate ?? 10 })
+
+        const enrichedProducts = validatedData.products.map(item => {
+            const vendorId = productVendorMap[item.productId?.toString()]
+            const commissionRate = vendorId ? (vendorCommissionMap[vendorId.toString()] ?? 10) : 0
+            const lineTotal = item.sellingPrice * item.qty
+            const platformCommission = parseFloat(((lineTotal * commissionRate) / 100).toFixed(2))
+            const vendorEarning = parseFloat((lineTotal - platformCommission).toFixed(2))
+            return { ...item, vendor: vendorId || null, platformCommission, vendorEarning }
+        })
+
         const newOrder = await OrderModel.create({
             user: validatedData.userId,
             name: validatedData.name,
@@ -72,7 +94,7 @@ export async function POST(request) {
             pincode: validatedData.pincode,
             landmark: validatedData.landmark || '-',
             ordernote: validatedData.ordernote,
-            products: validatedData.products,
+            products: enrichedProducts,
             discount: validatedData.discount,
             couponDiscountAmount: validatedData.couponDiscountAmount,
             totalAmount: validatedData.totalAmount,

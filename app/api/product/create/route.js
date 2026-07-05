@@ -1,18 +1,21 @@
 import { isAuthenticated } from "@/lib/authentication"
 import { connectDB } from "@/lib/databaseConnection"
 import { catchError, response } from "@/lib/helperFunction"
+import { getVendorScope } from "@/lib/getVendorScope"
 import { zSchema } from "@/lib/zodSchema"
 import ProductModel from "@/models/Product.model"
 import { encode } from "entities"
 
 export async function POST(request) {
     try {
-        const auth = await isAuthenticated('admin')
+        const auth = await isAuthenticated(['admin', 'vendor', 'superadmin'])
         if (!auth.isAuth) {
             return response(false, 403, 'Unauthorized.')
         }
 
         await connectDB()
+        const vendorScope = await getVendorScope(auth)
+        if (vendorScope === false) return response(false, 403, 'Vendor not approved.')
         const payload = await request.json()
 
         const schema = zSchema.pick({
@@ -43,6 +46,7 @@ export async function POST(request) {
             discountPercentage: productData.discountPercentage,
             description: encode(productData.description),
             media: productData.media,
+            vendor: vendorScope?.vendorId ?? null,
         })
 
         await newProduct.save()

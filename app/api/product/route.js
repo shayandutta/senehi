@@ -1,17 +1,20 @@
 import { isAuthenticated } from "@/lib/authentication"
 import { connectDB } from "@/lib/databaseConnection"
-import { catchError } from "@/lib/helperFunction"
+import { catchError, response } from "@/lib/helperFunction"
+import { getVendorScope } from "@/lib/getVendorScope"
 import ProductModel from "@/models/Product.model"
 import { NextResponse } from "next/server"
 
 export async function GET(request) {
     try {
-        const auth = await isAuthenticated('admin')
+        const auth = await isAuthenticated(['admin', 'vendor', 'superadmin'])
         if (!auth.isAuth) {
             return response(false, 403, 'Unauthorized.')
         }
 
         await connectDB()
+        const vendorScope = await getVendorScope(auth)
+        if (vendorScope === false) return response(false, 403, 'Vendor not approved.')
 
         const searchParams = request.nextUrl.searchParams
 
@@ -23,7 +26,7 @@ export async function GET(request) {
         const sorting = JSON.parse(searchParams.get('sorting') || "[]")
         const deleteType = searchParams.get('deleteType')
 
-        // Build match query  
+        // Build match query
         let matchQuery = {}
 
         if (deleteType === 'SD') {
@@ -31,6 +34,8 @@ export async function GET(request) {
         } else if (deleteType === 'PD') {
             matchQuery = { deletedAt: { $ne: null } }
         }
+
+        if (vendorScope) matchQuery.vendor = vendorScope.vendorId
 
         // Global search 
         if (globalFilter) {

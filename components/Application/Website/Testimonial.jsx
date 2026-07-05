@@ -95,7 +95,7 @@ const Testimonial = () => {
                         <div className='bg-white border border-gray-200 rounded-xl shadow-sm flex flex-col' style={{height: '260px'}}>
                             {/* Photo — fixed height */}
                             <div className='p-2.5 pb-0 shrink-0'>
-                                <div className='w-full aspect-square overflow-hidden rounded-lg'>
+                                <div className='w-full h-32 overflow-hidden rounded-lg'>
                                     <img
                                         src={item.img}
                                         alt={item.name}

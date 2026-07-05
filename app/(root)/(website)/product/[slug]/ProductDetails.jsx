@@ -1,6 +1,6 @@
 'use client'
 
-import { WEBSITE_CART, WEBSITE_CHECKOUT, WEBSITE_PRODUCT_DETAILS, WEBSITE_SHOP } from "@/routes/WebsiteRoute"
+import { WEBSITE_CART, WEBSITE_CHECKOUT, WEBSITE_PRODUCT_DETAILS, WEBSITE_SHOP, WEBSITE_STORE } from "@/routes/WebsiteRoute"
 import Image from "next/image"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
@@ -215,6 +215,19 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
                             <MdOutlineVerified size={16} /> Verified Product
                         </span>
                     </div>
+
+                    {/* Sold by */}
+                    {product?.vendor && product.vendor.status === 'approved' && (
+                        <div className="flex items-center gap-2 mb-4 text-sm">
+                            <span className="text-gray-500">Sold by</span>
+                            <Link href={WEBSITE_STORE(product.vendor.storeSlug)} className="font-semibold text-primary hover:underline flex items-center gap-1">
+                                {product.vendor.logo?.url && (
+                                    <img src={product.vendor.logo.url} alt={product.vendor.storeName} className="w-5 h-5 rounded-full object-cover" />
+                                )}
+                                {product.vendor.storeName}
+                            </Link>
+                        </div>
+                    )}
 
                     {/* Price */}
                     <div className="flex items-baseline gap-3 mb-5 pb-5 border-b">

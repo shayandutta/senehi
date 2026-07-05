@@ -6,7 +6,7 @@ import BannerModel from '@/models/Banner.model'
 
 export async function POST(request) {
     try {
-        const auth = await isAuthenticated('admin')
+        const auth = await isAuthenticated(['admin', 'superadmin'])
         if (!auth.isAuth) return response(false, 403, 'Unauthorized.')
 
         await connectDB()

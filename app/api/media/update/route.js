@@ -6,7 +6,7 @@ import { isValidObjectId } from "mongoose";
 import { isAuthenticated } from "@/lib/authentication";
 export async function PUT(request) {
     try {
-        const auth = await isAuthenticated('admin')
+        const auth = await isAuthenticated(['admin', 'vendor', 'superadmin'])
         if (!auth.isAuth) {
             return response(false, 403, 'Unauthorized.')
         }

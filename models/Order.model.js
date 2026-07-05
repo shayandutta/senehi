@@ -48,10 +48,13 @@ const orderSchema = new mongoose.Schema({
         {
             productId: { type: mongoose.Schema.Types.ObjectId, ref: 'Product', required: true },
             variantId: { type: mongoose.Schema.Types.ObjectId, ref: 'ProductVariant', required: true },
+            vendor: { type: mongoose.Schema.Types.ObjectId, ref: 'Vendor', default: null },
             name: { type: String, required: true },
             qty: { type: Number, required: true },
             mrp: { type: Number, required: true },
             sellingPrice: { type: Number, required: true },
+            platformCommission: { type: Number, default: 0 },
+            vendorEarning: { type: Number, default: 0 },
         }
     ],
     subtotal: {
