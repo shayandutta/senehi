@@ -1,5 +1,4 @@
 import mongoose from 'mongoose'
-import { v2 as cloudinary } from 'cloudinary'
 import { readFileSync } from 'fs'
 import { join, dirname } from 'path'
 import { fileURLToPath } from 'url'
@@ -22,13 +21,10 @@ envContent.split('\n').forEach(line => {
 
 const MONGODB_URI = env.MONGODB_URI
 const CLOUD_NAME = env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME
-const API_KEY = env.NEXT_PUBLIC_CLOUDINARY_API_KEY
-const API_SECRET = env.CLOUDINARY_SECRET_KEY
+const UPLOAD_PRESET = env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET
 
 if (!MONGODB_URI) { console.error('Missing MONGODB_URI'); process.exit(1) }
-if (!CLOUD_NAME || !API_KEY || !API_SECRET) { console.error('Missing Cloudinary credentials'); process.exit(1) }
-
-cloudinary.config({ cloud_name: CLOUD_NAME, api_key: API_KEY, api_secret: API_SECRET })
+if (!CLOUD_NAME || !UPLOAD_PRESET) { console.error('Missing Cloudinary credentials'); process.exit(1) }
 
 // Mongoose schemas
 const categorySchema = new mongoose.Schema({ name: String, slug: String, deletedAt: { type: Date, default: null } }, { timestamps: true })
@@ -163,18 +159,26 @@ const PRODUCTS = [
 ]
 
 async function uploadToCloudinary(filePath, publicId) {
-    return cloudinary.uploader.upload(filePath, {
-        public_id: publicId,
-        folder: 'senehi/products',
-        overwrite: true,
-        resource_type: 'image',
+    const fileData = readFileSync(filePath)
+    const mimeType = filePath.toLowerCase().endsWith('.png') ? 'image/png' : 'image/jpeg'
+    const base64 = `data:${mimeType};base64,` + fileData.toString('base64')
+
+    const formData = new FormData()
+    formData.append('file', base64)
+    formData.append('upload_preset', UPLOAD_PRESET)
+    formData.append('public_id', publicId)
+
+    const resp = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, {
+        method: 'POST',
+        body: formData,
     })
+    const json = await resp.json()
+    if (!resp.ok) throw new Error(json.error?.message || `HTTP ${resp.status}`)
+    return json
 }
 
 function thumbnailUrl(publicId) {
-    return cloudinary.url(publicId, {
-        width: 400, height: 400, crop: 'fill', quality: 'auto', fetch_format: 'auto',
-    })
+    return `https://res.cloudinary.com/${CLOUD_NAME}/image/upload/w_400,h_400,c_fill,q_auto,f_auto/${publicId}`
 }
 
 async function seed() {

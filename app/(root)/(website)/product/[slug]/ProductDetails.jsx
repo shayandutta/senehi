@@ -29,7 +29,6 @@ import {
 } from "@/components/ui/accordion"
 
 const RECENTLY_VIEWED_KEY = 'recently_viewed_products'
-const MAX_RECENTLY_VIEWED = 6
 
 const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
     const dispatch = useDispatch()
@@ -62,24 +61,9 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
         setIsProductLoading(false)
     }, [variant])
 
-    // Track recently viewed
     useEffect(() => {
-        if (!product) return
-        const stored = JSON.parse(localStorage.getItem(RECENTLY_VIEWED_KEY) || '[]')
-        const current = {
-            _id: product._id,
-            name: product.name,
-            slug: product.slug,
-            sellingPrice: variant.sellingPrice,
-            mrp: variant.mrp,
-            discountPercentage: variant.discountPercentage,
-            media: variant.media,
-        }
-        const filtered = stored.filter(p => p._id !== product._id)
-        const updated = [current, ...filtered].slice(0, MAX_RECENTLY_VIEWED)
-        localStorage.setItem(RECENTLY_VIEWED_KEY, JSON.stringify(updated))
-        setRecentlyViewed(filtered.slice(0, 4))
-    }, [product._id])
+        localStorage.removeItem(RECENTLY_VIEWED_KEY)
+    }, [])
 
     const handleMouseMove = (e) => {
         if (!imgRef.current) return
@@ -425,20 +409,6 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
                     </Accordion>
                 </div>
             </div>
-
-            {/* Recently Viewed */}
-            {recentlyViewed.length > 0 && (
-                <section className="mb-16">
-                    <h2 className="text-2xl font-light mb-6">
-                        Recently <span className="font-bold">Viewed</span>
-                    </h2>
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-                        {recentlyViewed.map((p, i) => (
-                            <ProductBox key={p._id} product={p} index={i} />
-                        ))}
-                    </div>
-                </section>
-            )}
 
             {/* Reviews */}
             <ProductReveiw productId={product._id} />

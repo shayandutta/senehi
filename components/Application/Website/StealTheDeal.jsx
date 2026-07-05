@@ -50,7 +50,7 @@ const DealCard = ({ deal, fallbackImg }) => {
                 <p className='text-white text-xs font-bold tracking-widest uppercase mb-1'>
                     {deal.name}
                 </p>
-                <p className='text-[#f0c040] text-sm font-black tracking-wide'>
+                <p className='text-[#C9A543] text-sm font-black tracking-wide'>
                     {deal.discount}
                 </p>
             </div>

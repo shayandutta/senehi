@@ -20,7 +20,7 @@ const orderSchema = new mongoose.Schema({
     },
     country: {
         type: String,
-        required: true
+        required: false
     },
     state: {
         type: String,
@@ -37,7 +37,7 @@ const orderSchema = new mongoose.Schema({
     },
     landmark: {
         type: String,
-        required: true
+        required: false
     },
     ordernote: {
         type: String,

@@ -41,21 +41,41 @@ export async function POST(request) {
 
 
         const secret = new TextEncoder().encode(process.env.SECRET_KEY)
+        const refreshSecret = new TextEncoder().encode(process.env.REFRESH_SECRET || process.env.SECRET_KEY + '_refresh')
+
         const token = await new SignJWT(loggedInUserData)
             .setIssuedAt()
-            .setExpirationTime('24h')
+            .setExpirationTime('1h')
             .setProtectedHeader({ alg: 'HS256' })
             .sign(secret)
 
+        const refreshToken = await new SignJWT({ _id: loggedInUserData._id, role: loggedInUserData.role })
+            .setIssuedAt()
+            .setExpirationTime('7d')
+            .setProtectedHeader({ alg: 'HS256' })
+            .sign(refreshSecret)
+
         const cookieStore = await cookies()
+        const isProd = process.env.NODE_ENV === 'production'
 
         cookieStore.set({
             name: 'access_token',
             value: token,
-            httpOnly: process.env.NODE_ENV === 'production',
+            httpOnly: isProd,
             path: '/',
-            secure: process.env.NODE_ENV === 'production',
+            secure: isProd,
             sameSite: 'lax',
+            maxAge: 60 * 60,
+        })
+
+        cookieStore.set({
+            name: 'refresh_token',
+            value: refreshToken,
+            httpOnly: isProd,
+            path: '/',
+            secure: isProd,
+            sameSite: 'lax',
+            maxAge: 60 * 60 * 24 * 7,
         })
 
         // remove otp after validation  

@@ -7,6 +7,7 @@ export async function POST(request) {
         await connectDB()
         const cookieStore = await cookies()
         cookieStore.delete('access_token')
+        cookieStore.delete('refresh_token')
         return response(true, 200, 'Logout successfull.')
     } catch (error) {
         return catchError(error)

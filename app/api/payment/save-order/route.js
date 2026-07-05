@@ -21,9 +21,14 @@ export async function POST(request) {
             sellingPrice: z.number().nonnegative()
         })
 
-        const orderSchema = zSchema.pick({
-            name: true, email: true, phone: true, state: true, city: true, pincode: true, ordernote: true
-        }).extend({
+        const orderSchema = z.object({
+            name: z.string().min(1, 'Name is required.'),
+            email: z.string().email('Invalid email.'),
+            phone: z.string().min(6, 'Phone is required.'),
+            state: z.string().min(1, 'State is required.'),
+            city: z.string().min(1, 'City is required.'),
+            pincode: z.string().min(1, 'Pincode is required.'),
+            ordernote: z.string().optional().default(''),
             country: z.string().optional(),
             landmark: z.string().optional(),
             userId: z.string().optional(),
@@ -61,11 +66,11 @@ export async function POST(request) {
             name: validatedData.name,
             email: validatedData.email,
             phone: validatedData.phone,
-            country: validatedData.country,
+            country: validatedData.country || 'India',
             state: validatedData.state,
             city: validatedData.city,
             pincode: validatedData.pincode,
-            landmark: validatedData.landmark,
+            landmark: validatedData.landmark || '-',
             ordernote: validatedData.ordernote,
             products: validatedData.products,
             discount: validatedData.discount,

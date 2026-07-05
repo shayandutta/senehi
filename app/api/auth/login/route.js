@@ -33,7 +33,12 @@ export async function POST(request) {
             return response(false, 400, 'Invalid login credentials.')
         }
 
-        // resend email verification link 
+        // block Google-only accounts from email/password login
+        if (getUser.authProvider === 'google') {
+            return response(false, 400, 'This account uses Google Sign-In. Please use "Continue with Google" to log in.')
+        }
+
+        // resend email verification link
         if (!getUser.isEmailVerified) {
             const secret = new TextEncoder().encode(process.env.SECRET_KEY)
             const token = await new SignJWT({ userId: getUser._id.toString() })
