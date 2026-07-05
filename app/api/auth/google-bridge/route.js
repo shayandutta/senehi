@@ -35,6 +35,11 @@ export async function GET(request) {
             await user.save()
         }
 
+        // Block admin/vendor/superadmin from Google sign-in — they use password login only
+        if (user.role !== 'user') {
+            return NextResponse.redirect(new URL('/auth/login?error=AdminGoogleBlocked', request.url))
+        }
+
         const loggedInUserData = {
             _id: user._id.toString(),
             role: user.role,

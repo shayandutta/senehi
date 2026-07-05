@@ -1,10 +1,19 @@
 'use client'
 import { login } from '@/store/reducer/authReducer'
-import { ADMIN_DASHBOARD } from '@/routes/AdminPanelRoute'
 import { USER_DASHBOARD } from '@/routes/WebsiteRoute'
+import { ADMIN_DASHBOARD } from '@/routes/AdminPanelRoute'
+import { VENDOR_DASHBOARD } from '@/routes/VendorPanelRoute'
+import { SUPERADMIN_DASHBOARD } from '@/routes/SuperAdminRoute'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect } from 'react'
 import { useDispatch } from 'react-redux'
+
+function getDashboardByRole(role) {
+    if (role === 'superadmin') return SUPERADMIN_DASHBOARD
+    if (role === 'vendor') return VENDOR_DASHBOARD
+    if (role === 'admin') return ADMIN_DASHBOARD
+    return USER_DASHBOARD
+}
 
 const GoogleSyncPage = () => {
     const dispatch = useDispatch()
@@ -20,7 +29,7 @@ const GoogleSyncPage = () => {
             }
             const userData = JSON.parse(Buffer.from(encoded, 'base64').toString('utf8'))
             dispatch(login(userData))
-            router.replace(userData.role === 'admin' ? ADMIN_DASHBOARD : USER_DASHBOARD)
+            router.replace(getDashboardByRole(userData.role))
         } catch {
             router.replace(USER_DASHBOARD)
         }
