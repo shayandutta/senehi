@@ -46,6 +46,13 @@ const LoginPage = () => {
     const [otpVerificationLoading, setOtpVerificationLoading] = useState(false)
     const [isTypePassword, setIsTypePassword] = useState(true)
     const [otpEmail, setOtpEmail] = useState()
+
+    const googleError = searchParams.get('error')
+    React.useEffect(() => {
+        if (googleError === 'AdminGoogleBlocked') {
+            showToast('error', 'Admin/vendor accounts must use password login.')
+        }
+    }, [googleError])
     const formSchema = zSchema.pick({
         email: true
     }).extend({
