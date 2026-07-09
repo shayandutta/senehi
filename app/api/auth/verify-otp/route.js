@@ -26,11 +26,16 @@ export async function POST(request) {
             return response(false, 404, 'Invalid or expired otp.')
         }
 
-        const getUser = await UserModel.findOne({ deletedAt: null, email }).lean()
+        const getUser = await UserModel.findOne({ deletedAt: null, email })
         if (!getUser) {
             return response(false, 404, 'User not found.')
         }
 
+        // otp verified — this doubles as email verification for a freshly registered account
+        if (!getUser.isEmailVerified) {
+            getUser.isEmailVerified = true
+            await getUser.save()
+        }
 
         const loggedInUserData = {
             _id: getUser._id.toString(),

@@ -68,9 +68,11 @@ const Cart = ({ light = false }) => {
 
                                     <div >
                                         <h4 className="text-lg mb-1">{product.name}</h4>
-                                        <p className="text-gray-500">
-                                            {product.size}/{product.color}
-                                        </p>
+                                        {(product.size || product.color) && (
+                                            <p className="text-gray-500">
+                                                {[product.size, product.color].filter(Boolean).join(' / ')}
+                                            </p>
+                                        )}
                                     </div>
 
                                 </div>

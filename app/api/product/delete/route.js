@@ -24,6 +24,20 @@ export async function PUT(request) {
         const data = await ProductModel.find(ownerFilter).lean()
         if (!data.length) return response(false, 404, 'Data not found.')
 
+        if (deleteType === 'RSD') {
+            // block restore if a live product already uses the same slug
+            for (const p of data) {
+                const clash = await ProductModel.findOne({
+                    _id: { $nin: ids },
+                    deletedAt: null,
+                    slug: p.slug,
+                }).lean()
+                if (clash) {
+                    return response(false, 409, `Cannot restore "${p.name}" — a product with the slug "${p.slug}" already exists. Rename or remove it first.`)
+                }
+            }
+        }
+
         const updateVal = deleteType === 'SD' ? new Date().toISOString() : null
         await ProductModel.updateMany(ownerFilter, { $set: { deletedAt: updateVal } })
 

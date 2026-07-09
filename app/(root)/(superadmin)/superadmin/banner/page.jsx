@@ -1,6 +1,6 @@
 'use client'
 import BreadCrumb from '@/components/Application/Admin/BreadCrumb'
-import { ADMIN_BANNER, ADMIN_DASHBOARD } from '@/routes/AdminPanelRoute'
+import { SUPERADMIN_BANNER, SUPERADMIN_DASHBOARD } from '@/routes/SuperAdminRoute'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { showToast } from '@/lib/showToast'
@@ -11,33 +11,37 @@ import { FiUpload, FiTrash2 } from 'react-icons/fi'
 import Image from 'next/image'
 
 const breadcrumbData = [
-    { href: ADMIN_DASHBOARD, label: 'Home' },
-    { href: ADMIN_BANNER, label: 'Banners' },
+    { href: SUPERADMIN_DASHBOARD, label: 'Home' },
+    { href: SUPERADMIN_BANNER, label: 'Banners' },
 ]
 
 const SLOTS = [1, 2, 3]
 const TYPES = ['desktop', 'mobile']
+const SLOT_HINT = {
+    1: 'First slide of the homepage hero carousel',
+    2: 'Second slide of the homepage hero carousel',
+    3: 'Third slide of the homepage hero carousel',
+}
+const MIN_WIDTH = { desktop: 1200, mobile: 600 }
 
 const BannerSlotCard = ({ slot, data, onSaved, onDeleted }) => {
     const [saving, setSaving] = useState({ desktop: false, mobile: false })
     const [deleting, setDeleting] = useState({ desktop: false, mobile: false })
+    const [confirmDelete, setConfirmDelete] = useState({ desktop: false, mobile: false })
 
     const handleUpload = (type) => async (result) => {
         if (result.event !== 'success') return
         const info = result.info
         setSaving(s => ({ ...s, [type]: true }))
         try {
-            const old_public_id = data?.[type]?.public_id || ''
-            const { data: res } = await axios.post('/api/banner/save', {
+            const { data: res } = await axios.post('/api/superadmin/banner/save', {
                 slot,
                 type,
                 public_id: info.public_id,
-                secure_url: info.secure_url,
-                old_public_id,
             })
             if (!res.success) throw new Error(res.message)
             showToast('success', `Banner ${slot} ${type} saved.`)
-            onSaved(slot, type, { public_id: info.public_id, secure_url: info.secure_url })
+            onSaved(slot, type, { secure_url: res.data?.[type]?.secure_url || info.secure_url })
         } catch (err) {
             showToast('error', err.message)
         } finally {
@@ -46,10 +50,16 @@ const BannerSlotCard = ({ slot, data, onSaved, onDeleted }) => {
     }
 
     const handleDelete = (type) => async () => {
-        if (!confirm(`Remove banner ${slot} ${type}?`)) return
+        // two-step inline confirm — first click arms, second click deletes
+        if (!confirmDelete[type]) {
+            setConfirmDelete(c => ({ ...c, [type]: true }))
+            setTimeout(() => setConfirmDelete(c => ({ ...c, [type]: false })), 4000)
+            return
+        }
+        setConfirmDelete(c => ({ ...c, [type]: false }))
         setDeleting(d => ({ ...d, [type]: true }))
         try {
-            const { data: res } = await axios.post('/api/banner/delete', { slot, type })
+            const { data: res } = await axios.post('/api/superadmin/banner/delete', { slot, type })
             if (!res.success) throw new Error(res.message)
             showToast('success', `Banner ${slot} ${type} removed.`)
             onDeleted(slot, type)
@@ -64,13 +74,16 @@ const BannerSlotCard = ({ slot, data, onSaved, onDeleted }) => {
         <Card className="rounded shadow-sm">
             <CardHeader className="border-b px-4 pt-3 pb-2">
                 <h4 className="text-lg font-semibold">Banner {slot}</h4>
+                <p className="text-xs text-muted-foreground">{SLOT_HINT[slot]}</p>
             </CardHeader>
             <CardContent className="p-4 grid md:grid-cols-2 grid-cols-1 gap-6">
                 {TYPES.map(type => {
                     const img = data?.[type]?.secure_url
                     return (
                         <div key={type} className="flex flex-col gap-3">
-                            <p className="text-sm font-medium capitalize text-muted-foreground">{type}</p>
+                            <p className="text-sm font-medium capitalize text-muted-foreground">
+                                {type} <span className="font-normal text-xs">· min {MIN_WIDTH[type]}px wide, JPG/PNG/WebP, ≤ 5 MB</span>
+                            </p>
                             <div className="border rounded-md overflow-hidden bg-gray-50 flex items-center justify-center h-40 relative">
                                 {img
                                     ? <Image src={img} alt={`Banner ${slot} ${type}`} fill className="object-cover" />
@@ -88,7 +101,14 @@ const BannerSlotCard = ({ slot, data, onSaved, onDeleted }) => {
                                             apiKey: process.env.NEXT_PUBLIC_CLOUDINARY_API_KEY,
                                         }
                                     }}
-                                    options={{ multiple: false, sources: ['local', 'url'] }}
+                                    options={{
+                                        multiple: false,
+                                        sources: ['local', 'url'],
+                                        maxFiles: 1,
+                                        clientAllowedFormats: ['jpg', 'jpeg', 'png', 'webp'],
+                                        maxImageFileSize: 5_000_000,
+                                        minImageWidth: MIN_WIDTH[type],
+                                    }}
                                 >
                                     {({ open }) => (
                                         <Button
@@ -107,11 +127,16 @@ const BannerSlotCard = ({ slot, data, onSaved, onDeleted }) => {
                                     <Button
                                         type="button"
                                         size="sm"
-                                        variant="destructive"
+                                        variant={confirmDelete[type] ? 'destructive' : 'outline'}
                                         onClick={handleDelete(type)}
                                         disabled={deleting[type]}
+                                        className={confirmDelete[type] ? '' : 'text-red-500'}
                                     >
-                                        <FiTrash2 />
+                                        {deleting[type]
+                                            ? '…'
+                                            : confirmDelete[type]
+                                                ? 'Confirm'
+                                                : <FiTrash2 />}
                                     </Button>
                                 )}
                             </div>

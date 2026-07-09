@@ -274,38 +274,42 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
                     <div className="text-sm text-gray-600 line-clamp-3 mb-5" dangerouslySetInnerHTML={{ __html: decode(product.description) }} />
 
                     {/* Color */}
-                    <div className="mb-4">
-                        <p className="text-sm font-bold mb-2">Color: <span className="font-normal text-gray-600">{variant?.color}</span></p>
-                        <div className="flex flex-wrap gap-2">
-                            {colors.map(color => (
-                                <Link
-                                    onClick={() => setIsProductLoading(true)}
-                                    href={`${WEBSITE_PRODUCT_DETAILS(product.slug)}?color=${color}&size=${variant.size}`}
-                                    key={color}
-                                    className={`border py-1 px-4  text-sm cursor-pointer transition-all ${color === variant.color ? 'bg-primary text-white border-primary' : 'border-gray-300 hover:border-primary hover:text-primary'}`}
-                                >
-                                    {color}
-                                </Link>
-                            ))}
+                    {colors?.length > 0 && (
+                        <div className="mb-4">
+                            <p className="text-sm font-bold mb-2">Color: <span className="font-normal text-gray-600">{variant?.color}</span></p>
+                            <div className="flex flex-wrap gap-2">
+                                {colors.map(color => (
+                                    <Link
+                                        onClick={() => setIsProductLoading(true)}
+                                        href={`${WEBSITE_PRODUCT_DETAILS(product.slug)}?color=${color}${variant.size ? `&size=${variant.size}` : ''}`}
+                                        key={color}
+                                        className={`border py-1 px-4  text-sm cursor-pointer transition-all ${color === variant.color ? 'bg-primary text-white border-primary' : 'border-gray-300 hover:border-primary hover:text-primary'}`}
+                                    >
+                                        {color}
+                                    </Link>
+                                ))}
+                            </div>
                         </div>
-                    </div>
+                    )}
 
                     {/* Size */}
-                    <div className="mb-5">
-                        <p className="text-sm font-bold mb-2">Size: <span className="font-normal text-gray-600">{variant?.size}</span></p>
-                        <div className="flex flex-wrap gap-2">
-                            {sizes.map(size => (
-                                <Link
-                                    onClick={() => setIsProductLoading(true)}
-                                    href={`${WEBSITE_PRODUCT_DETAILS(product.slug)}?color=${variant.color}&size=${size}`}
-                                    key={size}
-                                    className={`border py-1 px-4  text-sm cursor-pointer transition-all ${size === variant.size ? 'bg-primary text-white border-primary' : 'border-gray-300 hover:border-primary hover:text-primary'}`}
-                                >
-                                    {size}
-                                </Link>
-                            ))}
+                    {sizes?.length > 0 && (
+                        <div className="mb-5">
+                            <p className="text-sm font-bold mb-2">Size: <span className="font-normal text-gray-600">{variant?.size}</span></p>
+                            <div className="flex flex-wrap gap-2">
+                                {sizes.map(size => (
+                                    <Link
+                                        onClick={() => setIsProductLoading(true)}
+                                        href={`${WEBSITE_PRODUCT_DETAILS(product.slug)}?size=${size}${variant.color ? `&color=${variant.color}` : ''}`}
+                                        key={size}
+                                        className={`border py-1 px-4  text-sm cursor-pointer transition-all ${size === variant.size ? 'bg-primary text-white border-primary' : 'border-gray-300 hover:border-primary hover:text-primary'}`}
+                                    >
+                                        {size}
+                                    </Link>
+                                ))}
+                            </div>
                         </div>
-                    </div>
+                    )}
 
                     {/* Qty */}
                     <div className="mb-5">

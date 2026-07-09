@@ -2,6 +2,8 @@
 import React, { useState } from 'react'
 import { IoMdClose } from 'react-icons/io'
 import { FaRegEye, FaRegEyeSlash } from 'react-icons/fa'
+import { FcGoogle } from 'react-icons/fc'
+import { signIn } from 'next-auth/react'
 import axios from 'axios'
 import { showToast } from '@/lib/showToast'
 import { useDispatch } from 'react-redux'
@@ -124,6 +126,21 @@ const LoginModal = ({ isOpen, onClose, message }) => {
                                     className='w-full bg-primary text-white font-semibold py-2.5 hover:bg-primary/90 transition-colors disabled:opacity-60 text-sm rounded'
                                 >
                                     {loading ? 'Signing in...' : 'Login'}
+                                </button>
+
+                                <div className='flex items-center gap-3 py-1'>
+                                    <div className='flex-1 h-px bg-gray-200' />
+                                    <span className='text-xs text-gray-400'>or</span>
+                                    <div className='flex-1 h-px bg-gray-200' />
+                                </div>
+
+                                <button
+                                    type='button'
+                                    onClick={() => signIn('google', { callbackUrl: '/api/auth/google-bridge' })}
+                                    className='w-full flex items-center justify-center gap-2 border border-gray-300 rounded py-2.5 px-4 text-sm font-medium hover:bg-gray-50 transition-colors cursor-pointer'
+                                >
+                                    <FcGoogle size={18} />
+                                    Continue with Google
                                 </button>
 
                                 <div className='text-center space-y-1.5'>

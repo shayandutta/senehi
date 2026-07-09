@@ -9,6 +9,7 @@ import Cart from './Cart'
 import { VscAccount } from 'react-icons/vsc'
 import { useSelector, useDispatch } from 'react-redux'
 import { logout } from '@/store/reducer/authReducer'
+import { clearWishlist } from '@/store/reducer/wishlistReducer'
 import axios from 'axios'
 import { Avatar, AvatarImage } from '@/components/ui/avatar'
 import userIcon from '@/public/assets/images/user.png'
@@ -194,6 +195,7 @@ const Header = () => {
     const handleLogout = async () => {
         try { await axios.post('/api/auth/logout') } catch {}
         dispatch(logout())
+        dispatch(clearWishlist())
         setShowUserMenu(false)
         router.push('/')
     }

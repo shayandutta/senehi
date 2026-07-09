@@ -19,9 +19,18 @@ export const wishlistReducer = createSlice({
         },
         removeFromWishlist: (state, action) => {
             state.items = state.items.filter(id => id !== action.payload)
+        },
+        // replace list with a reconciled set of ids (e.g. after dropping
+        // deleted / no-longer-existing products)
+        syncWishlist: (state, action) => {
+            const valid = new Set(action.payload)
+            state.items = state.items.filter(id => valid.has(id))
+        },
+        clearWishlist: (state) => {
+            state.items = []
         }
     }
 })
 
-export const { toggleWishlist, removeFromWishlist } = wishlistReducer.actions
+export const { toggleWishlist, removeFromWishlist, syncWishlist, clearWishlist } = wishlistReducer.actions
 export default wishlistReducer.reducer

@@ -8,13 +8,13 @@ const ProductVariantSchema = new mongoose.Schema({
     },
     color: {
         type: String,
-        required: true,
         trim: true,
+        default: null,
     },
     size: {
         type: String,
-        required: true,
-        trim: true
+        trim: true,
+        default: null,
     },
 
     mrp: {
@@ -32,7 +32,6 @@ const ProductVariantSchema = new mongoose.Schema({
     sku: {
         type: String,
         required: true,
-        unique: true,
     },
     media: [
         {
@@ -49,6 +48,9 @@ const ProductVariantSchema = new mongoose.Schema({
     },
 
 }, { timestamps: true })
+
+// unique SKU only among live rows, so a deleted variant's SKU can be reused
+ProductVariantSchema.index({ sku: 1 }, { unique: true, partialFilterExpression: { deletedAt: null } })
 
 
 const ProductVariantModel = mongoose.models.ProductVariant || mongoose.model('ProductVariant', ProductVariantSchema, 'productvariants')

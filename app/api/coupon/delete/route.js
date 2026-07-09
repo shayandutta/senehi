@@ -32,6 +32,17 @@ export async function PUT(request) {
         if (deleteType === 'SD') {
             await CouponModel.updateMany({ _id: { $in: ids } }, { $set: { deletedAt: new Date().toISOString() } });
         } else {
+            // block restore if a live coupon already uses the same code
+            for (const cpn of data) {
+                const clash = await CouponModel.findOne({
+                    _id: { $nin: ids },
+                    deletedAt: null,
+                    code: cpn.code,
+                }).lean()
+                if (clash) {
+                    return response(false, 409, `Cannot restore coupon — code "${cpn.code}" is already in use. Change or remove it first.`)
+                }
+            }
             await CouponModel.updateMany({ _id: { $in: ids } }, { $set: { deletedAt: null } });
         }
 

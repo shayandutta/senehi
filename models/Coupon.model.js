@@ -4,7 +4,6 @@ const couponSchema = new mongoose.Schema({
     code: {
         type: String,
         required: true,
-        unique: true,
         trim: true,
     },
     discountPercentage: {
@@ -28,6 +27,9 @@ const couponSchema = new mongoose.Schema({
     },
 
 }, { timestamps: true })
+
+// unique code only among live rows, so a deleted coupon code can be reused
+couponSchema.index({ code: 1 }, { unique: true, partialFilterExpression: { deletedAt: null } })
 
 
 const CouponModel = mongoose.models.Coupon || mongoose.model('Coupon', couponSchema, 'coupons')
