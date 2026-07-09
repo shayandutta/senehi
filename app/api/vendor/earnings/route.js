@@ -7,7 +7,7 @@ import PayoutModel from "@/models/Payout.model";
 
 export async function GET() {
     try {
-        const auth = await isAuthenticated(['admin', 'vendor'])
+        const auth = await isAuthenticated(['vendor', 'superadmin'])
         if (!auth.isAuth) return response(false, 403, 'Unauthorized.')
 
         await connectDB()

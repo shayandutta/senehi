@@ -8,7 +8,7 @@ import VendorModel from "@/models/Vendor.model";
 
 export async function POST(request) {
     try {
-        const auth = await isAuthenticated(['admin', 'vendor'])
+        const auth = await isAuthenticated(['vendor', 'superadmin'])
         if (!auth.isAuth) return response(false, 403, 'Unauthorized.')
 
         await connectDB()

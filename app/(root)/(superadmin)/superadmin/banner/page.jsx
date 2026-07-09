@@ -140,6 +140,17 @@ const BannerSlotCard = ({ slot, data, onSaved, onDeleted }) => {
                                     </Button>
                                 )}
                             </div>
+                            {img && (
+                                <a
+                                    href={img}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    title={img}
+                                    className="text-[11px] text-blue-600 hover:underline break-all line-clamp-1"
+                                >
+                                    {img}
+                                </a>
+                            )}
                         </div>
                     )
                 })}

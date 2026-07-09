@@ -6,7 +6,7 @@ import OrderModel from "@/models/Order.model";
 
 export async function GET() {
     try {
-        const auth = await isAuthenticated(['admin', 'vendor', 'superadmin'])
+        const auth = await isAuthenticated(['vendor', 'superadmin'])
         if (!auth.isAuth) return response(false, 403, 'Unauthorized.')
 
         await connectDB()

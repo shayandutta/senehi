@@ -8,14 +8,15 @@ import ProductModel from "@/models/Product.model"
 
 export async function POST(request) {
     try {
-        const auth = await isAuthenticated(['admin', 'vendor', 'superadmin'])
+        // Only vendors can create product variants.
+        const auth = await isAuthenticated(['vendor'])
         if (!auth.isAuth) {
-            return response(false, 403, 'Unauthorized.')
+            return response(false, 403, 'Only vendors can add product variants.')
         }
 
         await connectDB()
         const vendorScope = await getVendorScope(auth)
-        if (vendorScope === false) return response(false, 403, 'Vendor not approved.')
+        if (!vendorScope || vendorScope === false) return response(false, 403, 'Vendor not approved.')
         const payload = await request.json()
 
         const schema = zSchema.pick({

@@ -6,7 +6,7 @@ import CategoryModel from "@/models/Category.model";
 
 export async function PUT(request) {
     try {
-        const auth = await isAuthenticated(['admin', 'superadmin'])
+        const auth = await isAuthenticated(['superadmin'])
         if (!auth.isAuth) {
             return response(false, 403, 'Unauthorized.')
         }
@@ -59,7 +59,7 @@ export async function PUT(request) {
 export async function DELETE(request) {
 
     try {
-        const auth = await isAuthenticated(['admin', 'superadmin'])
+        const auth = await isAuthenticated(['superadmin'])
         if (!auth.isAuth) {
             return response(false, 403, 'Unauthorized.')
         }

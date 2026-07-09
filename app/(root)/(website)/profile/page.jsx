@@ -70,7 +70,7 @@ const Profile = () => {
 
             <div className='bg-white rounded-2xl border border-gray-100 overflow-hidden'>
                 {/* Avatar section */}
-                <div className='bg-gradient-to-r from-[oklch(0.25_0.08_25)] to-[oklch(0.35_0.10_25)] px-8 py-8 flex items-center gap-6'>
+                <div className='bg-gradient-to-r from-black to-zinc-800 px-8 py-8 flex items-center gap-6'>
                     <Dropzone onDrop={handleFileSelection} accept={{ 'image/*': [] }}>
                         {({ getRootProps, getInputProps }) => (
                             <div {...getRootProps()} className='relative cursor-pointer group shrink-0'>

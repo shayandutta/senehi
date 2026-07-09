@@ -6,7 +6,7 @@ import VendorModel from "@/models/Vendor.model"
 // GET /api/vendor/profile — vendor sees their own profile
 export async function GET() {
     try {
-        const auth = await isAuthenticated(['vendor', 'admin'])
+        const auth = await isAuthenticated(['vendor', 'superadmin'])
         if (!auth.isAuth) return response(false, 403, 'Unauthorized.')
 
         await connectDB()
@@ -25,7 +25,7 @@ export async function GET() {
 // PATCH /api/vendor/profile — vendor updates their own store info
 export async function PATCH(request) {
     try {
-        const auth = await isAuthenticated(['vendor', 'admin'])
+        const auth = await isAuthenticated(['vendor', 'superadmin'])
         if (!auth.isAuth) return response(false, 403, 'Unauthorized.')
 
         await connectDB()
