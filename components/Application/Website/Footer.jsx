@@ -160,7 +160,7 @@ const Footer = () => {
             </div>
 
             <div className='border-t border-white/10 py-5 text-center text-xs text-white/40'>
-                © 2025 Saree Elegance. All Rights Reserved. Crafted with love for Indian heritage.
+                © {new Date().getFullYear()} Senehi. All Rights Reserved. Crafted with love for Assamese heritage.
             </div>
         </footer>
     )

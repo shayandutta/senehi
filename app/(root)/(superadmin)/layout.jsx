@@ -15,7 +15,7 @@ const SuperAdminLayout = ({ children }) => {
                         {children}
                     </div>
                     <div className='border-t h-[40px] flex justify-center items-center bg-gray-50 dark:bg-background text-sm'>
-                        © 2025 Super Admin Panel. All Rights Reserved.
+                        © {new Date().getFullYear()} Senehi™. Super Admin Panel.
                     </div>
                 </main>
             </SidebarProvider>
