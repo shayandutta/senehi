@@ -2,6 +2,7 @@ import { connectDB } from "@/lib/databaseConnection";
 import { catchError, response } from "@/lib/helperFunction";
 import { isAuthenticated } from "@/lib/authentication";
 import PayoutModel from "@/models/Payout.model";
+import VendorModel from "@/models/Vendor.model"; // registers Vendor schema for .populate
 
 export async function GET(request) {
     try {

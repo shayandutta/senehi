@@ -3,6 +3,7 @@ import { catchError, response } from "@/lib/helperFunction";
 import VendorModel from "@/models/Vendor.model";
 import ProductModel from "@/models/Product.model";
 import ReviewModel from "@/models/Review.model";
+import MediaModel from "@/models/Media.model"; // registers Media schema for .populate
 
 export async function GET(request, { params }) {
     try {

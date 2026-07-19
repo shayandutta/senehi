@@ -2,6 +2,7 @@ import { connectDB } from "@/lib/databaseConnection";
 import { catchError, response } from "@/lib/helperFunction";
 import { isAuthenticated } from "@/lib/authentication";
 import VendorModel from "@/models/Vendor.model";
+import UserModel from "@/models/User.model"; // registers User schema for .populate
 import ProductModel from "@/models/Product.model";
 import OrderModel from "@/models/Order.model";
 

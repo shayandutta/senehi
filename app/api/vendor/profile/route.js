@@ -2,6 +2,7 @@ import { isAuthenticated } from "@/lib/authentication"
 import { connectDB } from "@/lib/databaseConnection"
 import { catchError, response } from "@/lib/helperFunction"
 import VendorModel from "@/models/Vendor.model"
+import UserModel from "@/models/User.model" // registers User schema for .populate
 
 // GET /api/vendor/profile — vendor sees their own profile
 export async function GET() {
