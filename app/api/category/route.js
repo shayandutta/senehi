@@ -1,30 +1,32 @@
 import { isAuthenticated } from "@/lib/authentication"
 import { connectDB } from "@/lib/databaseConnection"
 import { catchError, response } from "@/lib/helperFunction"
+import { getVendorScope } from "@/lib/getVendorScope"
 import CategoryModel from "@/models/Category.model"
 import { NextResponse } from "next/server"
+import mongoose from "mongoose"
 
 export async function GET(request) {
     try {
-        // vendors need to read categories to file their products under them
         const auth = await isAuthenticated(['vendor', 'superadmin'])
         if (!auth.isAuth) {
             return response(false, 403, 'Unauthorized.')
         }
 
         await connectDB()
+        const vendorScope = await getVendorScope(auth)
+        if (vendorScope === false) return response(false, 403, 'Vendor not approved.')
 
         const searchParams = request.nextUrl.searchParams
 
-        // Extract query parameters 
         const start = parseInt(searchParams.get('start') || 0, 10)
         const size = parseInt(searchParams.get('size') || 10, 10)
         const filters = JSON.parse(searchParams.get('filters') || "[]")
         const globalFilter = searchParams.get('globalFilter') || ""
         const sorting = JSON.parse(searchParams.get('sorting') || "[]")
         const deleteType = searchParams.get('deleteType')
+        const vendorParam = searchParams.get('vendor')
 
-        // Build match query  
         let matchQuery = {}
 
         if (deleteType === 'SD') {
@@ -33,7 +35,14 @@ export async function GET(request) {
             matchQuery = { deletedAt: { $ne: null } }
         }
 
-        // Global search 
+        // vendor scoping: a vendor only ever sees its own categories;
+        // superadmin sees all, or one vendor's when ?vendor= is passed
+        if (vendorScope) {
+            matchQuery.vendor = vendorScope.vendorId
+        } else if (vendorParam && mongoose.isValidObjectId(vendorParam)) {
+            matchQuery.vendor = new mongoose.Types.ObjectId(vendorParam)
+        }
+
         if (globalFilter) {
             matchQuery["$or"] = [
                 { name: { $regex: globalFilter, $options: 'i' } },
@@ -41,20 +50,14 @@ export async function GET(request) {
             ]
         }
 
-        //  Column filteration  
-
         filters.forEach(filter => {
             matchQuery[filter.id] = { $regex: filter.value, $options: 'i' }
         });
 
-        //   Sorting  
         let sortQuery = {}
         sorting.forEach(sort => {
             sortQuery[sort.id] = sort.desc ? -1 : 1
         });
-
-
-        // Aggregate pipeline  
 
         const aggregatePipeline = [
             { $match: matchQuery },
@@ -66,6 +69,7 @@ export async function GET(request) {
                     _id: 1,
                     name: 1,
                     slug: 1,
+                    vendor: 1,
                     createdAt: 1,
                     updatedAt: 1,
                     deletedAt: 1
@@ -73,11 +77,7 @@ export async function GET(request) {
             }
         ]
 
-        // Execute query  
-
         const getCategory = await CategoryModel.aggregate(aggregatePipeline)
-
-        // Get totalRowCount  
         const totalRowCount = await CategoryModel.countDocuments(matchQuery)
 
         return NextResponse.json({
