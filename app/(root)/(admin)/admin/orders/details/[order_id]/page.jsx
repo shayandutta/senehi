@@ -68,7 +68,12 @@ const OrderDetails = ({ params }) => {
         <div>
             <BreadCrumb breadcrumbData={breadcrumbData} />
             <div className="border">
-                {!orderData ?
+                {loading ?
+                    <div className="flex flex-col justify-center items-center py-32 gap-3">
+                        <span className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+                        <p className="text-sm text-muted-foreground">Loading order…</p>
+                    </div>
+                    : !orderData ?
                     <div className="flex justify-center items-center py-32">
                         <h4 className="text-red-500 text-xl font-semibold">Order Not Found</h4>
                     </div>
