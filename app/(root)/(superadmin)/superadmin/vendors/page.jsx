@@ -9,8 +9,10 @@ import { showToast } from '@/lib/showToast'
 import {
     Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter,
 } from '@/components/ui/dialog'
-import { LuStore, LuSearch } from 'react-icons/lu'
+import { LuStore, LuSearch, LuArrowRight } from 'react-icons/lu'
 import { MdOutlineCheckCircle, MdOutlineCancel, MdBlock } from 'react-icons/md'
+import Link from 'next/link'
+import { SUPERADMIN_VENDOR_DETAILS } from '@/routes/SuperAdminRoute'
 
 const STATUS_TABS = ['all', 'pending', 'approved', 'rejected', 'suspended']
 
@@ -22,7 +24,7 @@ const statusColor = {
 }
 
 const VendorsPage = () => {
-    const [activeTab, setActiveTab] = useState('pending')
+    const [activeTab, setActiveTab] = useState('all')
     const [search, setSearch] = useState('')
     const [rejectModal, setRejectModal] = useState({ open: false, vendorId: null })
     const [rejectReason, setRejectReason] = useState('')
@@ -105,7 +107,7 @@ const VendorsPage = () => {
                         <Card key={vendor._id} className="hover:shadow-sm transition-shadow">
                             <CardContent className="py-4">
                                 <div className="flex items-start justify-between gap-4 flex-wrap">
-                                    <div className="flex items-start gap-3">
+                                    <Link href={SUPERADMIN_VENDOR_DETAILS(vendor._id)} className="flex items-start gap-3 group flex-1 min-w-0">
                                         <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                                             {vendor.logo?.url
                                                 ? <img src={vendor.logo.url} className="w-10 h-10 rounded-full object-cover" alt={vendor.storeName} />
@@ -114,10 +116,11 @@ const VendorsPage = () => {
                                         </div>
                                         <div>
                                             <div className="flex items-center gap-2 flex-wrap">
-                                                <p className="font-semibold">{vendor.storeName}</p>
+                                                <p className="font-semibold group-hover:text-primary group-hover:underline transition-colors">{vendor.storeName}</p>
                                                 <span className={`text-xs px-2 py-0.5 rounded-full border capitalize font-medium ${statusColor[vendor.status]}`}>
                                                     {vendor.status}
                                                 </span>
+                                                <LuArrowRight size={14} className="text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
                                             </div>
                                             <p className="text-sm text-muted-foreground">/store/{vendor.storeSlug}</p>
                                             <p className="text-sm text-muted-foreground mt-0.5">{vendor.user?.email}</p>
@@ -133,7 +136,7 @@ const VendorsPage = () => {
                                                 <p className="text-xs text-red-600 mt-1">Rejection reason: {vendor.rejectionReason}</p>
                                             )}
                                         </div>
-                                    </div>
+                                    </Link>
 
                                     <div className="flex gap-2 flex-wrap shrink-0">
                                         {vendor.status !== 'approved' && (
