@@ -21,6 +21,7 @@ import { IoCloseCircleSharp } from "react-icons/io5";
 import { z } from 'zod'
 import { FaShippingFast } from "react-icons/fa";
 import { Textarea } from '@/components/ui/textarea'
+import CheckoutAddress from '@/components/Application/Website/CheckoutAddress'
 const breadCrumb = {
     title: 'Checkout',
     links: [
@@ -45,10 +46,10 @@ const Checkout = () => {
 
     const [placingOrder, setPlacingOrder] = useState(false)
 
-    // Saved address logic
-    const SAVED_ADDRESS_KEY = 'saved_shipping_address'
-    const [savedAddress, setSavedAddress] = useState(null)
-    const [addressMode, setAddressMode] = useState('saved') // 'saved' | 'new'
+    // shipping address (saved in DB, managed by CheckoutAddress)
+    const [selectedAddress, setSelectedAddress] = useState(null)
+    const { data: profileData } = useFetch('/api/profile/get')
+    const accountEmail = profileData?.data?.email || ''
 
     useEffect(() => {
         const script = document.createElement('script')
@@ -66,16 +67,6 @@ const Checkout = () => {
         }
     }, [authStore.auth])
 
-    useEffect(() => {
-        const stored = localStorage.getItem(SAVED_ADDRESS_KEY)
-        if (stored) {
-            try {
-                setSavedAddress(JSON.parse(stored))
-            } catch (_) {}
-        } else {
-            setAddressMode('new')
-        }
-    }, [])
     useEffect(() => {
         if (getVerifiedCartData && getVerifiedCartData.success) {
             const cartData = getVerifiedCartData.data
@@ -152,64 +143,30 @@ const Checkout = () => {
     }
 
 
-    // place order 
-    const orderFormSchema = zSchema.pick({
-        name: true,
-        email: true,
-        phone: true,
-        state: true,
-        city: true,
-        pincode: true,
-        ordernote: true
-    }).extend({
-        userId: z.string().optional()
-    })
-
-    const orderForm = useForm({
-        resolver: zodResolver(orderFormSchema),
-        defaultValues: {
-            name: '',
-            email: '',
-            phone: '',
-            state: '',
-            city: '',
-            pincode: '',
-            ordernote: '',
-            userId: authStore?.auth?._id,
+    // place order
+    const handlePlaceOrder = () => {
+        if (!selectedAddress) {
+            return showToast('error', 'Please select or add a delivery address.')
         }
-    })
-
-
-    useEffect(() => {
-        if (authStore) {
-            orderForm.setValue('userId', authStore?.auth?._id)
+        if (!accountEmail) {
+            return showToast('error', 'Could not read your account email. Refresh and try again.')
         }
-    }, [authStore])
-
-    const deliverHere = () => {
-        const a = savedAddress
+        const a = selectedAddress
         placeOrder({
-            name: a.name || '',
-            email: a.email || '',
-            phone: a.phone || '',
-            state: a.state || '',
-            city: a.city || '',
-            pincode: a.pincode || '',
-            ordernote: a.ordernote || '',
+            name: a.name,
+            email: accountEmail,
+            phone: a.phone,
+            state: a.state,
+            city: a.city,
+            pincode: a.pincode,
+            country: a.country || 'India',
+            landmark: a.landmark,
+            ordernote: [a.houseNo, a.area, a.landmark && `Landmark: ${a.landmark}`].filter(Boolean).join(', '),
             userId: authStore?.auth?._id,
         })
     }
 
     const placeOrder = async (formData) => {
-        // Save address for next visit
-        const addressToSave = {
-            name: formData.name, email: formData.email, phone: formData.phone,
-            state: formData.state, city: formData.city,
-            pincode: formData.pincode, ordernote: formData.ordernote || ''
-        }
-        localStorage.setItem(SAVED_ADDRESS_KEY, JSON.stringify(addressToSave))
-        setSavedAddress(addressToSave)
-
         setPlacingOrder(true)
         try {
             const products = verifiedCartData.map(cartItem => ({
@@ -295,174 +252,21 @@ const Checkout = () => {
                             <FaShippingFast size={25} /> Shipping Address
                         </div>
 
-                        {/* Saved address card */}
-                        {savedAddress && addressMode === 'saved' && (
-                            <div className='border-2 border-primary/30  p-5 bg-primary/5 mb-6'>
-                                <div className='flex items-start justify-between gap-4 mb-4'>
-                                    <div>
-                                        <p className='text-xs font-bold text-primary uppercase tracking-widest mb-2'>Delivering To</p>
-                                        <p className='font-bold text-gray-900 text-lg'>{savedAddress.name}</p>
-                                        <p className='text-sm text-gray-600 mt-1'>{savedAddress.phone} &nbsp;•&nbsp; {savedAddress.email}</p>
-                                        <p className='text-sm text-gray-700 mt-2 leading-relaxed'>
-                                            {[savedAddress.city, savedAddress.state, savedAddress.pincode].filter(Boolean).join(', ')}
-                                        </p>
-                                        {savedAddress.ordernote && (
-                                            <p className='text-xs text-gray-400 mt-1'>Address: {savedAddress.ordernote}</p>
-                                        )}
-                                    </div>
-                                    <span className='bg-green-100 text-green-700 text-xs font-bold px-3 py-1  whitespace-nowrap'>Default</span>
-                                </div>
-                                <div className='flex gap-3 flex-wrap'>
-                                    <button
-                                        type='button'
-                                        onClick={deliverHere}
-                                        disabled={placingOrder}
-                                        className='bg-primary text-white font-semibold px-6 py-2.5  text-sm hover:bg-primary/90 transition-colors disabled:opacity-60'
-                                    >
-                                        {placingOrder ? 'Placing Order...' : 'Deliver Here →'}
-                                    </button>
-                                    <button
-                                        type='button'
-                                        onClick={() => setAddressMode('new')}
-                                        className='border-2 border-gray-300 text-gray-700 font-semibold px-6 py-2.5  text-sm hover:border-primary hover:text-primary transition-colors'
-                                    >
-                                        + Use Different Address
-                                    </button>
-                                </div>
-                            </div>
-                        )}
+                        <CheckoutAddress value={selectedAddress} onChange={setSelectedAddress} />
 
-                        {/* Address form — shown when no saved address or user wants new one */}
-                        {addressMode === 'new' && (
-                        <div>
-                        {savedAddress && (
-                            <button type='button' onClick={() => setAddressMode('saved')} className='text-sm text-primary font-semibold mb-4 flex items-center gap-1 hover:underline'>
-                                ← Back to saved address
-                            </button>
-                        )}
-                        <Form {...orderForm}>
-                                <form className='grid grid-cols-2 gap-5' onSubmit={orderForm.handleSubmit(placeOrder)}>
-                                    <div className='mb-3'>
-                                        <FormField
-                                            control={orderForm.control}
-                                            name='name'
-                                            render={({ field }) => (
-                                                <FormItem>
-                                                    <FormControl>
-                                                        <Input placeholder="Full name*" {...field} />
-                                                    </FormControl>
-                                                    <FormMessage />
-                                                </FormItem>
-                                            )}
-                                        >
-
-                                        </FormField>
-                                    </div>
-                                    <div className='mb-3'>
-                                        <FormField
-                                            control={orderForm.control}
-                                            name='email'
-                                            render={({ field }) => (
-                                                <FormItem>
-                                                    <FormControl>
-                                                        <Input type="email" placeholder="Email*" {...field} />
-                                                    </FormControl>
-                                                    <FormMessage />
-                                                </FormItem>
-                                            )}
-                                        >
-
-                                        </FormField>
-                                    </div>
-                                    <div className='mb-3'>
-                                        <FormField
-                                            control={orderForm.control}
-                                            name='phone'
-                                            render={({ field }) => (
-                                                <FormItem>
-                                                    <FormControl>
-                                                        <Input placeholder="Phone*" {...field} />
-                                                    </FormControl>
-                                                    <FormMessage />
-                                                </FormItem>
-                                            )}
-                                        >
-
-                                        </FormField>
-                                    </div>
-                                    <div className='mb-3'>
-                                        <FormField
-                                            control={orderForm.control}
-                                            name='state'
-                                            render={({ field }) => (
-                                                <FormItem>
-                                                    <FormControl>
-                                                        <Input placeholder="State*" {...field} />
-                                                    </FormControl>
-                                                    <FormMessage />
-                                                </FormItem>
-                                            )}
-                                        >
-
-                                        </FormField>
-                                    </div>
-                                    <div className='mb-3'>
-                                        <FormField
-                                            control={orderForm.control}
-                                            name='city'
-                                            render={({ field }) => (
-                                                <FormItem>
-                                                    <FormControl>
-                                                        <Input placeholder="City*" {...field} />
-                                                    </FormControl>
-                                                    <FormMessage />
-                                                </FormItem>
-                                            )}
-                                        >
-
-                                        </FormField>
-                                    </div>
-                                    <div className='mb-3'>
-                                        <FormField
-                                            control={orderForm.control}
-                                            name='pincode'
-                                            render={({ field }) => (
-                                                <FormItem>
-                                                    <FormControl>
-                                                        <Input placeholder="Pincode*" {...field} />
-                                                    </FormControl>
-                                                    <FormMessage />
-                                                </FormItem>
-                                            )}
-                                        >
-
-                                        </FormField>
-                                    </div>
-                                    <div className='mb-3 col-span-2'>
-                                        <FormField
-                                            control={orderForm.control}
-                                            name='ordernote'
-                                            render={({ field }) => (
-                                                <FormItem>
-                                                    <FormControl>
-                                                        <Textarea placeholder="Full address*" {...field} />
-                                                    </FormControl>
-                                                    <FormMessage />
-                                                </FormItem>
-                                            )}
-                                        >
-
-                                        </FormField>
-                                    </div>
-
-                                    <div className='mb-3'>
-                                        <ButtonLoading type="submit" text="Place Order" loading={placingOrder} className="bg-black text-white hover:bg-black/90 px-5 cursor-pointer" />
-                                    </div>
-
-                                </form>
-                            </Form>
+                        <div className='mt-6'>
+                            <ButtonLoading
+                                type="button"
+                                text={placingOrder ? 'Placing order…' : 'Place Order'}
+                                loading={placingOrder}
+                                disabled={!selectedAddress}
+                                onClick={handlePlaceOrder}
+                                className="bg-black text-white hover:bg-black/90 px-6 cursor-pointer disabled:opacity-50"
+                            />
+                            {!selectedAddress && (
+                                <p className='text-xs text-muted-foreground mt-2'>Select or add a delivery address to continue.</p>
+                            )}
                         </div>
-                        )}
 
                     </div>
                     <div className='lg:w-[40%] w-full'>
