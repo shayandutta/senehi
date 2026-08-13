@@ -1,6 +1,6 @@
 import { isAuthenticated } from "@/lib/authentication"
 import { connectDB } from "@/lib/databaseConnection"
-import { catchError } from "@/lib/helperFunction"
+import { catchError, response } from "@/lib/helperFunction"
 import UserModel from "@/models/User.model"
 
 import { NextResponse } from "next/server"
@@ -24,13 +24,13 @@ export async function GET(request) {
         const sorting = JSON.parse(searchParams.get('sorting') || "[]")
         const deleteType = searchParams.get('deleteType')
 
-        // Build match query  
-        let matchQuery = {}
+        // Build match query — customers only, never staff accounts
+        let matchQuery = { role: 'user' }
 
         if (deleteType === 'SD') {
-            matchQuery = { deletedAt: null }
+            matchQuery.deletedAt = null
         } else if (deleteType === 'PD') {
-            matchQuery = { deletedAt: { $ne: null } }
+            matchQuery.deletedAt = { $ne: null }
         }
 
         // Global search 

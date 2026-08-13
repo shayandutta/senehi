@@ -13,6 +13,7 @@ export async function GET(request) {
         await connectDB()
 
         const filter = {
+            role: 'user',
             deletedAt: null
         }
 
