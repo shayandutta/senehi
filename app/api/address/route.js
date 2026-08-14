@@ -14,7 +14,7 @@ const addressSchema = zSchema.pick({
 
 export async function GET() {
     try {
-        const auth = await isAuthenticated(['user'])
+        const auth = await isAuthenticated(['user', 'vendor', 'superadmin'])
         if (!auth.isAuth) return response(false, 403, 'Unauthorized.')
 
         await connectDB()
@@ -30,7 +30,7 @@ export async function GET() {
 
 export async function POST(request) {
     try {
-        const auth = await isAuthenticated(['user'])
+        const auth = await isAuthenticated(['user', 'vendor', 'superadmin'])
         if (!auth.isAuth) return response(false, 403, 'Unauthorized.')
 
         await connectDB()

@@ -18,7 +18,7 @@ async function owned(id, userId) {
 
 export async function PUT(request, { params }) {
     try {
-        const auth = await isAuthenticated(['user'])
+        const auth = await isAuthenticated(['user', 'vendor', 'superadmin'])
         if (!auth.isAuth) return response(false, 403, 'Unauthorized.')
 
         await connectDB()
@@ -56,7 +56,7 @@ export async function PUT(request, { params }) {
 
 export async function DELETE(request, { params }) {
     try {
-        const auth = await isAuthenticated(['user'])
+        const auth = await isAuthenticated(['user', 'vendor', 'superadmin'])
         if (!auth.isAuth) return response(false, 403, 'Unauthorized.')
 
         await connectDB()
