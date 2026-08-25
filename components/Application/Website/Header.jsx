@@ -19,15 +19,9 @@ import { LuChevronDown } from 'react-icons/lu'
 import { FiHeart } from 'react-icons/fi'
 import LoginModal from './LoginModal'
 import Search from './Search'
+import { useCategories } from '@/hooks/useCategories'
 
-const categories = [
-    { name: 'Uncovered Xorai', slug: 'uncovered-xorai', img: 'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=80&h=80&fit=crop&q=80' },
-    { name: 'Premium Handloom', slug: 'premium-handloom', img: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=80&h=80&fit=crop&q=80' },
-    { name: 'Miniature Xorai', slug: 'miniature-xorai', img: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=80&h=80&fit=crop&q=80' },
-    { name: 'Budget Gamusa', slug: 'budget-gamusa', img: 'https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=80&h=80&fit=crop&q=80' },
-    { name: 'Bihu and Gifts', slug: 'bihu-and-gifts', img: 'https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?w=80&h=80&fit=crop&q=80' },
-    { name: 'Bell Metal Crafts', slug: 'bell-metal-crafts', img: 'https://images.unsplash.com/photo-1609862400820-a9cf1eeafc81?w=80&h=80&fit=crop&q=80' },
-]
+const CATEGORY_PLACEHOLDER = '/assets/images/img-placeholder.webp'
 
 const TRENDING = ['Xorai', 'Gamusa', 'Bell Metal', 'Bihu Gifts', 'Handloom', 'Miniature']
 
@@ -36,6 +30,7 @@ const SearchBar = ({ transparent, onMobileSearchOpen }) => {
     const [query, setQuery] = useState('')
     const [open, setOpen] = useState(false)
     const wrapRef = useRef(null)
+    const { data: categories = [] } = useCategories()
 
     useEffect(() => {
         const handler = (e) => {
@@ -129,7 +124,7 @@ const SearchBar = ({ transparent, onMobileSearchOpen }) => {
                                         className='flex items-center gap-2.5 p-2 rounded-xl hover:bg-gray-50 transition-colors group'
                                     >
                                         <div className='w-10 h-10 rounded-lg overflow-hidden shrink-0'>
-                                            <img src={cat.img} alt={cat.name} className='w-full h-full object-cover group-hover:scale-110 transition-transform duration-300' />
+                                            <img src={cat.img || CATEGORY_PLACEHOLDER} alt={cat.name} onError={e => { e.target.src = CATEGORY_PLACEHOLDER }} className='w-full h-full object-cover group-hover:scale-110 transition-transform duration-300' />
                                         </div>
                                         <span className='text-[11px] font-medium text-gray-700 leading-tight'>{cat.name}</span>
                                     </Link>
@@ -171,6 +166,7 @@ const SearchBar = ({ transparent, onMobileSearchOpen }) => {
 const Header = () => {
     const auth = useSelector(store => store.authStore.auth)
     const wishlistItems = useSelector(store => store.wishlistStore?.items || [])
+    const { data: categories = [] } = useCategories()
     const dispatch = useDispatch()
     const router = useRouter()
     const [isMobileMenu, setIsMobileMenu] = useState(false)
@@ -352,7 +348,7 @@ const Header = () => {
                                     className='flex items-center gap-4 px-5 py-3.5 border-b border-gray-100 hover:bg-gray-50 transition-colors'
                                 >
                                     <div className='w-12 h-12 overflow-hidden shrink-0 bg-gray-100'>
-                                        <img src={cat.img} alt={cat.name} className='w-full h-full object-cover' />
+                                        <img src={cat.img || CATEGORY_PLACEHOLDER} alt={cat.name} onError={e => { e.target.src = CATEGORY_PLACEHOLDER }} className='w-full h-full object-cover' />
                                     </div>
                                     <span className='flex-1 text-[15px] font-medium text-gray-800'>{cat.name}</span>
                                     <LuChevronDown size={16} className='text-gray-400 -rotate-90 shrink-0' />
