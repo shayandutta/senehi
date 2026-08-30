@@ -24,7 +24,7 @@ export async function POST(request) {
 
         const [earningsResult, paidOutResult, vendor] = await Promise.all([
             OrderModel.aggregate([
-                { $match: { deletedAt: null, paymentStatus: 'paid' } },
+                { $match: { deletedAt: null, status: { $in: ['pending', 'processing', 'shipped', 'delivered'] } } },
                 { $unwind: '$products' },
                 { $match: { 'products.vendor': vendorScope.vendorId } },
                 { $group: { _id: null, totalEarned: { $sum: '$products.vendorEarning' } } }

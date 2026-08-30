@@ -13,13 +13,24 @@ export async function PATCH(request, { params }) {
         const { id } = await params
         const { action, adminNote, transactionId } = await request.json()
 
-        const validActions = ['approve', 'reject', 'processing', 'paid']
-        if (!validActions.includes(action)) return response(false, 400, 'Invalid action.')
+        const statusMap = { approve: 'approved', reject: 'rejected', processing: 'processing', paid: 'paid' }
+        if (!statusMap[action]) return response(false, 400, 'Invalid action.')
 
         const payout = await PayoutModel.findOne({ _id: id, deletedAt: null })
         if (!payout) return response(false, 404, 'Payout request not found.')
 
-        const statusMap = { approve: 'approved', reject: 'rejected', processing: 'processing', paid: 'paid' }
+        // enforce the payout lifecycle
+        const allowed = {
+            pending: ['approve', 'reject'],
+            approved: ['processing', 'reject'],
+            processing: ['paid'],
+            paid: [],
+            rejected: [],
+        }
+        if (!(allowed[payout.status] || []).includes(action)) {
+            return response(false, 400, `Cannot ${action} a payout that is ${payout.status}.`)
+        }
+
         payout.status = statusMap[action]
         if (adminNote) payout.adminNote = adminNote
         if (transactionId) payout.transactionId = transactionId
