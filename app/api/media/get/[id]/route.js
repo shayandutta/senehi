@@ -2,6 +2,7 @@ import { connectDB } from "@/lib/databaseConnection";
 import { catchError,   response } from "@/lib/helperFunction";
 import MediaModel from "@/models/Media.model";
 import { isAuthenticated } from "@/lib/authentication";
+import { getVendorScope } from "@/lib/getVendorScope";
 import { isValidObjectId } from "mongoose";
 
 export async function GET(request, { params }) {
@@ -12,19 +13,21 @@ export async function GET(request, { params }) {
         }
 
         await connectDB()
+        const vendorScope = await getVendorScope(auth)
+        if (vendorScope === false) return response(false, 403, 'Vendor not approved.')
 
         const getParams = await params
         const id = getParams.id
-
-        const filter = {
-            deletedAt: null
-        }
 
         if (!isValidObjectId(id)) {
             return response(false, 400, 'Invalid object id.')
         }
 
-        filter._id = id
+        const filter = {
+            deletedAt: null,
+            _id: id,
+            ...(vendorScope ? { vendor: vendorScope.vendorId } : {}),
+        }
 
         const getMedia = await MediaModel.findOne(filter).lean()
 

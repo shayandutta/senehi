@@ -35,6 +35,12 @@ const mediaSchema = new mongoose.Schema({
         type: String,
         trim: true
     },
+    vendor: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Vendor',
+        default: null,
+        index: true
+    },
     deletedAt: {
         type: Date,
         default: null,

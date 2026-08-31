@@ -4,6 +4,7 @@ import { zSchema } from "@/lib/zodSchema";
 import MediaModel from "@/models/Media.model";
 import { isValidObjectId } from "mongoose";
 import { isAuthenticated } from "@/lib/authentication";
+import { getVendorScope } from "@/lib/getVendorScope";
 export async function PUT(request) {
     try {
         const auth = await isAuthenticated(['vendor', 'superadmin'])
@@ -12,6 +13,8 @@ export async function PUT(request) {
         }
 
         await connectDB()
+        const vendorScope = await getVendorScope(auth)
+        if (vendorScope === false) return response(false, 403, 'Vendor not approved.')
 
         const payload = await request.json()
 
@@ -32,7 +35,10 @@ export async function PUT(request) {
         }
 
 
-        const getMedia = await MediaModel.findById(_id)
+        const getMedia = await MediaModel.findOne({
+            _id,
+            ...(vendorScope ? { vendor: vendorScope.vendorId } : {}),
+        })
         if (!getMedia) {
             return response(false, 404, 'Media not found.')
         }
