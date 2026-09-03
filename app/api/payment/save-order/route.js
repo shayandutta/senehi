@@ -1,4 +1,4 @@
-import { orderNotification } from "@/email/orderNotification";
+import { orderConfirmation } from "@/email/orderConfirmation";
 import { connectDB } from "@/lib/databaseConnection";
 import { catchError, response } from "@/lib/helperFunction";
 import { sendMail } from "@/lib/sendMail";
@@ -104,18 +104,33 @@ export async function POST(request) {
             status: paymentVerification ? 'pending' : 'unverified'
         })
 
+        // order confirmation + invoice email (best-effort, never blocks the order)
         try {
-            const mailData = {
-                order_id: validatedData.razorpay_order_id,
-                orderDetailsUrl: `${process.env.NEXT_PUBLIC_BASE_URL}/order-details/${validatedData.razorpay_order_id}`
-            }
+            const addressLine = [
+                validatedData.ordernote,
+                [validatedData.city, validatedData.state, validatedData.pincode].filter(Boolean).join(', '),
+            ].filter(Boolean).join(' — ')
 
-            await sendMail('Order placed successfully.', validatedData.email, orderNotification(mailData))
-
+            await sendMail(
+                `Order confirmed — ${validatedData.razorpay_order_id}`,
+                validatedData.email,
+                orderConfirmation({
+                    order_id: validatedData.razorpay_order_id,
+                    payment_id: validatedData.razorpay_payment_id,
+                    name: validatedData.name,
+                    phone: validatedData.phone,
+                    address: addressLine,
+                    items: validatedData.products.map(p => ({ name: p.name, qty: p.qty, sellingPrice: p.sellingPrice })),
+                    subtotal: validatedData.subtotal,
+                    discount: validatedData.discount,
+                    couponDiscountAmount: validatedData.couponDiscountAmount,
+                    totalAmount: validatedData.totalAmount,
+                    orderDetailsUrl: `${process.env.NEXT_PUBLIC_BASE_URL}/order-details/${validatedData.razorpay_order_id}`,
+                })
+            )
         } catch (error) {
-            console.log(error)
+            console.log('order confirmation mail failed:', error?.message)
         }
-
 
         return response(true, 200, 'Order placed successfully.')
 
