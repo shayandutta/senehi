@@ -41,17 +41,24 @@ export async function PUT(request) {
             if (u?.email) recipient = u.email
         }
 
+        // await it — in serverless the function is frozen after the response
+        // returns, so a fire-and-forget send never completes
         if (recipient) {
-            sendMail(
-                `Order ${orderData.order_id} — ${String(status).replace('_', ' ')}`,
-                recipient,
-                orderStatusUpdate({
-                    order_id: orderData.order_id,
-                    name: orderData.name,
-                    status,
-                    orderDetailsUrl: `${process.env.NEXT_PUBLIC_BASE_URL}/order-details/${orderData.order_id}`,
-                })
-            ).catch(() => {})
+            try {
+                const r = await sendMail(
+                    `Order ${orderData.order_id} — ${String(status).replace('_', ' ')}`,
+                    recipient,
+                    orderStatusUpdate({
+                        order_id: orderData.order_id,
+                        name: orderData.name,
+                        status,
+                        orderDetailsUrl: `${process.env.NEXT_PUBLIC_BASE_URL}/order-details/${orderData.order_id}`,
+                    })
+                )
+                if (!r.success) console.log('status mail failed:', r.message)
+            } catch (e) {
+                console.log('status mail error:', e?.message)
+            }
         }
 
         return response(true, 200, 'Order status updated successfully.', orderData)
