@@ -82,9 +82,12 @@ const BannerSlotCard = ({ slot, data, onSaved, onDeleted }) => {
                     return (
                         <div key={type} className="flex flex-col gap-3">
                             <p className="text-sm font-medium capitalize text-muted-foreground">
-                                {type} <span className="font-normal text-xs">· min {MIN_WIDTH[type]}px wide, JPG/PNG/WebP, ≤ 5 MB</span>
+                                {type} <span className="font-normal text-xs">
+                                    · renders at {type === 'desktop' ? '16:5' : '4:5'} · min {MIN_WIDTH[type]}px wide, JPG/PNG/WebP, ≤ 5 MB
+                                </span>
                             </p>
-                            <div className="border rounded-md overflow-hidden bg-gray-50 flex items-center justify-center h-40 relative">
+                            {/* preview box matches the exact ratio the storefront hero uses */}
+                            <div className={`border rounded-md overflow-hidden bg-gray-50 flex items-center justify-center relative ${type === 'desktop' ? 'aspect-[16/5]' : 'aspect-[4/5] max-w-[220px]'}`}>
                                 {img
                                     ? <Image src={img} alt={`Banner ${slot} ${type}`} fill className="object-cover" />
                                     : <p className="text-sm text-muted-foreground">No image</p>

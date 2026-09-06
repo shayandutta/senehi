@@ -13,7 +13,7 @@ const STATIC_MOBILE = [
     '/assets/company/banner-mob-3.png',
 ]
 
-const BannerSlider = ({ slides, mobile }) => {
+const BannerSlider = ({ slides, mobile, aspectClass }) => {
     const [active, setActive] = useState(0)
     const [transitioning, setTransitioning] = useState(false)
     const touchStartX = React.useRef(null)
@@ -45,13 +45,14 @@ const BannerSlider = ({ slides, mobile }) => {
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
         >
-            <div className='relative overflow-hidden rounded-xl'>
+            <div className={`relative overflow-hidden rounded-xl bg-gray-100 ${aspectClass}`}>
                 {slides.map((sl, i) => (
                     <img
                         key={i}
                         src={sl}
                         alt=''
-                        className={`w-full h-auto block transition-opacity duration-700 ${i === active ? 'opacity-100' : 'opacity-0 absolute inset-0'}`}
+                        // fixed placeholder box — any image is cropped to fit, never resizes the layout
+                        className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ${i === active ? 'opacity-100' : 'opacity-0'}`}
                         aria-hidden={i !== active}
                     />
                 ))}
@@ -90,8 +91,9 @@ const HeroBannerVideo = () => {
 
     return (
         <>
-            <BannerSlider slides={mobileSlides} mobile={true} />
-            <BannerSlider slides={desktopSlides} mobile={false} />
+            {/* fixed hero sizes — 16:5 on web, 4:5 on mobile */}
+            <BannerSlider slides={mobileSlides} mobile={true} aspectClass="aspect-[4/5]" />
+            <BannerSlider slides={desktopSlides} mobile={false} aspectClass="aspect-[16/5]" />
         </>
     )
 }
