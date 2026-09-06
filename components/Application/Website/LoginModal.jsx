@@ -73,7 +73,7 @@ const LoginModal = ({ isOpen, onClose, message }) => {
                 <div className='px-8 pt-8 pb-7'>
                     {/* Logo */}
                     <div className='flex justify-center mb-5'>
-                        <Image src='/assets/senehi/main%20logo.png' width={160} height={60} alt='Senehi' className='max-w-[140px] h-auto' />
+                        <Link href="/" onClick={onClose}><Image src='/assets/senehi/main%20logo.png' width={160} height={60} alt='Senehi' className='max-w-[140px] h-auto' /></Link>
                     </div>
 
                     {otpEmail ? (

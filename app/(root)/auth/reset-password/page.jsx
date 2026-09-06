@@ -77,7 +77,7 @@ const ResetPassword = () => {
         <Card className="w-[400px]">
             <CardContent>
                 <div className='flex justify-center'>
-                    <Image src='/assets/senehi/main%20logo.png' width={160} height={60} alt='Senehi' className='max-w-[160px] h-auto' />
+                    <Link href="/"><Image src='/assets/senehi/main%20logo.png' width={160} height={60} alt='Senehi' className='max-w-[160px] h-auto' /></Link>
                 </div>
 
                 {!otpEmail
