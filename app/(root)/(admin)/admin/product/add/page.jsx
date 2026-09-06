@@ -26,7 +26,7 @@ const breadcrumbData = [
 const AddProduct = () => {
   const [loading, setLoading] = useState(false)
   const [categoryOption, setCategoryOption] = useState([])
-  const { data: getCategory } = useFetch('/api/category?deleteType=SD&&size=10000')
+  const { data: getCategory } = useFetch('/api/category/get-category')
 
   // media modal states  
   const [open, setOpen] = useState(false)

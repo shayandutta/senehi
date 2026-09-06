@@ -29,7 +29,7 @@ const EditProduct = ({ params }) => {
 
   const [loading, setLoading] = useState(false)
   const [categoryOption, setCategoryOption] = useState([])
-  const { data: getCategory } = useFetch('/api/category?deleteType=SD')
+  const { data: getCategory } = useFetch('/api/category/get-category')
   const { data: getProduct, loading: getProductLoading } = useFetch(`/api/product/get/${id}`)
 
 
