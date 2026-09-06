@@ -19,6 +19,7 @@ import { adminAppSidebarMenu } from "@/lib/adminSidebarMenu"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import Link from "next/link"
 import { useSelector } from "react-redux"
+import { SUPERADMIN_DASHBOARD } from "@/routes/SuperAdminRoute"
 
 const allowed = (item, role) => !item.roles || item.roles.includes(role)
 
@@ -33,6 +34,11 @@ const AppSidebar = () => {
             : m
         )
         .filter(m => !m.submenu || m.submenu.length > 0)
+        // superadmin's "Dashboard" belongs to the platform view, not a store's
+        .map(m => (role === 'superadmin' && m.title === 'Dashboard')
+            ? { ...m, url: SUPERADMIN_DASHBOARD }
+            : m
+        )
 
     return (
         <Sidebar className="z-50">

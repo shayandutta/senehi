@@ -1,7 +1,10 @@
 'use client'
-import React from 'react'
+import React, { useEffect } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { useSelector } from 'react-redux'
 import useFetch from '@/hooks/useFetch'
+import { SUPERADMIN_DASHBOARD } from '@/routes/SuperAdminRoute'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart'
 import { Area, AreaChart, CartesianGrid, XAxis, Pie, PieChart, Label } from 'recharts'
@@ -49,7 +52,15 @@ const Kpi = ({ icon: Icon, label, value, sub, accent = 'bg-primary', delta }) =>
 const areaConfig = { revenue: { label: 'Earnings', color: '#8e51ff' } }
 
 const VendorOverview = () => {
+    const router = useRouter()
+    const role = useSelector(s => s.authStore.auth?.role)
     const { data, loading, error } = useFetch('/api/dashboard/vendor/overview')
+
+    useEffect(() => {
+        if (role === 'superadmin') router.replace(SUPERADMIN_DASHBOARD)
+    }, [role, router])
+
+    if (role === 'superadmin') return null
 
     if (loading) {
         return (
