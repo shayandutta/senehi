@@ -11,6 +11,12 @@ const categorySchema = new mongoose.Schema({
         lowercase: true,
         trim: true
     },
+    vendor: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Vendor',
+        required: true,
+        index: true,
+    },
 
     deletedAt: {
         type: Date,
@@ -20,10 +26,9 @@ const categorySchema = new mongoose.Schema({
 
 }, { timestamps: true })
 
-// unique only among live (non-soft-deleted) rows, so a deleted
-// name/slug can be reused
-categorySchema.index({ name: 1 }, { unique: true, partialFilterExpression: { deletedAt: null } })
-categorySchema.index({ slug: 1 }, { unique: true, partialFilterExpression: { deletedAt: null } })
+// unique per vendor, among live (non-soft-deleted) rows
+categorySchema.index({ vendor: 1, name: 1 }, { unique: true, partialFilterExpression: { deletedAt: null } })
+categorySchema.index({ vendor: 1, slug: 1 }, { unique: true, partialFilterExpression: { deletedAt: null } })
 
 
 const CategoryModel = mongoose.models.Category || mongoose.model('Category', categorySchema, 'categories')

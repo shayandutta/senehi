@@ -5,6 +5,7 @@ import { getVendorScope } from "@/lib/getVendorScope"
 import { zSchema } from "@/lib/zodSchema"
 import { z } from "zod"
 import ProductModel from "@/models/Product.model"
+import CategoryModel from "@/models/Category.model"
 import { encode } from "entities"
 
 export async function POST(request) {
@@ -39,6 +40,14 @@ export async function POST(request) {
         }
 
         const productData = validate.data
+
+        // the chosen category must belong to this vendor
+        const ownsCategory = await CategoryModel.exists({
+            _id: productData.category,
+            vendor: vendorScope.vendorId,
+            deletedAt: null,
+        })
+        if (!ownsCategory) return response(false, 400, 'Select one of your own categories.')
 
         const newProduct = new ProductModel({
             name: productData.name,

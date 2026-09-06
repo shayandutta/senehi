@@ -5,6 +5,7 @@ import { getVendorScope } from "@/lib/getVendorScope"
 import { zSchema } from "@/lib/zodSchema"
 import { z } from "zod"
 import ProductModel from "@/models/Product.model"
+import CategoryModel from "@/models/Category.model"
 import { encode } from "entities"
 
 export async function PUT(request) {
@@ -43,6 +44,16 @@ export async function PUT(request) {
         const getProduct = await ProductModel.findOne(productFilter)
         if (!getProduct) {
             return response(false, 404, 'Data not found.')
+        }
+
+        // a vendor can only file products under its own categories
+        if (vendorScope) {
+            const ownsCategory = await CategoryModel.exists({
+                _id: validatedData.category,
+                vendor: vendorScope.vendorId,
+                deletedAt: null,
+            })
+            if (!ownsCategory) return response(false, 400, 'Select one of your own categories.')
         }
 
         getProduct.name = validatedData.name

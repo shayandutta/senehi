@@ -6,6 +6,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input'
 import ButtonLoading from '@/components/Application/ButtonLoading'
 import { zSchema } from '@/lib/zodSchema'
+import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { use, useEffect, useState } from 'react'
@@ -26,8 +27,8 @@ const EditCategory = ({ params }) => {
 
 
     const [loading, setLoading] = useState(false)
-    const formSchema = zSchema.pick({
-        _id: true, name: true, slug: true
+    const formSchema = zSchema.pick({ _id: true, slug: true }).extend({
+        name: z.string().trim().min(2, 'Category name is required.').max(80, 'Name is too long.'),
     })
 
     const form = useForm({
@@ -87,7 +88,10 @@ const EditCategory = ({ params }) => {
                 <CardContent className="pb-5">
 
                     <Form {...form}>
-                        <form onSubmit={form.handleSubmit(onSubmit)} >
+                        <form onSubmit={form.handleSubmit(onSubmit, (errors) => {
+                            const first = Object.values(errors)[0]
+                            showToast('error', first?.message || 'Please fix the highlighted fields.')
+                        })} >
 
                             <div className='mb-5'>
                                 <FormField

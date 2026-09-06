@@ -3,8 +3,10 @@ import { connectDB } from "@/lib/databaseConnection"
 import { catchError, response } from "@/lib/helperFunction"
 import { getVendorScope } from "@/lib/getVendorScope"
 import ProductVariantModel from "@/models/ProductVariant.model"
+import ProductModel from "@/models/Product.model"
 
 import { NextResponse } from "next/server"
+import mongoose from "mongoose"
 
 export async function GET(request) {
     try {
@@ -36,7 +38,14 @@ export async function GET(request) {
             matchQuery = { deletedAt: { $ne: null } }
         }
 
-        if (vendorScope) matchQuery['productData.vendor'] = vendorScope.vendorId
+        if (vendorScope) {
+            matchQuery['productData.vendor'] = vendorScope.vendorId
+        } else {
+            const vendorParam = searchParams.get('vendor')
+            if (vendorParam && mongoose.isValidObjectId(vendorParam)) {
+                matchQuery['productData.vendor'] = new mongoose.Types.ObjectId(vendorParam)
+            }
+        }
 
         // Global search 
         if (globalFilter) {

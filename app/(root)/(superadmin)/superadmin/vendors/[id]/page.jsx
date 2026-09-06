@@ -52,6 +52,37 @@ const VendorDetailPage = () => {
         enabled: !!id
     })
 
+    const vendorId = data?.vendor?._id
+
+    const { data: categories = [] } = useQuery({
+        queryKey: ['vendor-catalogue-categories', vendorId],
+        queryFn: async () => {
+            const res = await axios.get(`/api/category?deleteType=SD&vendor=${vendorId}&size=500`)
+            return res.data?.data || []
+        },
+        enabled: !!vendorId,
+    })
+
+    const { data: productList } = useQuery({
+        queryKey: ['vendor-catalogue-products', vendorId],
+        queryFn: async () => {
+            const res = await axios.get(`/api/product?deleteType=SD&vendor=${vendorId}&size=500`)
+            return res.data?.data || []
+        },
+        enabled: !!vendorId,
+    })
+    const products = productList || []
+
+    const { data: variantList } = useQuery({
+        queryKey: ['vendor-catalogue-variants', vendorId],
+        queryFn: async () => {
+            const res = await axios.get(`/api/product-variant?deleteType=SD&vendor=${vendorId}&size=500`)
+            return res.data?.data || []
+        },
+        enabled: !!vendorId,
+    })
+    const variants = variantList || []
+
     const actionMutation = useMutation({
         mutationFn: async ({ action, reason }) => {
             const res = await axios.patch(`/api/vendor/${id}/approve`, { action, reason })
@@ -278,6 +309,96 @@ const VendorDetailPage = () => {
                         </CardContent>
                     </Card>
                 )}
+            </div>
+
+            {/* Vendor catalogue */}
+            <div className="mt-6 grid gap-6">
+                <Card>
+                    <CardHeader className="pb-3 border-b [.border-b]:pb-2">
+                        <span className="font-semibold">Categories ({categories.length})</span>
+                    </CardHeader>
+                    <CardContent className="pt-4">
+                        {categories.length ? (
+                            <div className="flex flex-wrap gap-2">
+                                {categories.map(c => (
+                                    <span key={c._id} className="text-xs bg-muted px-2.5 py-1 rounded-full">
+                                        {c.name}
+                                    </span>
+                                ))}
+                            </div>
+                        ) : <p className="text-sm text-muted-foreground text-center py-4">No categories</p>}
+                    </CardContent>
+                </Card>
+
+                <Card>
+                    <CardHeader className="pb-3 border-b [.border-b]:pb-2">
+                        <span className="font-semibold">Products ({products.length})</span>
+                    </CardHeader>
+                    <CardContent className="pt-2">
+                        {products.length ? (
+                            <div className="overflow-x-auto">
+                                <table className="w-full text-sm">
+                                    <thead>
+                                        <tr className="text-left text-xs text-muted-foreground border-b">
+                                            <th className="py-2 pr-3">Name</th>
+                                            <th className="py-2 pr-3">Category</th>
+                                            <th className="py-2 pr-3">MRP</th>
+                                            <th className="py-2 pr-3">Selling</th>
+                                            <th className="py-2">Discount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {products.map(p => (
+                                            <tr key={p._id} className="border-b last:border-0">
+                                                <td className="py-2 pr-3">{p.name}</td>
+                                                <td className="py-2 pr-3 text-muted-foreground">{p.category ?? '—'}</td>
+                                                <td className="py-2 pr-3">₹{p.mrp}</td>
+                                                <td className="py-2 pr-3">₹{p.sellingPrice}</td>
+                                                <td className="py-2">{p.discountPercentage}%</td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        ) : <p className="text-sm text-muted-foreground text-center py-4">No products</p>}
+                    </CardContent>
+                </Card>
+
+                <Card>
+                    <CardHeader className="pb-3 border-b [.border-b]:pb-2">
+                        <span className="font-semibold">Product Variants ({variants.length})</span>
+                    </CardHeader>
+                    <CardContent className="pt-2">
+                        {variants.length ? (
+                            <div className="overflow-x-auto">
+                                <table className="w-full text-sm">
+                                    <thead>
+                                        <tr className="text-left text-xs text-muted-foreground border-b">
+                                            <th className="py-2 pr-3">Product</th>
+                                            <th className="py-2 pr-3">SKU</th>
+                                            <th className="py-2 pr-3">Color</th>
+                                            <th className="py-2 pr-3">Size</th>
+                                            <th className="py-2 pr-3">MRP</th>
+                                            <th className="py-2">Selling</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {variants.map(v => (
+                                            <tr key={v._id} className="border-b last:border-0">
+                                                <td className="py-2 pr-3">{v.product ?? '—'}</td>
+                                                <td className="py-2 pr-3 text-muted-foreground">{v.sku}</td>
+                                                <td className="py-2 pr-3">{v.color || '—'}</td>
+                                                <td className="py-2 pr-3">{v.size || '—'}</td>
+                                                <td className="py-2 pr-3">₹{v.mrp}</td>
+                                                <td className="py-2">₹{v.sellingPrice}</td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        ) : <p className="text-sm text-muted-foreground text-center py-4">No variants</p>}
+                    </CardContent>
+                </Card>
             </div>
         </div>
     )
