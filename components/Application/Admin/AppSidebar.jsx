@@ -18,10 +18,22 @@ import { IoMdClose } from "react-icons/io";
 import { adminAppSidebarMenu } from "@/lib/adminSidebarMenu"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import Link from "next/link"
+import { useSelector } from "react-redux"
 
+const allowed = (item, role) => !item.roles || item.roles.includes(role)
 
 const AppSidebar = () => {
     const { toggleSidebar } = useSidebar()
+    const role = useSelector(store => store.authStore.auth?.role)
+
+    const visibleMenu = adminAppSidebarMenu
+        .filter(m => allowed(m, role))
+        .map(m => m.submenu
+            ? { ...m, submenu: m.submenu.filter(s => allowed(s, role)) }
+            : m
+        )
+        .filter(m => !m.submenu || m.submenu.length > 0)
+
     return (
         <Sidebar className="z-50">
             <SidebarHeader className="border-b h-14 p-0">
@@ -35,7 +47,7 @@ const AppSidebar = () => {
 
             <SidebarContent className="p-3">
                 <SidebarMenu>
-                    {adminAppSidebarMenu.map((menu, index) => (
+                    {visibleMenu.map((menu, index) => (
                         <Collapsible key={index} className="group/collapsible">
                             <SidebarMenuItem>
                                 <CollapsibleTrigger asChild>
