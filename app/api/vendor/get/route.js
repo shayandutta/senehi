@@ -2,6 +2,7 @@ import { isAuthenticated } from "@/lib/authentication"
 import { connectDB } from "@/lib/databaseConnection"
 import { catchError, response } from "@/lib/helperFunction"
 import VendorModel from "@/models/Vendor.model"
+import UserModel from "@/models/User.model" // registers the User schema for .populate('user')
 
 // GET /api/vendor/get?status=pending&page=1&limit=20
 // Superadmin: list all vendors with filters

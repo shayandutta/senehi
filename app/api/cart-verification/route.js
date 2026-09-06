@@ -1,6 +1,8 @@
 import { connectDB } from "@/lib/databaseConnection";
 import { catchError, response } from "@/lib/helperFunction";
 import ProductVariantModel from "@/models/ProductVariant.model";
+import ProductModel from "@/models/Product.model"; // registers Product schema for .populate
+import MediaModel from "@/models/Media.model"; // registers Media schema for .populate
 
 export async function POST(request) {
     try {

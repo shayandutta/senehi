@@ -456,7 +456,7 @@ const Checkout = () => {
                                     </div>
 
                                     <div className='mb-3'>
-                                        <ButtonLoading type="submit" text="Place Order" loading={placingOrder} className="bg-black  px-5 cursor-pointer" />
+                                        <ButtonLoading type="submit" text="Place Order" loading={placingOrder} className="bg-black text-white hover:bg-black/90 px-5 cursor-pointer" />
                                     </div>
 
                                 </form>
