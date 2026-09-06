@@ -3,6 +3,7 @@ import { connectDB } from "@/lib/databaseConnection"
 import { catchError, response } from "@/lib/helperFunction"
 import { getVendorScope } from "@/lib/getVendorScope"
 import { zSchema } from "@/lib/zodSchema"
+import { z } from "zod"
 import ProductModel from "@/models/Product.model"
 import { encode } from "entities"
 
@@ -20,7 +21,6 @@ export async function POST(request) {
         const payload = await request.json()
 
         const schema = zSchema.pick({
-            name: true,
             slug: true,
             category: true,
             mrp: true,
@@ -28,6 +28,8 @@ export async function POST(request) {
             discountPercentage: true,
             description: true,
             media: true
+        }).extend({
+            name: z.string().trim().min(2, 'Product name is required.').max(150, 'Name is too long.'),
         })
 
 

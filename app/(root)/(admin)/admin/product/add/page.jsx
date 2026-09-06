@@ -6,6 +6,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input'
 import ButtonLoading from '@/components/Application/ButtonLoading'
 import { zSchema } from '@/lib/zodSchema'
+import { z } from 'zod'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect, useState } from 'react'
@@ -41,13 +42,15 @@ const AddProduct = () => {
   }, [getCategory])
 
   const formSchema = zSchema.pick({
-    name: true,
     slug: true,
     category: true,
     mrp: true,
     sellingPrice: true,
     discountPercentage: true,
     description: true,
+  }).extend({
+    // product name is a free-form string, not the person-name validator
+    name: z.string().trim().min(2, 'Product name is required.').max(150, 'Name is too long.'),
   })
 
   const form = useForm({
@@ -122,7 +125,10 @@ const AddProduct = () => {
         <CardContent className="pb-5">
 
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} >
+            <form onSubmit={form.handleSubmit(onSubmit, (errors) => {
+              const first = Object.values(errors)[0]
+              showToast('error', first?.message || 'Please fix the highlighted fields.')
+            })} >
 
               <div className='grid md:grid-cols-2 grid-cols-1 gap-5'>
 

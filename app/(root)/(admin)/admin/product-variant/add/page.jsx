@@ -115,7 +115,10 @@ const AddProduct = () => {
         <CardContent className="pb-5">
 
           <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} >
+            <form onSubmit={form.handleSubmit(onSubmit, (errors) => {
+              const first = Object.values(errors)[0]
+              showToast('error', first?.message || 'Please fix the highlighted fields.')
+            })} >
 
               <div className='grid md:grid-cols-2 grid-cols-1 gap-5'>
 
