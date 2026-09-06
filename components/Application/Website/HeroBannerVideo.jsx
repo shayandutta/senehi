@@ -76,11 +76,12 @@ const HeroBannerVideo = () => {
 
     useEffect(() => {
         axios.get('/api/banner').then(res => {
-            if (!res.data.success || !res.data.data?.length) return
-            const banners = res.data.data.sort((a, b) => a.slot - b.slot)
+            if (!res.data.success) return
+            const bySlot = {}
+            res.data.data.forEach(b => { bySlot[b.slot] = b })
 
-            const desktop = banners.map((b, i) => b.desktop?.secure_url || STATIC_DESKTOP[i])
-            const mobile = banners.map((b, i) => b.mobile?.secure_url || STATIC_MOBILE[i])
+            const desktop = [1, 2, 3].map(slot => bySlot[slot]?.desktop?.secure_url || STATIC_DESKTOP[slot - 1])
+            const mobile = [1, 2, 3].map(slot => bySlot[slot]?.mobile?.secure_url || STATIC_MOBILE[slot - 1])
 
             setDesktopSlides(desktop)
             setMobileSlides(mobile)

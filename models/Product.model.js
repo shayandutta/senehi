@@ -9,7 +9,6 @@ const productSchema = new mongoose.Schema({
     slug: {
         type: String,
         required: true,
-        unique: true,
         lowercase: true,
         trim: true
     },
@@ -57,5 +56,7 @@ const productSchema = new mongoose.Schema({
 
 
 productSchema.index({ category: 1 })
+// unique slug only among live rows, so a deleted product's slug can be reused
+productSchema.index({ slug: 1 }, { unique: true, partialFilterExpression: { deletedAt: null } })
 const ProductModel = mongoose.models.Product || mongoose.model('Product', productSchema, 'products')
 export default ProductModel

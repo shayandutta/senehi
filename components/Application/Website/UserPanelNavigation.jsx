@@ -2,6 +2,7 @@
 import { showToast } from '@/lib/showToast'
 import { USER_DASHBOARD, USER_ORDERS, USER_PROFILE, WEBSITE_LOGIN } from '@/routes/WebsiteRoute'
 import { logout } from '@/store/reducer/authReducer'
+import { clearWishlist } from '@/store/reducer/wishlistReducer'
 import axios from 'axios'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
@@ -30,6 +31,7 @@ const UserPanelNavigation = () => {
             await axios.post('/api/auth/logout')
         } catch {}
         dispatch(logout())
+        dispatch(clearWishlist())
         showToast('success', 'Logged out successfully.')
         router.push(WEBSITE_LOGIN)
     }

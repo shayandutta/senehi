@@ -4,12 +4,10 @@ const categorySchema = new mongoose.Schema({
     name: {
         type: String,
         required: true,
-        unique: true,
     },
     slug: {
         type: String,
         required: true,
-        unique: true,
         lowercase: true,
         trim: true
     },
@@ -21,6 +19,11 @@ const categorySchema = new mongoose.Schema({
     },
 
 }, { timestamps: true })
+
+// unique only among live (non-soft-deleted) rows, so a deleted
+// name/slug can be reused
+categorySchema.index({ name: 1 }, { unique: true, partialFilterExpression: { deletedAt: null } })
+categorySchema.index({ slug: 1 }, { unique: true, partialFilterExpression: { deletedAt: null } })
 
 
 const CategoryModel = mongoose.models.Category || mongoose.model('Category', categorySchema, 'categories')

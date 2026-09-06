@@ -56,10 +56,10 @@ export async function GET(request, { params }) {
 
         // get color and size 
 
-        const getColor = await ProductVariantModel.distinct('color', { product: getProduct._id })
+        const getColor = await ProductVariantModel.distinct('color', { product: getProduct._id, color: { $nin: [null, ''] } })
 
         const getSize = await ProductVariantModel.aggregate([
-            { $match: { product: getProduct._id } },
+            { $match: { product: getProduct._id, size: { $nin: [null, ''] } } },
             { $sort: { _id: 1 } },
             {
                 $group: {

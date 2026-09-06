@@ -1,15 +1,15 @@
-import { emailVerificationLink } from "@/email/emailVerificationLink";
+import { otpEmail } from "@/email/otpEmail";
 import { connectDB } from "@/lib/databaseConnection";
-import { catchError, response } from "@/lib/helperFunction";
+import { catchError, generateOTP, response } from "@/lib/helperFunction";
 import { sendMail } from "@/lib/sendMail";
 import { zSchema } from "@/lib/zodSchema";
+import OTPModel from "@/models/Otp.model";
 import UserModel from "@/models/User.model";
-import { SignJWT } from "jose";
 
 export async function POST(request) {
     try {
         await connectDB()
-        // validation schema  
+        // validation schema
         const validationSchema = zSchema.pick({
             name: true, email: true, password: true
         })
@@ -24,13 +24,13 @@ export async function POST(request) {
 
         const { name, email, password } = validatedData.data
 
-        // check already registered user 
+        // check already registered user
         const checkUser = await UserModel.exists({ email })
         if (checkUser) {
             return response(true, 409, 'User already registered.')
         }
 
-        // new registration  
+        // new registration
 
         const NewRegistration = new UserModel({
             name, email, password
@@ -38,17 +38,23 @@ export async function POST(request) {
 
         await NewRegistration.save()
 
-        const secret = new TextEncoder().encode(process.env.SECRET_KEY)
-        const token = await new SignJWT({ userId: NewRegistration._id.toString() })
-            .setIssuedAt()
-            .setExpirationTime('1h')
-            .setProtectedHeader({ alg: 'HS256' })
-            .sign(secret)
+        // otp generation
+        await OTPModel.deleteMany({ email })  // deleting old otps
 
+        const otp = generateOTP()
 
-        await sendMail('Email Verification request from shayan dutta', email, emailVerificationLink(`${process.env.NEXT_PUBLIC_BASE_URL}/auth/verify-email/${token}`))
+        const otpEmailStatus = await sendMail("Your registration verification code.", email, otpEmail(otp))
+        if (!otpEmailStatus.success) {
+            return response(false, 500, 'Something went wrong.')
+        }
 
-        return response(true, 200, 'Registration success, Please verify your email address.')
+        const newOtpData = new OTPModel({
+            email, otp
+        })
+
+        await newOtpData.save()
+
+        return response(true, 200, 'Registration success, please verify OTP sent to your email.')
 
     } catch (error) {
         return catchError(error)

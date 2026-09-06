@@ -9,6 +9,7 @@ export async function GET() {
         await connectDB()
 
         const getSize = await ProductVariantModel.aggregate([
+            { $match: { size: { $nin: [null, ''] } } },
             { $sort: { _id: 1 } },
             {
                 $group: {

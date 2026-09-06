@@ -31,6 +31,21 @@ export async function PUT(request) {
         const ownedIds = await getOwnerVariantIds(ids, vendorScope)
         if (!ownedIds.length) return response(false, 404, 'Data not found.')
 
+        if (deleteType === 'RSD') {
+            // block restore if a live variant already uses the same SKU
+            const restoring = await ProductVariantModel.find({ _id: { $in: ownedIds } }).select('sku').lean()
+            for (const v of restoring) {
+                const clash = await ProductVariantModel.findOne({
+                    _id: { $nin: ownedIds },
+                    deletedAt: null,
+                    sku: v.sku,
+                }).lean()
+                if (clash) {
+                    return response(false, 409, `Cannot restore variant — SKU "${v.sku}" is already in use. Change or remove it first.`)
+                }
+            }
+        }
+
         const updateVal = deleteType === 'SD' ? new Date().toISOString() : null
         await ProductVariantModel.updateMany({ _id: { $in: ownedIds } }, { $set: { deletedAt: updateVal } })
 

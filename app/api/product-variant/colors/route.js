@@ -8,7 +8,7 @@ export async function GET() {
 
         await connectDB()
 
-        const getColor = await ProductVariantModel.distinct('color')
+        const getColor = await ProductVariantModel.distinct('color', { color: { $nin: [null, ''] } })
 
         if (!getColor) {
             return response(false, 404, 'Color not found.')

@@ -161,9 +161,9 @@ const AddProduct = () => {
                     name="color"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Color <span className='text-red-500'>*</span></FormLabel>
+                        <FormLabel>Color</FormLabel>
                         <FormControl>
-                          <Input type="text" placeholder="Enter color" {...field} />
+                          <Input type="text" placeholder="Enter color (optional)" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
@@ -176,7 +176,7 @@ const AddProduct = () => {
                     name="size"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Size <span className='text-red-500'>*</span></FormLabel>
+                        <FormLabel>Size</FormLabel>
                         <FormControl>
                           <Select
                             options={sizes}

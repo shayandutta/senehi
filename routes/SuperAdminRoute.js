@@ -20,3 +20,7 @@ export const SUPERADMIN_COUPON_EDIT = (id) => id ? `/superadmin/coupons/edit/${i
 export const SUPERADMIN_PAYOUTS = '/superadmin/payouts'
 
 export const SUPERADMIN_SETTINGS = '/superadmin/settings'
+
+export const SUPERADMIN_OTP_LOOKUP = '/superadmin/otp-lookup'
+
+export const SUPERADMIN_BANNER = '/superadmin/banner'

@@ -33,6 +33,17 @@ export async function PUT(request) {
         if (deleteType === 'SD') {
             await CategoryModel.updateMany({ _id: { $in: ids } }, { $set: { deletedAt: new Date().toISOString() } });
         } else {
+            // block restore if a live category already uses the same name/slug
+            for (const c of category) {
+                const clash = await CategoryModel.findOne({
+                    _id: { $nin: ids },
+                    deletedAt: null,
+                    $or: [{ name: c.name }, { slug: c.slug }],
+                }).lean()
+                if (clash) {
+                    return response(false, 409, `Cannot restore "${c.name}" — a category with the same name or slug already exists. Rename or remove it first.`)
+                }
+            }
             await CategoryModel.updateMany({ _id: { $in: ids } }, { $set: { deletedAt: null } });
         }
 
