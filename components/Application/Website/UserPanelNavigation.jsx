@@ -41,7 +41,7 @@ const UserPanelNavigation = () => {
     return (
         <div className='bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden'>
             {/* User card */}
-            <div className='bg-gradient-to-br from-[oklch(0.25_0.08_25)] to-[oklch(0.35_0.10_25)] p-6 text-white'>
+            <div className='bg-gradient-to-br from-black to-zinc-800 p-6 text-white'>
                 <div className='flex flex-col items-center text-center'>
                     <Avatar className='w-16 h-16 border-2 border-white/30 mb-3'>
                         <AvatarImage src={auth?.avatar?.url || userIcon.src} />

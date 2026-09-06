@@ -28,7 +28,7 @@ const FlashSaleBanner = () => {
     }, [])
 
     return (
-        <section className='relative overflow-hidden bg-gradient-to-br from-[#1a0a0e] via-[#3d0e1a] to-[#1a0a0e]'>
+        <section className='relative overflow-hidden bg-gradient-to-br from-black via-zinc-900 to-black'>
             {/* Background pattern */}
             <div className='absolute inset-0 opacity-10' style={{ backgroundImage: 'radial-gradient(circle at 25% 25%, #ff6b6b 0%, transparent 50%), radial-gradient(circle at 75% 75%, #ffd700 0%, transparent 50%)' }} />
             <img

@@ -5,7 +5,7 @@ import { NextResponse } from "next/server";
 import { isAuthenticated } from "@/lib/authentication";
 export async function GET(request) {
     try {
-        const auth = await isAuthenticated(['admin', 'vendor', 'superadmin'])
+        const auth = await isAuthenticated(['vendor', 'superadmin'])
         if (!auth.isAuth) {
             return response(false, 403, 'Unauthorized.')
         }

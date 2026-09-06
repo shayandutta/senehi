@@ -4,7 +4,7 @@ const userSchema = new mongoose.Schema({
     role: {
         type: String,
         required: true,
-        enum: ['user', 'admin', 'vendor', 'superadmin'],
+        enum: ['user', 'vendor', 'superadmin'],
         default: 'user'
     },
     vendorProfile: {

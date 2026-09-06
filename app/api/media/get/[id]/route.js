@@ -6,7 +6,7 @@ import { isValidObjectId } from "mongoose";
 
 export async function GET(request, { params }) {
     try {
-        const auth = await isAuthenticated(['admin', 'vendor', 'superadmin'])
+        const auth = await isAuthenticated(['vendor', 'superadmin'])
         if (!auth.isAuth) {
             return response(false, 403, 'Unauthorized.')
         }

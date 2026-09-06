@@ -1,12 +1,13 @@
 import { isAuthenticated } from "@/lib/authentication"
 import { connectDB } from "@/lib/databaseConnection"
-import { catchError } from "@/lib/helperFunction"
+import { catchError, response } from "@/lib/helperFunction"
 import CategoryModel from "@/models/Category.model"
 import { NextResponse } from "next/server"
 
 export async function GET(request) {
     try {
-        const auth = await isAuthenticated(['admin', 'superadmin'])
+        // vendors need to read categories to file their products under them
+        const auth = await isAuthenticated(['vendor', 'superadmin'])
         if (!auth.isAuth) {
             return response(false, 403, 'Unauthorized.')
         }

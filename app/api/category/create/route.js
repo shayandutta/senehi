@@ -6,7 +6,7 @@ import CategoryModel from "@/models/Category.model"
 
 export async function POST(request) {
     try {
-        const auth = await isAuthenticated(['admin', 'superadmin'])
+        const auth = await isAuthenticated(['superadmin'])
         if (!auth.isAuth) {
             return response(false, 403, 'Unauthorized.')
         }

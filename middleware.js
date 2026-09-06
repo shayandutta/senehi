@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server"
 import { USER_DASHBOARD, WEBSITE_LOGIN } from "./routes/WebsiteRoute"
 import { jwtVerify, SignJWT } from "jose"
-import { ADMIN_DASHBOARD } from "./routes/AdminPanelRoute"
 import { VENDOR_DASHBOARD } from "./routes/VendorPanelRoute"
 import { SUPERADMIN_DASHBOARD } from "./routes/SuperAdminRoute"
 
@@ -12,7 +11,6 @@ const isProd = process.env.NODE_ENV === 'production'
 function getDashboardByRole(role) {
     if (role === 'superadmin') return SUPERADMIN_DASHBOARD
     if (role === 'vendor') return VENDOR_DASHBOARD
-    if (role === 'admin') return ADMIN_DASHBOARD
     return USER_DASHBOARD
 }
 
@@ -42,8 +40,8 @@ async function tryRefresh(request) {
 function applyRoleGuards(pathname, role) {
     // superadmin zone
     if (pathname.startsWith('/superadmin') && role !== 'superadmin') return WEBSITE_LOGIN
-    // vendor zone (current admin routes repurposed for vendors)
-    if (pathname.startsWith('/admin') && !['admin', 'vendor'].includes(role)) return WEBSITE_LOGIN
+    // management zone — shared by vendors and superadmin (was the "admin" panel)
+    if (pathname.startsWith('/admin') && !['vendor', 'superadmin'].includes(role)) return WEBSITE_LOGIN
     // customer zone
     if (pathname.startsWith('/my-account') && role !== 'user') return WEBSITE_LOGIN
     return null

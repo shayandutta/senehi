@@ -1,123 +1,99 @@
 'use client'
-import React from 'react'
+import React, { useEffect, useState } from 'react'
+import Link from 'next/link'
 import { IoStar } from 'react-icons/io5'
+import axios from 'axios'
+import { WEBSITE_PRODUCT_DETAILS } from '@/routes/WebsiteRoute'
 import "slick-carousel/slick/slick.css"
 import "slick-carousel/slick/slick-theme.css"
 import Slider from "react-slick"
 
-const testimonials = [
-    {
-        name: 'Priya Sharma',
-        location: 'Mumbai',
-        img: '/assets/company/test1.avif',
-        review: 'I genuinely love wearing these sarees. So beautifully crafted, comfortable, and the quality is exceptional. Got so many compliments at my sister\'s wedding!',
-        rating: 5,
-    },
-    {
-        name: 'Anjali Mehta',
-        location: 'Delhi',
-        img: '/assets/company/test2.avif',
-        review: 'It was a pleasure wearing this for my occasion. Absolutely loved the outfit, great quality fabric and the embroidery work is stunning. Will order again!',
-        rating: 5,
-    },
-    {
-        name: 'Sunita Rao',
-        location: 'Hyderabad',
-        img: '/assets/company/test3.webp',
-        review: 'Ordered the bridal lehenga for my niece\'s wedding. Quality exceeded expectations. Heavy embroidery is flawless and it fit perfectly. Highly recommend!',
-        rating: 5,
-    },
-    {
-        name: 'Fatima Shaikh',
-        location: 'Lucknow',
-        img: '/assets/company/test4.jpg',
-        review: 'The Anarkali set is beautifully made with great attention to detail. Embroidery is neat and the fabric is comfortable to wear all day. Very happy!',
-        rating: 5,
-    },
-    {
-        name: 'Meena Iyer',
-        location: 'Chennai',
-        img: '/assets/company/test5.jpeg',
-        review: 'Quick delivery and authentic product. The Kanjivaram saree has that beautiful pure silk feel. Will be ordering again for Pongal!',
-        rating: 5,
-    },
-    {
-        name: 'Deepika Nair',
-        location: 'Bengaluru',
-        img: '/assets/company/test6.avif',
-        review: 'The georgette saree drapes so beautifully. I wore it to a family function and everyone kept asking where I got it from. Packaging was also very elegant!',
-        rating: 5,
-    },
-    {
-        name: 'Rekha Verma',
-        location: 'Jaipur',
-        img: '/assets/company/test7.jpg',
-        review: 'Absolutely gorgeous collection! The fabric quality is top notch and the colours are exactly as shown. Delivery was fast and packaging was beautiful.',
-        rating: 5,
-    },
-    {
-        name: 'Nisha Gupta',
-        location: 'Pune',
-        img: '/assets/company/test8.jpg',
-        review: 'Loved every bit of my purchase. The saree is stunning and fits perfectly. Customer service was also very helpful. Will definitely shop again!',
-        rating: 5,
-    },
-]
-
 const Testimonial = () => {
+    const [items, setItems] = useState([])
+    const [loading, setLoading] = useState(true)
+
+    useEffect(() => {
+        let ignore = false
+        axios.get('/api/review/testimonials?limit=12')
+            .then(res => { if (!ignore && res.data?.success) setItems(res.data.data) })
+            .catch(() => { if (!ignore) setItems([]) })
+            .finally(() => { if (!ignore) setLoading(false) })
+        return () => { ignore = true }
+    }, [])
+
+    if (loading || items.length === 0) return null
+
     const settings = {
         dots: true,
-        infinite: true,
+        infinite: items.length > 4,
         speed: 600,
         autoplay: true,
         autoplaySpeed: 4000,
         slidesToShow: 4,
         slidesToScroll: 1,
         responsive: [
-            { breakpoint: 1024, settings: { slidesToShow: 3 } },
-            { breakpoint: 640, settings: { slidesToShow: 3, dots: true } },
-        ]
+            { breakpoint: 1280, settings: { slidesToShow: 3 } },
+            { breakpoint: 1024, settings: { slidesToShow: 2 } },
+            { breakpoint: 640, settings: { slidesToShow: 1.15, arrows: false } },
+        ],
     }
 
     return (
-        <section className='py-14 px-4 lg:px-20 bg-white [&_.slick-dots]:!bottom-[-8px]'>
-            {/* Header */}
+        <section className='py-14 px-4 lg:px-20 bg-white [&_.slick-dots]:!bottom-[-6px] [&_.slick-track]:!flex [&_.slick-slide]:h-auto [&_.slick-slide>div]:h-full'>
             <div className='text-center mb-10'>
                 <h2 className='text-xl sm:text-2xl font-black text-primary uppercase tracking-widest'>
                     Customer Testimonials
                 </h2>
             </div>
 
-            {/* Slider */}
             <Slider {...settings}>
-                {testimonials.map((item, i) => (
-                    <div key={i} className='px-1.5 pb-10'>
-                        <div className='bg-white border border-gray-200 rounded-xl shadow-sm flex flex-col' style={{height: '260px'}}>
-                            {/* Photo — fixed height */}
-                            <div className='p-2.5 pb-0 shrink-0'>
-                                <div className='w-full h-32 overflow-hidden rounded-lg'>
+                {items.map(item => (
+                    <div key={item._id} className='h-full px-1.5 pb-10'>
+                        <Link
+                            href={item.productSlug ? WEBSITE_PRODUCT_DETAILS(item.productSlug) : '#'}
+                            className='group flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md'
+                        >
+                            {/* Product photo — 4:3 on mobile, 16:9 on web */}
+                            <div className='relative w-full aspect-[4/3] md:aspect-video overflow-hidden bg-gray-100'>
+                                {item.image ? (
                                     <img
-                                        src={item.img}
-                                        alt={item.name}
-                                        className='w-full h-full object-cover object-top'
+                                        src={item.image}
+                                        alt={item.productName || item.name}
+                                        className='h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105'
                                     />
-                                </div>
+                                ) : (
+                                    <div className='flex h-full w-full items-center justify-center text-xs text-gray-400'>No image</div>
+                                )}
+                                {/* SOLD badge */}
+                                <span className='absolute left-0 top-3 bg-black px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-white shadow'>
+                                    Sold
+                                </span>
+                                <span className='absolute bottom-2 left-2 rounded-sm bg-white/90 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-gray-700'>
+                                    ✓ Verified Purchase
+                                </span>
                             </div>
-                            {/* Content — fixed height */}
-                            <div className='p-3 flex flex-col justify-between flex-1'>
-                                <p className='text-gray-700 text-xs leading-relaxed mb-2 line-clamp-3'>
+
+                            {/* Body — fixed structure so every card is the same height */}
+                            <div className='flex flex-1 flex-col p-3'>
+                                <p className='mb-3 line-clamp-3 min-h-[3.9em] text-xs leading-relaxed text-gray-700'>
                                     &quot;{item.review}&quot;
                                 </p>
-                                <div>
-                                    <div className='flex items-center gap-0.5 mb-1'>
-                                        {Array.from({ length: item.rating }).map((_, j) => (
+
+                                <div className='mt-auto'>
+                                    <div className='mb-1 flex items-center gap-0.5'>
+                                        {Array.from({ length: Math.round(item.rating) }).map((_, j) => (
                                             <IoStar key={j} size={11} className='text-amber-500' />
                                         ))}
                                     </div>
-                                    <p className='font-black text-xs text-gray-900 uppercase tracking-wide'>{item.name}</p>
+                                    <p className='line-clamp-2 min-h-[2.4em] text-xs font-black uppercase leading-[1.2] tracking-wide text-gray-900'>
+                                        {item.name}
+                                    </p>
+                                    <p className='line-clamp-1 text-[10px] text-gray-400'>
+                                        on {item.productName}
+                                    </p>
                                 </div>
                             </div>
-                        </div>
+                        </Link>
                     </div>
                 ))}
             </Slider>

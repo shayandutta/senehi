@@ -6,7 +6,7 @@ import ProductModel from "@/models/Product.model";
 
 export async function PUT(request) {
     try {
-        const auth = await isAuthenticated(['admin', 'vendor', 'superadmin'])
+        const auth = await isAuthenticated(['vendor', 'superadmin'])
         if (!auth.isAuth) return response(false, 403, 'Unauthorized.')
 
         await connectDB()
@@ -49,7 +49,7 @@ export async function PUT(request) {
 
 export async function DELETE(request) {
     try {
-        const auth = await isAuthenticated(['admin', 'vendor', 'superadmin'])
+        const auth = await isAuthenticated(['vendor', 'superadmin'])
         if (!auth.isAuth) return response(false, 403, 'Unauthorized.')
 
         await connectDB()
