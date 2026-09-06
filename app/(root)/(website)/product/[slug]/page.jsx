@@ -1,38 +1,31 @@
-import axios from 'axios'
 import React from 'react'
 import ProductDetails from './ProductDetails'
+import { getProductDetails } from '@/lib/getProductDetails'
 
 const ProductPage = async ({ params, searchParams }) => {
     const { slug } = await params
     const { color, size } = await searchParams
 
-    let url = `${process.env.NEXT_PUBLIC_API_BASE_URL}/product/details/${slug}`
+    // direct DB call — no server-to-server HTTP hop
+    const data = await getProductDetails(slug, { color, size })
 
-    if (color && size) {
-        url += `?color=${color}&size=${size}`
-    }
-
-    const { data: getProduct } = await axios.get(url)
-
-    if (!getProduct.success) {
+    if (!data) {
         return (
             <div className='flex justify-center items-center py-10 h-[300px]'>
                 <h1 className='text-4xl font-semibold'>Data not found.</h1>
             </div>
         )
-    } else {
-
-        return (
-            <ProductDetails
-                product={getProduct?.data?.product}
-                variant={getProduct?.data?.variant}
-                colors={getProduct?.data?.colors}
-                sizes={getProduct?.data?.sizes}
-                reviewCount={getProduct?.data?.reviewCount}
-            />
-        )
     }
 
+    return (
+        <ProductDetails
+            product={JSON.parse(JSON.stringify(data.product))}
+            variant={JSON.parse(JSON.stringify(data.variant))}
+            colors={data.colors}
+            sizes={data.sizes}
+            reviewCount={data.reviewCount}
+        />
+    )
 }
 
 export default ProductPage

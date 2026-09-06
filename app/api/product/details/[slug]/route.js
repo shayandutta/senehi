@@ -1,92 +1,19 @@
-import { connectDB } from "@/lib/databaseConnection";
-import { catchError, response } from "@/lib/helperFunction";
-import ProductModel from "@/models/Product.model";
-import MediaModel from "@/models/Media.model";
-import ProductVariantModel from "@/models/ProductVariant.model";
-import ReviewModel from "@/models/Review.model";
-import VendorModel from "@/models/Vendor.model";
+import { catchError, response } from "@/lib/helperFunction"
+import { getProductDetails } from "@/lib/getProductDetails"
 
 export async function GET(request, { params }) {
     try {
-
-        await connectDB()
-
-        const getParams = await params
-        const slug = getParams.slug
-
+        const { slug } = await params
         const searchParams = request.nextUrl.searchParams
-        const size = searchParams.get('size')
-        const color = searchParams.get('color')
 
+        const data = await getProductDetails(slug, {
+            color: searchParams.get('color'),
+            size: searchParams.get('size'),
+        })
 
-        const filter = {
-            deletedAt: null
-        }
+        if (!data) return response(false, 404, 'Product not found.')
 
-        if (!slug) {
-            return response(false, 404, 'Product not found.')
-        }
-
-        filter.slug = slug
-
-        // get product
-        const getProduct = await ProductModel.findOne(filter).populate('media', 'secure_url').populate('vendor', 'storeName storeSlug logo status').lean()
-
-        if (!getProduct) {
-            return response(false, 404, 'Product not found.')
-        }
-
-        // get product variant 
-        const variantFilter = {
-            product: getProduct._id
-        }
-
-        if (size) {
-            variantFilter.size = size
-        }
-        if (color) {
-            variantFilter.color = color
-        }
-
-        const variant = await ProductVariantModel.findOne(variantFilter).populate('media', 'secure_url').lean()
-
-        if (!variant) {
-            return response(false, 404, 'Product not found.')
-        }
-
-        // get color and size 
-
-        const getColor = await ProductVariantModel.distinct('color', { product: getProduct._id, color: { $nin: [null, ''] } })
-
-        const getSize = await ProductVariantModel.aggregate([
-            { $match: { product: getProduct._id, size: { $nin: [null, ''] } } },
-            { $sort: { _id: 1 } },
-            {
-                $group: {
-                    _id: "$size",
-                    first: { $first: "$_id" }
-                }
-            },
-            { $sort: { first: 1 } },
-            { $project: { _id: 0, size: "$_id" } }
-        ])
-
-
-        // get review  
-
-        const review = await ReviewModel.countDocuments({ product: getProduct._id })
-
-
-        const productData = {
-            product: getProduct,
-            variant: variant,
-            colors: getColor,
-            sizes: getSize.length ? getSize.map(item => item.size) : [],
-            reviewCount: review
-        }
-
-        return response(true, 200, 'Product data found.', productData)
-
+        return response(true, 200, 'Product data found.', data)
     } catch (error) {
         return catchError(error)
     }
