@@ -49,12 +49,15 @@ export const orderConfirmation = (data) => {
         </td></tr>
       </table>`
 
+    const base = (process.env.NEXT_PUBLIC_BASE_URL || 'https://senehi.shop').replace(/\/$/, '')
+    const invoiceUrl = `${base}/invoice/${encodeURIComponent(data.order_id)}`
+
     return emailShell({
         preheader: `Your Senehi order ${data.order_id} is confirmed.`,
         heading: 'Your order is confirmed',
         intro: `Hi ${data.name || 'there'}, thank you for shopping with Senehi. Here is your invoice for order <strong>${data.order_id}</strong>.`,
         body,
         cta: button('Track your order', data.orderDetailsUrl),
-        outro: `A separate update will reach you each time your order status changes. Payment reference: ${data.payment_id || '—'}.`,
+        outro: `<a href="${invoiceUrl}" style="color:${B.gold};font-weight:600;text-decoration:none">Download invoice (PDF)</a> &nbsp;·&nbsp; A separate update will reach you each time your order status changes. Payment reference: ${data.payment_id || '—'}.`,
     })
 }
