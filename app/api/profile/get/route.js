@@ -6,7 +6,7 @@ import UserModel from "@/models/User.model";
 export async function GET() {
     try {
         await connectDB()
-        const auth = await isAuthenticated('user')
+        const auth = await isAuthenticated(['user', 'vendor', 'superadmin'])
         if (!auth.isAuth) {
             return response(false, 401, 'Unauthorized')
         }
