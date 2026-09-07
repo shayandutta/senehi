@@ -96,7 +96,7 @@ const RegisterVendorPage = () => {
         <Card className="w-[460px]">
             <CardContent>
                 <div className='flex justify-center mb-2'>
-                    <Image src='/assets/senehi/main%20logo.png' width={140} height={56} alt='Logo' className='max-w-[140px] h-auto' />
+                    <Link href="/"><Image src='/assets/senehi/main%20logo.png' width={140} height={56} alt='Logo' className='max-w-[140px] h-auto' /></Link>
                 </div>
                 <div className='text-center mb-5'>
                     <h1 className='text-2xl font-bold'>Become a Vendor</h1>

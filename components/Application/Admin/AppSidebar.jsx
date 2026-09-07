@@ -20,6 +20,8 @@ import { superAdminSidebarMenu } from "@/lib/superadminSidebarMenu"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import Link from "next/link"
 import { useSelector } from "react-redux"
+import { ADMIN_DASHBOARD } from "@/routes/AdminPanelRoute"
+import { SUPERADMIN_DASHBOARD } from "@/routes/SuperAdminRoute"
 
 const allowed = (item, role) => !item.roles || item.roles.includes(role)
 
@@ -40,7 +42,9 @@ const AppSidebar = () => {
         <Sidebar className="z-50">
             <SidebarHeader className="border-b h-14 p-0">
                 <div className="flex justify-between items-center px-4">
-                    <Image src='/assets/senehi/main%20logo.png' height={50} width={160} className="h-[50px] w-auto" alt="Senehi" />
+                    <Link href={role === 'superadmin' ? SUPERADMIN_DASHBOARD : ADMIN_DASHBOARD}>
+                        <Image src='/assets/senehi/main%20logo.png' height={50} width={160} className="h-[50px] w-auto" alt="Senehi" />
+                    </Link>
                     <Button onClick={toggleSidebar} type="button" size="icon" className="md:hidden">
                         <IoMdClose />
                     </Button>

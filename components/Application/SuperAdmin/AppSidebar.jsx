@@ -18,6 +18,7 @@ import { IoMdClose } from "react-icons/io"
 import { superAdminSidebarMenu } from "@/lib/superadminSidebarMenu"
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible"
 import Link from "next/link"
+import { SUPERADMIN_DASHBOARD } from "@/routes/SuperAdminRoute"
 
 const SuperAdminSidebar = () => {
     const { toggleSidebar } = useSidebar()
@@ -25,10 +26,10 @@ const SuperAdminSidebar = () => {
         <Sidebar className="z-50">
             <SidebarHeader className="border-b h-14 p-0">
                 <div className="flex justify-between items-center px-4">
-                    <div className="flex items-center gap-2">
+                    <Link href={SUPERADMIN_DASHBOARD} className="flex items-center gap-2">
                         <Image src='/assets/senehi/main%20logo.png' height={40} width={120} className="h-[40px] w-auto" alt="Logo" />
                         <span className="text-xs font-bold text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded">SUPER</span>
-                    </div>
+                    </Link>
                     <Button onClick={toggleSidebar} type="button" size="icon" className="md:hidden">
                         <IoMdClose />
                     </Button>
