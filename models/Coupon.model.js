@@ -20,6 +20,12 @@ const couponSchema = new mongoose.Schema({
         type: Date,
         required: true,
     },
+    // at most one coupon may be flagged for display on the product page
+    isDisplayed: {
+        type: Boolean,
+        default: false,
+        index: true,
+    },
     deletedAt: {
         type: Date,
         default: null,
