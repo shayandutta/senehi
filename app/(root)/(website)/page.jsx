@@ -2,7 +2,7 @@ import HeroBannerVideo from '@/components/Application/Website/HeroBannerVideo'
 import CategoryCircles from '@/components/Application/Website/CategoryCircles'
 import BestSelling from '@/components/Application/Website/BestSelling'
 import StealTheDeal from '@/components/Application/Website/StealTheDeal'
-import CTABanner from '@/components/Application/Website/CTABanner'
+import AdvertisementBanner from '@/components/Application/Website/AdvertisementBanner'
 import FanCarousel from '@/components/Application/Website/FanCarousel'
 import ShopBySize from '@/components/Application/Website/ShopBySize'
 import Testimonial from '@/components/Application/Website/Testimonial'
@@ -20,7 +20,7 @@ const Home = () => {
 
             <CategoryCircles />
             <StealTheDeal />
-            <CTABanner />
+            <AdvertisementBanner />
             <FanCarousel />
             <ShopBySize />
 
