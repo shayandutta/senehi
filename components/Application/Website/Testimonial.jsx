@@ -46,7 +46,11 @@ const Testimonial = () => {
                 </h2>
             </div>
 
-            <Slider {...settings}>
+            <div className='relative'>
+                {/* edge fades — scroll affordance on mobile */}
+                <div className='pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-white to-transparent sm:hidden' />
+                <div className='pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-white to-transparent sm:hidden' />
+                <Slider {...settings}>
                 {items.map(item => (
                     <div key={item._id} className='h-full px-1.5 pb-10'>
                         <Link
@@ -96,7 +100,8 @@ const Testimonial = () => {
                         </Link>
                     </div>
                 ))}
-            </Slider>
+                </Slider>
+            </div>
         </section>
     )
 }
