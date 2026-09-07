@@ -21,10 +21,21 @@ const OrderDetails = async ({ params }) => {
                     </div>
                     :
                     <div>
-                        <div className="mb-5">
-                            <p><b>Order Id:</b> {orderData?.data?.order_id}</p>
-                            <p><b>Transaction Id:</b> {orderData?.data?.payment_id}</p>
-                            <p className="capitalize"><b>Status:</b> {orderData?.data?.status}</p>
+                        <div className="mb-5 flex flex-wrap items-start justify-between gap-4">
+                            <div>
+                                <p><b>Order Id:</b> {orderData?.data?.order_id}</p>
+                                <p><b>Transaction Id:</b> {orderData?.data?.payment_id || '—'}</p>
+                                <p className="capitalize"><b>Status:</b> {orderData?.data?.status}</p>
+                                <p className="capitalize"><b>Payment:</b> {orderData?.data?.paymentStatus || 'pending'}</p>
+                            </div>
+                            <a
+                                href={`/invoice/${orderData?.data?.order_id}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 border border-gray-300 text-sm font-semibold px-4 py-2 rounded-lg hover:border-primary hover:text-primary transition-colors"
+                            >
+                                Download invoice
+                            </a>
                         </div>
                         <table className="w-full border">
                             <thead className="border-b bg-gray-50 md:table-header-group hidden">
