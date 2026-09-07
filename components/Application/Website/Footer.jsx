@@ -8,20 +8,13 @@ import { FaInstagram, FaWhatsapp } from 'react-icons/fa'
 import { TiSocialFacebookCircular } from 'react-icons/ti'
 import { FiTwitter } from 'react-icons/fi'
 import { USER_DASHBOARD, WEBSITE_HOME, WEBSITE_LOGIN, WEBSITE_REGISTER, WEBSITE_SHOP } from '@/routes/WebsiteRoute'
-
-const categories = [
-    { name: 'Uncovered Xorai', slug: 'uncovered-xorai' },
-    { name: 'Premium Handloom', slug: 'premium-handloom' },
-    { name: 'Miniature Xorai', slug: 'miniature-xorai' },
-    { name: 'Budget Gamusa', slug: 'budget-gamusa' },
-    { name: 'Bihu and Gifts', slug: 'bihu-and-gifts' },
-    { name: 'Bell Metal Crafts', slug: 'bell-metal-crafts' },
-]
+import { useCategories } from '@/hooks/useCategories'
 
 const WHATSAPP_NUMBER = '917970140889'
 const WHATSAPP_MESSAGE = 'Hello! I need help with my order.'
 
 const Footer = () => {
+    const { data: categories = [] } = useCategories()
     return (
         <footer className='text-white' style={{ background: '#1A0D04' }}>
 
