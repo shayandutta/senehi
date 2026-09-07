@@ -5,6 +5,7 @@ import { getVendorScope } from "@/lib/getVendorScope"
 import { zSchema } from "@/lib/zodSchema"
 import ProductVariantModel from "@/models/ProductVariant.model"
 import ProductModel from "@/models/Product.model"
+import MediaModel from "@/models/Media.model"
 
 export async function POST(request) {
     try {
@@ -42,6 +43,16 @@ export async function POST(request) {
         if (vendorScope) {
             const product = await ProductModel.findOne({ _id: variantData.product, vendor: vendorScope.vendorId }).lean()
             if (!product) return response(false, 403, 'Product does not belong to your store.')
+
+            if (variantData.media?.length) {
+                const ownedCount = await MediaModel.countDocuments({
+                    _id: { $in: variantData.media },
+                    vendor: vendorScope.vendorId,
+                })
+                if (ownedCount !== variantData.media.length) {
+                    return response(false, 400, 'Select images from your own media library.')
+                }
+            }
         }
 
         const newProductVariant = new ProductVariantModel({

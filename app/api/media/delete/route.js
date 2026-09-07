@@ -3,6 +3,7 @@ import { connectDB } from "@/lib/databaseConnection";
 import { catchError,  response } from "@/lib/helperFunction";
 import MediaModel from "@/models/Media.model";
 import { isAuthenticated } from "@/lib/authentication";
+import { getVendorScope } from "@/lib/getVendorScope";
 import mongoose from "mongoose";
 
 export async function PUT(request) {
@@ -13,6 +14,9 @@ export async function PUT(request) {
         }
 
         await connectDB()
+        const vendorScope = await getVendorScope(auth)
+        if (vendorScope === false) return response(false, 403, 'Vendor not approved.')
+
         const payload = await request.json()
 
         const ids = payload.ids || []
@@ -22,7 +26,8 @@ export async function PUT(request) {
             return response(false, 400, 'Invalid or empty id list.')
         }
 
-        const media = await MediaModel.find({ _id: { $in: ids } }).lean()
+        const ownerFilter = { _id: { $in: ids }, ...(vendorScope ? { vendor: vendorScope.vendorId } : {}) }
+        const media = await MediaModel.find(ownerFilter).lean()
         if (!media.length) {
             return response(false, 404, 'Data not found.')
         }
@@ -32,9 +37,9 @@ export async function PUT(request) {
         }
 
         if (deleteType === 'SD') {
-            await MediaModel.updateMany({ _id: { $in: ids } }, { $set: { deletedAt: new Date().toISOString() } });
+            await MediaModel.updateMany(ownerFilter, { $set: { deletedAt: new Date().toISOString() } });
         } else {
-            await MediaModel.updateMany({ _id: { $in: ids } }, { $set: { deletedAt: null } });
+            await MediaModel.updateMany(ownerFilter, { $set: { deletedAt: null } });
         }
 
 
@@ -59,6 +64,9 @@ export async function DELETE(request) {
         }
 
         await connectDB()
+        const vendorScope = await getVendorScope(auth)
+        if (vendorScope === false) return response(false, 403, 'Vendor not approved.')
+
         const payload = await request.json()
 
         const ids = payload.ids || []
@@ -68,7 +76,8 @@ export async function DELETE(request) {
             return response(false, 400, 'Invalid or empty id list.')
         }
 
-        const media = await MediaModel.find({ _id: { $in: ids } }).session(session).lean()
+        const ownerFilter = { _id: { $in: ids }, ...(vendorScope ? { vendor: vendorScope.vendorId } : {}) }
+        const media = await MediaModel.find(ownerFilter).session(session).lean()
         if (!media.length) {
             return response(false, 404, 'Data not found.')
         }
@@ -77,7 +86,7 @@ export async function DELETE(request) {
             return response(false, 400, 'Invalid delet operation. Delete type should be PD for this route.')
         }
 
-        await MediaModel.deleteMany({ _id: { $in: ids } }).session(session)
+        await MediaModel.deleteMany(ownerFilter).session(session)
 
 
         // delete all media from cloudinary.  

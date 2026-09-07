@@ -6,6 +6,7 @@ import { zSchema } from "@/lib/zodSchema"
 import { z } from "zod"
 import ProductModel from "@/models/Product.model"
 import CategoryModel from "@/models/Category.model"
+import MediaModel from "@/models/Media.model"
 import { encode } from "entities"
 
 export async function POST(request) {
@@ -48,6 +49,17 @@ export async function POST(request) {
             deletedAt: null,
         })
         if (!ownsCategory) return response(false, 400, 'Select one of your own categories.')
+
+        // all chosen media must belong to this vendor
+        if (productData.media?.length) {
+            const ownedCount = await MediaModel.countDocuments({
+                _id: { $in: productData.media },
+                vendor: vendorScope.vendorId,
+            })
+            if (ownedCount !== productData.media.length) {
+                return response(false, 400, 'Select images from your own media library.')
+            }
+        }
 
         const newProduct = new ProductModel({
             name: productData.name,

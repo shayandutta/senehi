@@ -1,7 +1,8 @@
 import { isAuthenticated } from "@/lib/authentication";
+import { getVendorScope } from "@/lib/getVendorScope";
 import cloudinary from "@/lib/cloudinary";
 import { connectDB } from "@/lib/databaseConnection";
-import { catchError,  response } from "@/lib/helperFunction";
+import { catchError, response } from "@/lib/helperFunction";
 import MediaModel from "@/models/Media.model";
 
 export async function POST(request) {
@@ -14,7 +15,14 @@ export async function POST(request) {
         }
 
         await connectDB()
-        const newMedia = await MediaModel.insertMany(payload)
+        const vendorScope = await getVendorScope(auth)
+        if (vendorScope === false) return response(false, 403, 'Vendor not approved.')
+
+        const items = Array.isArray(payload) ? payload : [payload]
+        // media is owned by the uploading vendor (null for a superadmin upload)
+        const withOwner = items.map(m => ({ ...m, vendor: vendorScope?.vendorId ?? null }))
+
+        const newMedia = await MediaModel.insertMany(withOwner)
         return response(true, 200, 'Media upload successfully.', newMedia)
 
     } catch (error) {
