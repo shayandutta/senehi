@@ -3,8 +3,8 @@ import ButtonLoading from '@/components/Application/ButtonLoading'
 import UserPanelLayout from '@/components/Application/Website/UserPanelLayout'
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
-import { Textarea } from '@/components/ui/textarea'
 import useFetch from '@/hooks/useFetch'
+import { LuMapPin } from 'react-icons/lu'
 import { zSchema } from '@/lib/zodSchema'
 import { zodResolver } from '@hookform/resolvers/zod'
 import React, { useEffect, useState } from 'react'
@@ -22,19 +22,21 @@ const Profile = () => {
     const dispatch = useDispatch()
     const auth = useSelector(store => store.authStore.auth)
     const { data: user } = useFetch('/api/profile/get')
+    const { data: addressData } = useFetch('/api/address')
+    const addresses = addressData?.success ? addressData.data : []
     const [loading, setLoading] = useState(false)
     const [preview, setPreview] = useState()
     const [file, setFile] = useState()
 
-    const formSchema = zSchema.pick({ name: true, phone: true, address: true })
+    const formSchema = zSchema.pick({ name: true, phone: true })
     const form = useForm({
         resolver: zodResolver(formSchema),
-        defaultValues: { name: '', phone: '', address: '' }
+        defaultValues: { name: '', phone: '' }
     })
 
     useEffect(() => {
         if (user?.success) {
-            form.reset({ name: user.data?.name || '', phone: user.data?.phone || '', address: user.data?.address || '' })
+            form.reset({ name: user.data?.name || '', phone: user.data?.phone || '' })
             setPreview(user.data?.avatar?.url)
         }
     }, [user])
@@ -52,7 +54,6 @@ const Profile = () => {
             if (file) formData.set('file', file)
             formData.set('name', values.name)
             formData.set('phone', values.phone)
-            formData.set('address', values.address)
             const { data: res } = await axios.put('/api/profile/update', formData)
             if (!res.success) throw new Error(res.message)
             showToast('success', res.message)
@@ -126,16 +127,6 @@ const Profile = () => {
                                 <p className='text-xs text-gray-400 mt-1'>Contact support to change your email address.</p>
                             </div>
 
-                            <FormField control={form.control} name='address' render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel className='text-gray-700 font-medium'>Delivery Address</FormLabel>
-                                    <FormControl>
-                                        <Textarea placeholder='Enter your full address' className='rounded-xl border-gray-200 resize-none' rows={3} {...field} />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )} />
-
                             <ButtonLoading
                                 loading={loading}
                                 type='submit'
@@ -144,6 +135,39 @@ const Profile = () => {
                             />
                         </form>
                     </Form>
+
+                    {/* Delivery addresses — read only; added / edited during checkout */}
+                    <div className='mt-10 pt-8 border-t border-gray-100'>
+                        <div className='flex items-center justify-between mb-4'>
+                            <h2 className='text-lg font-semibold text-gray-900 flex items-center gap-2'>
+                                <LuMapPin size={18} /> Delivery Addresses
+                            </h2>
+                            <span className='text-xs text-gray-400'>Add or edit at checkout</span>
+                        </div>
+
+                        {addresses.length === 0 ? (
+                            <div className='text-center py-8 border border-dashed border-gray-200 rounded-xl'>
+                                <p className='text-sm text-gray-500'>No delivery address saved yet.</p>
+                                <p className='text-xs text-gray-400 mt-1'>Your address is saved automatically the first time you check out.</p>
+                            </div>
+                        ) : (
+                            <div className='grid sm:grid-cols-2 gap-3'>
+                                {addresses.map(a => (
+                                    <div key={a._id} className='border border-gray-200 rounded-xl p-4'>
+                                        <div className='flex items-center gap-2 flex-wrap mb-1'>
+                                            <span className='font-semibold text-sm'>{a.name}</span>
+                                            <span className='text-[10px] uppercase tracking-wide bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded'>{a.label}</span>
+                                            {a.isDefault && <span className='text-[10px] bg-green-100 text-green-700 px-1.5 py-0.5 rounded font-semibold'>Default</span>}
+                                        </div>
+                                        <p className='text-sm text-gray-700 leading-relaxed'>
+                                            {[a.houseNo, a.area, a.landmark && `near ${a.landmark}`, a.city, a.state, a.pincode].filter(Boolean).join(', ')}
+                                        </p>
+                                        <p className='text-xs text-gray-500 mt-1'>Phone: {a.phone}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                    </div>
                 </div>
             </div>
         </UserPanelLayout>

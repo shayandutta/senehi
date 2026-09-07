@@ -25,7 +25,9 @@ export async function PUT(request) {
 
         user.name = formData.get('name')
         user.phone = formData.get('phone')
-        user.address = formData.get('address')
+        // delivery addresses live in the Address collection now (set at checkout)
+        const legacyAddress = formData.get('address')
+        if (legacyAddress != null) user.address = legacyAddress
 
         if (file) {
             const fileBuffer = await file.arrayBuffer()
