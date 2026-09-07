@@ -3,6 +3,7 @@ import BreadCrumb from "@/components/Application/Admin/BreadCrumb"
 import DatatableWrapper from "@/components/Application/Admin/DatatableWrapper"
 import DeleteAction from "@/components/Application/Admin/DeleteAction"
 import EditAction from "@/components/Application/Admin/EditAction"
+import CouponDisplayAction from "@/components/Application/Admin/CouponDisplayAction"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { DT_COUPON_COLUMN, } from "@/lib/column"
@@ -25,6 +26,9 @@ const ShowCoupon = () => {
     const action = useCallback((row, deleteType, handleDelete) => {
         let actionMenu = []
         actionMenu.push(<EditAction key="edit" href={ADMIN_COUPON_EDIT(row.original._id)} />)
+        if (deleteType !== 'PD') {
+            actionMenu.push(<CouponDisplayAction key="display" row={row} />)
+        }
         actionMenu.push(<DeleteAction key="delete" handleDelete={handleDelete} row={row} deleteType={deleteType} />)
         return actionMenu
     }, [])

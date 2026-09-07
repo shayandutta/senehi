@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react"
 import { decode } from "entities"
 import { HiMinus, HiPlus } from "react-icons/hi2"
 import ButtonLoading from "@/components/Application/ButtonLoading"
+import axios from "axios"
 import { useDispatch, useSelector } from "react-redux"
 import { useRouter } from "next/navigation"
 import { addIntoCart } from "@/store/reducer/cartReducer"
@@ -43,6 +44,13 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
     const [isAddedIntoCart, setIsAddedIntoCart] = useState(false)
     const [isProductLoading, setIsProductLoading] = useState(false)
     const [recentlyViewed, setRecentlyViewed] = useState([])
+    const [displayCoupon, setDisplayCoupon] = useState(null)
+
+    useEffect(() => {
+        axios.get('/api/coupon/display')
+            .then(r => { if (r.data?.success) setDisplayCoupon(r.data.data) })
+            .catch(() => {})
+    }, [])
 
     // Zoom state
     const [zoom, setZoom] = useState(false)
@@ -254,13 +262,18 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
                                 <p className="text-[10px] text-gray-400">No return / refund</p>
                             </div>
                         </div>
-                        <div className="flex items-center gap-2 bg-gray-50  p-2.5">
-                            <FaTag size={14} className="text-primary shrink-0" />
-                            <div>
-                                <p className="text-xs font-bold text-gray-800">Code: WELCOME10</p>
-                                <p className="text-[10px] text-gray-400">10% off first order</p>
+                        {displayCoupon && (
+                            <div className="flex items-center gap-2 bg-gray-50  p-2.5">
+                                <FaTag size={14} className="text-primary shrink-0" />
+                                <div>
+                                    <p className="text-xs font-bold text-gray-800">Code: {displayCoupon.code}</p>
+                                    <p className="text-[10px] text-gray-400">
+                                        {displayCoupon.discountPercentage}% off
+                                        {displayCoupon.minShoppingAmount > 0 ? ` on orders above ${fmt(displayCoupon.minShoppingAmount)}` : ''}
+                                    </p>
+                                </div>
                             </div>
-                        </div>
+                        )}
                         <div className="flex items-center gap-2 bg-gray-50  p-2.5">
                             <MdSecurity size={18} className="text-primary shrink-0" />
                             <div>

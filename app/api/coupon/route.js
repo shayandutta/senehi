@@ -92,6 +92,7 @@ export async function GET(request) {
                     discountPercentage: 1,
                     minShoppingAmount: 1,
                     validity: 1,
+                    isDisplayed: 1,
                     createdAt: 1,
                     updatedAt: 1,
                     deletedAt: 1
