@@ -55,7 +55,7 @@ const Footer = () => {
                         <li><Link href="/about-us" className='text-sm text-white/60 hover:text-white transition-colors'>About Us</Link></li>
                         <li><Link href="/privacy-policy" className='text-sm text-white/60 hover:text-white transition-colors'>Privacy Policy</Link></li>
                         <li><Link href="/terms-and-conditions" className='text-sm text-white/60 hover:text-white transition-colors'>Terms &amp; Conditions</Link></li>
-                        <li><Link href="/terms-and-conditions" className='text-sm text-white/60 hover:text-white transition-colors'>Exchange Policy</Link></li>
+                        <li><Link href="/terms-and-conditions" className='text-sm text-white/60 hover:text-white transition-colors'>Exchange &amp; Refund Policy</Link></li>
                     </ul>
                 </div>
 
