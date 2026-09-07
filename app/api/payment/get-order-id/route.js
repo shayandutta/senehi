@@ -87,6 +87,7 @@ export async function POST(request) {
                     totalAmount: d.totalAmount,
                     payment_id: '',
                     status: 'awaiting_payment',
+                    paymentStatus: 'pending',
                 },
             },
             { upsert: true }

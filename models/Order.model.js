@@ -74,9 +74,17 @@ const orderSchema = new mongoose.Schema({
         required: true
     },
     status: {
+        // fulfilment status
         type: String,
         enum: orderStatus,
         default: 'pending'
+    },
+    paymentStatus: {
+        // payment state as reported by the gateway (Razorpay / PayU)
+        type: String,
+        enum: ['pending', 'paid', 'failed', 'refunded'],
+        default: 'pending',
+        index: true
     },
     payment_id: {
         // empty while an order is still awaiting_payment; filled on capture
