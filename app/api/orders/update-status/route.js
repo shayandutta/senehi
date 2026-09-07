@@ -2,6 +2,9 @@ import { isAuthenticated } from "@/lib/authentication";
 import { connectDB } from "@/lib/databaseConnection";
 import { catchError, response } from "@/lib/helperFunction";
 import { getVendorScope } from "@/lib/getVendorScope";
+import { sendMail } from "@/lib/sendMail";
+import { orderStatusUpdate } from "@/email/orderStatusUpdate";
+import { orderStatus } from "@/lib/utils";
 import OrderModel from "@/models/Order.model";
 
 export async function PUT(request) {
@@ -15,19 +18,35 @@ export async function PUT(request) {
 
         const { _id, status } = await request.json()
         if (!_id || !status) return response(false, 400, 'Order id and status are required.')
+        if (!orderStatus.includes(status)) return response(false, 400, 'Invalid status.')
 
         const orderFilter = { _id, ...(vendorScope ? { 'products.vendor': vendorScope.vendorId } : {}) }
         const orderData = await OrderModel.findOne(orderFilter)
+        if (!orderData) return response(false, 404, 'Order not found.')
 
-        if (!orderData) {
-            return response(false, 404, 'Order not found.')
+        const previous = orderData.status
+        if (previous === status) {
+            return response(true, 200, 'Order already in that status.', orderData)
         }
 
         orderData.status = status
         await orderData.save()
 
-        return response(true, 200, 'Order status updated successfully.', orderData)
+        // notify the customer — don't block the response on mail delivery
+        if (orderData.email) {
+            sendMail(
+                `Order ${orderData.order_id} — ${String(status).replace('_', ' ')}`,
+                orderData.email,
+                orderStatusUpdate({
+                    order_id: orderData.order_id,
+                    name: orderData.name,
+                    status,
+                    orderDetailsUrl: `${process.env.NEXT_PUBLIC_BASE_URL}/order-details/${orderData.order_id}`,
+                })
+            ).catch(() => {})
+        }
 
+        return response(true, 200, 'Order status updated successfully.', orderData)
     } catch (error) {
         return catchError(error)
     }

@@ -7,6 +7,16 @@ import React from 'react'
 import { HiOutlineShoppingBag } from 'react-icons/hi2'
 import { LuChevronRight } from 'react-icons/lu'
 
+const STATUS_STYLE = {
+    awaiting_payment: 'bg-gray-100 text-gray-600',
+    pending: 'bg-blue-100 text-blue-700',
+    processing: 'bg-amber-100 text-amber-700',
+    shipped: 'bg-cyan-100 text-cyan-700',
+    delivered: 'bg-green-100 text-green-700',
+    cancelled: 'bg-red-100 text-red-700',
+    unverified: 'bg-orange-100 text-orange-700',
+}
+
 const Orders = () => {
     const { data: orderData, loading } = useFetch('/api/user-order')
     const orders = orderData?.data || []
@@ -51,10 +61,16 @@ const Orders = () => {
                                     </div>
                                     <div>
                                         <p className='text-sm font-semibold text-gray-800 font-mono'>{order.order_id}</p>
-                                        <p className='text-xs text-gray-400 mt-0.5'>{order.products.length} item{order.products.length !== 1 ? 's' : ''}</p>
+                                        <p className='text-xs text-gray-400 mt-0.5'>
+                                            {order.products.length} item{order.products.length !== 1 ? 's' : ''}
+                                            {order.createdAt && <> · {new Date(order.createdAt).toLocaleDateString()}</>}
+                                        </p>
                                     </div>
                                 </div>
                                 <div className='flex items-center gap-3'>
+                                    <span className={`text-[10px] font-semibold px-2 py-1 rounded-full capitalize ${STATUS_STYLE[order.status] || 'bg-gray-100 text-gray-600'}`}>
+                                        {String(order.status || '').replace('_', ' ')}
+                                    </span>
                                     <p className='text-sm font-bold text-gray-900'>{order.totalAmount.toLocaleString('en-IN', { style: 'currency', currency: 'INR' })}</p>
                                     <LuChevronRight size={16} className='text-gray-300 group-hover:text-primary transition-colors' />
                                 </div>
