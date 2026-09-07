@@ -51,7 +51,7 @@ const Testimonial = () => {
                     <div key={item._id} className='h-full px-1.5 pb-10'>
                         <Link
                             href={item.productSlug ? WEBSITE_PRODUCT_DETAILS(item.productSlug) : '#'}
-                            className='group flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md'
+                            className='group flex h-full flex-col overflow-hidden border border-black bg-white transition-all hover:shadow-md'
                         >
                             {/* Product photo — 4:3 on mobile, 16:9 on web */}
                             <div className='relative w-full aspect-[4/3] md:aspect-video overflow-hidden bg-gray-100'>

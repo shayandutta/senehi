@@ -5,7 +5,7 @@ import { WEBSITE_SHOP } from '@/routes/WebsiteRoute'
 const CTABanner = () => {
     return (
         <section className='px-6 lg:px-16 py-8'>
-            <div className='flex overflow-hidden bg-[#f5ede0]' style={{ minHeight: 240 }}>
+            <div className='flex overflow-hidden bg-[#f5ede0] border border-black' style={{ minHeight: 240 }}>
                 {/* Left: text */}
                 <div className='flex-1 px-8 py-10 flex flex-col justify-center'>
                     <p className='text-gray-800 text-xl sm:text-2xl font-light leading-snug'>

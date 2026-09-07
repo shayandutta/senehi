@@ -25,7 +25,7 @@ const AdvertisementBanner = async () => {
         <section className='px-6 lg:px-16 py-8'>
             <Link href={href} className='block w-full overflow-hidden'>
                 {/* mobile: fixed 4/3 box · desktop: fixed 100/27 wide box — any image is cover-fit, box never grows */}
-                <div className='relative w-full aspect-[4/3] sm:aspect-[100/27] bg-[#f5ede0]'>
+                <div className='relative w-full aspect-[4/3] sm:aspect-[100/27] bg-[#f5ede0] border border-black'>
                     <img
                         src={mobile || desktop}
                         alt='Advertisement'

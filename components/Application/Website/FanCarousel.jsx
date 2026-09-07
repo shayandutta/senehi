@@ -63,7 +63,7 @@ const FanCarousel = () => {
 
                     const card = (
                         <div style={{ position: 'absolute', bottom: 0, ...style, transition: 'all 0.5s cubic-bezier(0.4,0,0.2,1)' }}>
-                            <div className='relative overflow-hidden shadow-xl w-full h-full' style={{ borderRadius: 14 }}>
+                            <div className='relative overflow-hidden border border-black w-full h-full'>
                                 {img ? <img src={img} alt={item.name} className='w-full h-full object-cover object-top' /> : <div className='w-full h-full bg-gray-200' />}
                                 {isActive && (
                                     <div className='absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent pt-8 pb-3 px-3'>
@@ -77,7 +77,7 @@ const FanCarousel = () => {
 
                     return isActive ? (
                         <Link key={i} href={WEBSITE_PRODUCT_DETAILS(item.slug)} style={{ position: 'absolute', bottom: 0, ...style, transition: 'all 0.5s cubic-bezier(0.4,0,0.2,1)' }}>
-                            <div className='relative overflow-hidden shadow-xl w-full h-full' style={{ borderRadius: 14 }}>
+                            <div className='relative overflow-hidden border border-black w-full h-full'>
                                 {img ? <img src={img} alt={item.name} className='w-full h-full object-cover object-top' /> : <div className='w-full h-full bg-gray-200' />}
                                 <div className='absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent pt-8 pb-3 px-3'>
                                     <p className='text-white/70 text-[10px] text-center mb-0.5 tracking-widest uppercase'>Tap to Shop</p>
@@ -87,7 +87,7 @@ const FanCarousel = () => {
                         </Link>
                     ) : (
                         <div key={i} onClick={() => setActive(i)} style={{ position: 'absolute', bottom: 0, ...style, transition: 'all 0.5s cubic-bezier(0.4,0,0.2,1)', cursor: 'pointer' }}>
-                            <div className='relative overflow-hidden shadow-xl w-full h-full' style={{ borderRadius: 14 }}>
+                            <div className='relative overflow-hidden border border-black w-full h-full'>
                                 {img ? <img src={img} alt={item.name} className='w-full h-full object-cover object-top' /> : <div className='w-full h-full bg-gray-200' />}
                             </div>
                         </div>
@@ -135,7 +135,7 @@ const FanCarousel = () => {
                     }
 
                     const inner = (
-                        <div className='relative overflow-hidden shadow-2xl w-full h-full' style={{ borderRadius: 16 }}>
+                        <div className='relative overflow-hidden border border-black w-full h-full'>
                             {img ? <img src={img} alt={item.name} className='w-full h-full object-cover object-top' /> : <div className='w-full h-full bg-gray-200' />}
                             {isActive && (
                                 <div className='absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent pt-10 pb-4 px-4'>
