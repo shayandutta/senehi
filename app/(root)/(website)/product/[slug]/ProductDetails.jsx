@@ -250,8 +250,8 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
                         <div className="flex items-center gap-2 bg-gray-50  p-2.5">
                             <RiExchangeLine size={18} className="text-primary shrink-0" />
                             <div>
-                                <p className="text-xs font-bold text-gray-800">7-Day Exchange</p>
-                                <p className="text-[10px] text-gray-400">Damaged/wrong only</p>
+                                <p className="text-xs font-bold text-gray-800">All Sales Final</p>
+                                <p className="text-[10px] text-gray-400">No return / refund</p>
                             </div>
                         </div>
                         <div className="flex items-center gap-2 bg-gray-50  p-2.5">
@@ -396,30 +396,30 @@ const ProductDetails = ({ product, variant, colors, sizes, reviewCount }) => {
                             </AccordionContent>
                         </AccordionItem>
                         <AccordionItem value="return">
-                            <AccordionTrigger className="text-sm font-bold hover:no-underline">Exchange Policy</AccordionTrigger>
+                            <AccordionTrigger className="text-sm font-bold hover:no-underline">Exchange &amp; Refund Policy</AccordionTrigger>
                             <AccordionContent>
                                 <div className="bg-amber-50 border border-amber-200  p-4 mb-3">
-                                    <p className="text-sm font-bold text-amber-800 mb-1">⚠️ Exchange Policy — Please Read Carefully</p>
-                                    <p className="text-sm text-amber-700">We offer a <strong>7-day exchange</strong> policy from the date of delivery.</p>
+                                    <p className="text-sm font-bold text-amber-800 mb-1">⚠️ All sales are final — please read before ordering</p>
+                                    <p className="text-sm text-amber-700">We do <strong>not</strong> offer exchanges, returns or refunds on any order.</p>
                                 </div>
                                 <ul className="text-sm text-gray-600 space-y-2">
                                     <li className="flex items-start gap-2">
-                                        <span className="text-green-500 font-bold mt-0.5">✓</span>
-                                        <span>Exchange accepted for <strong>damaged products</strong> (manufacturing defect, torn fabric, broken embroidery)</span>
-                                    </li>
-                                    <li className="flex items-start gap-2">
-                                        <span className="text-green-500 font-bold mt-0.5">✓</span>
-                                        <span>Exchange accepted for <strong>wrong product</strong> delivered (different color, size, or style than ordered)</span>
+                                        <span className="text-red-500 font-bold mt-0.5">✗</span>
+                                        <span>No <strong>exchange</strong> for any reason once an order is placed</span>
                                     </li>
                                     <li className="flex items-start gap-2">
                                         <span className="text-red-500 font-bold mt-0.5">✗</span>
-                                        <span>Exchange <strong>not accepted</strong> for change of mind, size issues, or personal preference</span>
+                                        <span>No <strong>returns</strong> after purchase</span>
                                     </li>
                                     <li className="flex items-start gap-2">
                                         <span className="text-red-500 font-bold mt-0.5">✗</span>
-                                        <span>Items must be in <strong>original condition</strong> with all tags and packaging intact</span>
+                                        <span>No <strong>refunds</strong> — cash, store credit or otherwise</span>
                                     </li>
-                                    <li className="mt-2 text-xs text-gray-400">Contact us at <Link href="mailto:wearzofashion@gmail.com" className="text-primary hover:underline">wearzofashion@gmail.com</Link> within 7 days of delivery to initiate exchange.</li>
+                                    <li className="flex items-start gap-2">
+                                        <span className="text-gray-400 font-bold mt-0.5">•</span>
+                                        <span>Handloom items carry natural variation, and screen colours may differ from the actual product — this is not a defect</span>
+                                    </li>
+                                    <li className="mt-2 text-xs text-gray-400">If a package arrives visibly damaged in transit, email <Link href="mailto:support@senehi.shop" className="text-primary hover:underline">support@senehi.shop</Link> within 48 hours of delivery with the order number and photos. Reviewed at our discretion; any resolution is limited to a replacement of the same item.</li>
                                 </ul>
                             </AccordionContent>
                         </AccordionItem>
