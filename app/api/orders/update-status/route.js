@@ -6,6 +6,7 @@ import { sendMail } from "@/lib/sendMail";
 import { orderStatusUpdate } from "@/email/orderStatusUpdate";
 import { orderStatus } from "@/lib/utils";
 import OrderModel from "@/models/Order.model";
+import UserModel from "@/models/User.model";
 
 export async function PUT(request) {
     try {
@@ -32,11 +33,18 @@ export async function PUT(request) {
         orderData.status = status
         await orderData.save()
 
-        // notify the customer — don't block the response on mail delivery
-        if (orderData.email) {
+        // notify the customer at their current account email (the order's own
+        // email field is a snapshot and may be stale / mistyped)
+        let recipient = orderData.email
+        if (orderData.user) {
+            const u = await UserModel.findById(orderData.user).select('email').lean()
+            if (u?.email) recipient = u.email
+        }
+
+        if (recipient) {
             sendMail(
                 `Order ${orderData.order_id} — ${String(status).replace('_', ' ')}`,
-                orderData.email,
+                recipient,
                 orderStatusUpdate({
                     order_id: orderData.order_id,
                     name: orderData.name,
