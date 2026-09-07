@@ -36,7 +36,7 @@ const ProductCard = ({ product }) => {
                     src={img}
                     alt={product.name}
                     className='w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500'
-                    onError={e => { e.target.src = '/assets/images/img-placeholder.webp' }}
+                    onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = '/assets/images/img-placeholder.webp' }}
                 />
             </div>
 
