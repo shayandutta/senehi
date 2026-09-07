@@ -27,7 +27,7 @@ const Tile = ({ cat, img }) => {
                         src={img || PLACEHOLDER}
                         alt={cat.name}
                         className='w-full h-full object-cover group-hover:scale-105 transition-transform duration-500'
-                        onError={e => { e.target.src = PLACEHOLDER }}
+                        onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = PLACEHOLDER }}
                     />
                     <div className='absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/30 to-transparent' />
                 </div>
@@ -60,7 +60,7 @@ const MobileTile = ({ cat, img }) => (
                     src={img || PLACEHOLDER}
                     alt={cat.name}
                     className='w-full h-full object-cover group-hover:scale-105 transition-transform duration-500'
-                    onError={e => { e.target.src = PLACEHOLDER }}
+                    onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = PLACEHOLDER }}
                 />
             </div>
             <div className='absolute -bottom-4 left-1/2 -translate-x-1/2 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow border border-gray-100 z-10'>

@@ -12,14 +12,9 @@ const DEALS = [
     { name: 'Bell Metal Crafts', slug: 'bell-metal-crafts', discount: 'FLAT 27% OFF' },
 ]
 
-const FALLBACK_IMGS = [
-    'https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=500&h=650&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=500&h=650&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=500&h=650&fit=crop&q=80',
-    'https://images.unsplash.com/photo-1609862400820-a9cf1eeafc81?w=500&h=650&fit=crop&q=80',
-]
+const PLACEHOLDER = '/assets/images/img-placeholder.webp'
 
-const DealCard = ({ deal, fallbackImg }) => {
+const DealCard = ({ deal }) => {
     const { data } = useQuery({
         queryKey: ['deal-product', deal.slug],
         queryFn: async () => {
@@ -29,7 +24,7 @@ const DealCard = ({ deal, fallbackImg }) => {
         staleTime: 5 * 60 * 1000,
     })
 
-    const img = data?.media?.[0]?.secure_url || fallbackImg
+    const img = data?.media?.[0]?.secure_url || PLACEHOLDER
 
     return (
         <Link
@@ -41,7 +36,7 @@ const DealCard = ({ deal, fallbackImg }) => {
                 src={img}
                 alt={deal.name}
                 className='w-full h-full object-cover group-hover:scale-105 transition-transform duration-700'
-                onError={e => { e.target.src = fallbackImg }}
+                onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = PLACEHOLDER }}
             />
             {/* Gradient overlay */}
             <div className='absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent' />
@@ -65,8 +60,8 @@ const StealTheDeal = () => {
                 Steal the Deal
             </p>
             <div className='flex gap-4 px-4 lg:px-8 overflow-x-auto scrollbar-hide lg:overflow-visible'>
-                {DEALS.map((deal, i) => (
-                    <DealCard key={deal.slug} deal={deal} fallbackImg={FALLBACK_IMGS[i]} />
+                {DEALS.map((deal) => (
+                    <DealCard key={deal.slug} deal={deal} />
                 ))}
             </div>
         </section>

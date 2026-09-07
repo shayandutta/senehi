@@ -124,7 +124,7 @@ const SearchBar = ({ transparent, onMobileSearchOpen }) => {
                                         className='flex items-center gap-2.5 p-2 rounded-xl hover:bg-gray-50 transition-colors group'
                                     >
                                         <div className='w-10 h-10 rounded-lg overflow-hidden shrink-0'>
-                                            <img src={cat.img || CATEGORY_PLACEHOLDER} alt={cat.name} onError={e => { e.target.src = CATEGORY_PLACEHOLDER }} className='w-full h-full object-cover group-hover:scale-110 transition-transform duration-300' />
+                                            <img src={cat.img || CATEGORY_PLACEHOLDER} alt={cat.name} onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = CATEGORY_PLACEHOLDER }} className='w-full h-full object-cover group-hover:scale-110 transition-transform duration-300' />
                                         </div>
                                         <span className='text-[11px] font-medium text-gray-700 leading-tight'>{cat.name}</span>
                                     </Link>
@@ -348,7 +348,7 @@ const Header = () => {
                                     className='flex items-center gap-4 px-5 py-3.5 border-b border-gray-100 hover:bg-gray-50 transition-colors'
                                 >
                                     <div className='w-12 h-12 overflow-hidden shrink-0 bg-gray-100'>
-                                        <img src={cat.img || CATEGORY_PLACEHOLDER} alt={cat.name} onError={e => { e.target.src = CATEGORY_PLACEHOLDER }} className='w-full h-full object-cover' />
+                                        <img src={cat.img || CATEGORY_PLACEHOLDER} alt={cat.name} onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = CATEGORY_PLACEHOLDER }} className='w-full h-full object-cover' />
                                     </div>
                                     <span className='flex-1 text-[15px] font-medium text-gray-800'>{cat.name}</span>
                                     <LuChevronDown size={16} className='text-gray-400 -rotate-90 shrink-0' />
