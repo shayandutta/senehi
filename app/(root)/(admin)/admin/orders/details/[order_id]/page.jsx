@@ -86,6 +86,9 @@ const OrderDetails = ({ params }) => {
                         <div className="px-5 mb-5">
                             <div className="mb-5">
                                 <p><b>Order Id:</b> {orderData?.order_id}</p>
+                                {orderData?.vendors?.length > 0 &&
+                                    <p><b>Vendor{orderData.vendors.length > 1 ? 's' : ''}:</b> {orderData.vendors.map(v => v.storeName).filter(Boolean).join(', ')}</p>
+                                }
                                 <p><b>Transaction Id:</b> {orderData?.payment_id || '—'}</p>
                                 <p className="capitalize"><b>Fulfilment:</b> {orderData?.status}</p>
                                 <p className="flex items-center gap-2">
@@ -120,6 +123,7 @@ const OrderDetails = ({ params }) => {
                                                             <Link href={WEBSITE_PRODUCT_DETAILS(product?.productId?.slug)}>{product?.productId?.name}</Link>
                                                             <p>Color: {product?.variantId?.color}</p>
                                                             <p>Size: {product?.variantId?.size}</p>
+                                                            {product?.vendor?.storeName && <p className="text-sm text-muted-foreground">Vendor: {product.vendor.storeName}</p>}
                                                         </h4>
                                                     </div>
                                                 </div>

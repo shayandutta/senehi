@@ -77,6 +77,16 @@ export async function GET(request) {
             { $sort: Object.keys(sortQuery).length ? sortQuery : { createdAt: -1 } },
             { $skip: start },
             { $limit: size },
+            {
+                $lookup: {
+                    from: 'vendors',
+                    localField: 'products.vendor',
+                    foreignField: '_id',
+                    as: '_vendorDocs',
+                },
+            },
+            { $addFields: { vendors: { $setUnion: ['$_vendorDocs.storeName', []] } } },
+            { $project: { _vendorDocs: 0 } },
         ]
 
         // Execute query  
