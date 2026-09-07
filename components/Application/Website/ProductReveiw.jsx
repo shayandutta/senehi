@@ -108,15 +108,15 @@ const ProductReveiw = ({ productId }) => {
 
 
     return (
-        <div className="shadow border mb-20">
+        <div className="shadow border mb-10 sm:mb-20">
             <div className="p-3 bg-gray-50 border-b">
-                <h2 className="font-semibold text-2xl">Rating & Reviews</h2>
+                <h2 className="font-semibold text-lg sm:text-2xl">Rating & Reviews</h2>
             </div>
-            <div className="p-5">
+            <div className="p-3 sm:p-5">
                 <div className='flex justify-between flex-wrap items-center'>
                     <div className='md:w-1/2 w-full md:flex md:gap-10 md:mb-0 mb-5'>
                         <div className='md:w-[200px] w-full md:mb-0 mb-5'>
-                            <h4 className='text-center text-8xl font-semibold'>{reviewCount?.averageRating}</h4>
+                            <h4 className='text-center text-5xl sm:text-8xl font-semibold'>{reviewCount?.averageRating}</h4>
                             <div className='flex justify-center gap-2'>
                                 <IoStar />
                                 <IoStar />
@@ -125,7 +125,7 @@ const ProductReveiw = ({ productId }) => {
                                 <IoStar />
                             </div>
 
-                            <p className='text-center mt-3'>
+                            <p className='text-center mt-2 sm:mt-3 text-xs sm:text-base'>
                                 ({reviewCount?.totalReview} Rating & Reviews)
                             </p>
                         </div>
@@ -242,13 +242,13 @@ const ProductReveiw = ({ productId }) => {
                 }
 
 
-                <div className='mt-10 border-t pt-5'>
-                    <h5 className='text-xl font-semibold'>{data?.pages[0]?.totalReview || 0} Reviews</h5>
+                <div className='mt-6 sm:mt-10 border-t pt-4 sm:pt-5'>
+                    <h5 className='text-base sm:text-xl font-semibold'>{data?.pages[0]?.totalReview || 0} Reviews</h5>
 
-                    <div className='mt-10'>
+                    <div className='mt-4 sm:mt-10'>
                         {data && data.pages.map(page => (
                             page.reviews.map(review => (
-                                <div className='mb-5' key={review._id}>
+                                <div className='mb-3 sm:mb-5' key={review._id}>
                                     <ReviewList review={review} />
                                 </div>
                             ))
