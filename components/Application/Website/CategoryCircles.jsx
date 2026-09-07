@@ -22,7 +22,7 @@ const Tile = ({ cat, img }) => {
     return (
         <Link href={`/category/${cat.slug}`} className='group flex flex-col items-center gap-2'>
             <div className='relative w-full' style={{ paddingBottom: '100%' }}>
-                <div className='absolute inset-0 rounded-xl overflow-hidden shadow-sm group-hover:shadow-md transition-shadow duration-300'>
+                <div className='absolute inset-0 border border-black overflow-hidden hover:shadow-md transition-all duration-300'>
                     <img
                         src={img || PLACEHOLDER}
                         alt={cat.name}
@@ -31,7 +31,7 @@ const Tile = ({ cat, img }) => {
                     />
                     <div className='absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/30 to-transparent' />
                 </div>
-                <div className='absolute -bottom-4 left-1/2 -translate-x-1/2 w-9 h-9 bg-white rounded-full flex items-center justify-center shadow-md border border-gray-100 z-10'>
+                <div className='absolute -bottom-4 left-1/2 -translate-x-1/2 w-9 h-9 bg-white border border-black flex items-center justify-center z-10'>
                     <Icon size={17} style={{ color: '#C9A543' }} />
                 </div>
             </div>
@@ -55,7 +55,7 @@ const MobileTile = ({ cat, img }) => (
         style={{ width: 110 }}
     >
         <div className='relative' style={{ width: 110, paddingBottom: 110 }}>
-            <div className='absolute inset-0 rounded-xl overflow-hidden shadow-sm'>
+            <div className='absolute inset-0 border border-black overflow-hidden'>
                 <img
                     src={img || PLACEHOLDER}
                     alt={cat.name}
@@ -63,7 +63,7 @@ const MobileTile = ({ cat, img }) => (
                     onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = PLACEHOLDER }}
                 />
             </div>
-            <div className='absolute -bottom-4 left-1/2 -translate-x-1/2 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow border border-gray-100 z-10'>
+            <div className='absolute -bottom-4 left-1/2 -translate-x-1/2 w-8 h-8 bg-white border border-black flex items-center justify-center z-10'>
                 <cat.Icon size={14} style={{ color: '#C9A543' }} />
             </div>
         </div>

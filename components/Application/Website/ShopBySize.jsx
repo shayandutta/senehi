@@ -29,7 +29,7 @@ const ProductCard = ({ product }) => {
     return (
         <Link
             href={WEBSITE_PRODUCT_DETAILS(product.slug)}
-            className='group relative overflow-hidden rounded-xl block shadow-sm hover:shadow-md transition-shadow duration-300'
+            className='group relative overflow-hidden border border-black block hover:shadow-md transition-all duration-300'
         >
             <div className='aspect-[3/4] w-full overflow-hidden'>
                 <img

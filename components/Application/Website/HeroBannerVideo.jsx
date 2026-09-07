@@ -45,7 +45,7 @@ const BannerSlider = ({ slides, mobile, aspectClass }) => {
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
         >
-            <div className={`relative overflow-hidden rounded-xl bg-gray-100 ${aspectClass}`}>
+            <div className={`relative overflow-hidden border border-black bg-gray-100 ${aspectClass}`}>
                 {slides.map((sl, i) => (
                     <img
                         key={i}

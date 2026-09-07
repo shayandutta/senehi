@@ -29,7 +29,7 @@ const DealCard = ({ deal }) => {
     return (
         <Link
             href={`${WEBSITE_SHOP}?category=${deal.slug}`}
-            className='relative overflow-hidden group shrink-0 w-[42vw] sm:w-56 lg:flex-1 shadow-sm hover:shadow-lg transition-shadow duration-300 rounded-xl'
+            className='relative overflow-hidden group shrink-0 w-[42vw] sm:w-56 lg:flex-1 border border-black hover:shadow-md transition-all duration-300'
             style={{ aspectRatio: '3/4' }}
         >
             <img
