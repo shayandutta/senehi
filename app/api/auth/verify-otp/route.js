@@ -21,21 +21,24 @@ export async function POST(request) {
 
         const { email, otp } = validatedData.data
 
-        const getOtpData = await OTPModel.findOne({ email, otp })
+        const [getOtpData, getUser] = await Promise.all([
+            OTPModel.findOne({ email, otp }),
+            UserModel.findOne({ deletedAt: null, email }),
+        ])
+
         if (!getOtpData) {
             return response(false, 404, 'Invalid or expired otp.')
         }
-
-        const getUser = await UserModel.findOne({ deletedAt: null, email })
         if (!getUser) {
             return response(false, 404, 'User not found.')
         }
 
-        // otp verified — this doubles as email verification for a freshly registered account
-        if (!getUser.isEmailVerified) {
-            getUser.isEmailVerified = true
-            await getUser.save()
-        }
+        // otp verified — this doubles as email verification for a freshly registered account,
+        // and the otp row is single-use. Neither needs to block the response.
+        const cleanup = Promise.all([
+            getUser.isEmailVerified ? null : UserModel.updateOne({ _id: getUser._id }, { $set: { isEmailVerified: true } }),
+            OTPModel.deleteOne({ _id: getOtpData._id }),
+        ]).catch(() => {})
 
         const loggedInUserData = {
             _id: getUser._id.toString(),
@@ -83,8 +86,7 @@ export async function POST(request) {
             maxAge: 60 * 60 * 24 * 7,
         })
 
-        // remove otp after validation  
-        await getOtpData.deleteOne()
+        await cleanup
 
         return response(true, 200, 'Login successfull.', loggedInUserData)
 
