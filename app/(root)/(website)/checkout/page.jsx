@@ -178,7 +178,16 @@ const Checkout = () => {
                 sellingPrice: cartItem.sellingPrice,
             }))
 
-            const { data: orderIdData } = await axios.post('/api/payment/get-order-id', { amount: totalAmount })
+            // creates the razorpay order AND a draft order in our DB, so the
+            // webhook can still confirm it if this browser dies after paying
+            const { data: orderIdData } = await axios.post('/api/payment/get-order-id', {
+                ...formData,
+                products,
+                subtotal,
+                discount,
+                couponDiscountAmount,
+                totalAmount,
+            })
             if (!orderIdData.success) throw new Error(orderIdData.message)
 
             const razorpayOrderId = orderIdData.data
@@ -193,13 +202,9 @@ const Checkout = () => {
                 handler: async (razorpayResponse) => {
                     try {
                         const { data: saveData } = await axios.post('/api/payment/save-order', {
-                            ...formData,
-                            ...razorpayResponse,
-                            products,
-                            subtotal,
-                            discount,
-                            couponDiscountAmount,
-                            totalAmount,
+                            razorpay_payment_id: razorpayResponse.razorpay_payment_id,
+                            razorpay_order_id: razorpayResponse.razorpay_order_id,
+                            razorpay_signature: razorpayResponse.razorpay_signature,
                         })
                         if (!saveData.success) throw new Error(saveData.message)
                         showToast('success', 'Order placed successfully!')

@@ -79,12 +79,16 @@ const orderSchema = new mongoose.Schema({
         default: 'pending'
     },
     payment_id: {
+        // empty while an order is still awaiting_payment; filled on capture
         type: String,
-        required: true
+        default: ''
     },
     order_id: {
+        // razorpay/payu order id — unique so webhook + client callback
+        // can't create duplicates
         type: String,
-        required: true
+        required: true,
+        unique: true
     },
     deletedAt: {
         type: Date,
