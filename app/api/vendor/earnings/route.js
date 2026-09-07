@@ -16,7 +16,7 @@ export async function GET() {
 
         const [earningsResult, paidOutResult, pendingPayout] = await Promise.all([
             OrderModel.aggregate([
-                { $match: { deletedAt: null, paymentStatus: 'paid' } },
+                { $match: { deletedAt: null, status: { $in: ['pending', 'processing', 'shipped', 'delivered'] } } },
                 { $unwind: '$products' },
                 { $match: { 'products.vendor': vendorScope.vendorId } },
                 {
