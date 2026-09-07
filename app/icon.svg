@@ -1,0 +1,55 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Senehi">
+  <defs>
+    <radialGradient id="weave" cx="50%" cy="42%" r="62%">
+      <stop offset="0%" stop-color="#e8c88a"/>
+      <stop offset="55%" stop-color="#cda45c"/>
+      <stop offset="100%" stop-color="#a97f37"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c0473a"/>
+      <stop offset="100%" stop-color="#8f2f27"/>
+    </linearGradient>
+  </defs>
+
+  <!-- brand ground -->
+  <rect width="64" height="64" rx="14" fill="#1a0d04"/>
+
+  <!-- japi: woven disc -->
+  <g transform="translate(32 33)">
+    <circle r="24" fill="url(#rim)"/>
+    <circle r="21" fill="url(#weave)"/>
+
+    <!-- concentric weave rings -->
+    <g fill="none" stroke="#8a6428" stroke-width="1" opacity="0.55">
+      <circle r="17"/>
+      <circle r="12.5"/>
+      <circle r="8"/>
+    </g>
+
+    <!-- radial weave spokes -->
+    <g stroke="#8a6428" stroke-width="0.9" opacity="0.4">
+      <line x1="0" y1="-21" x2="0" y2="21"/>
+      <line x1="-21" y1="0" x2="21" y2="0"/>
+      <line x1="-14.8" y1="-14.8" x2="14.8" y2="14.8"/>
+      <line x1="14.8" y1="-14.8" x2="-14.8" y2="14.8"/>
+    </g>
+
+    <!-- eight-point motif -->
+    <g fill="#3a2417">
+      <path d="M0 -19 L4.5 -6 L0 -3 L-4.5 -6 Z"/>
+      <path d="M0 19 L4.5 6 L0 3 L-4.5 6 Z"/>
+      <path d="M-19 0 L-6 4.5 L-3 0 L-6 -4.5 Z"/>
+      <path d="M19 0 L6 4.5 L3 0 L6 -4.5 Z"/>
+    </g>
+    <g fill="#b23b2f">
+      <path d="M-13.4 -13.4 L-4 -7 L-7 -4 Z"/>
+      <path d="M13.4 -13.4 L4 -7 L7 -4 Z"/>
+      <path d="M-13.4 13.4 L-4 7 L-7 4 Z"/>
+      <path d="M13.4 13.4 L4 7 L7 4 Z"/>
+    </g>
+
+    <!-- centre boss -->
+    <circle r="4.2" fill="#5a3a1f"/>
+    <circle r="2" fill="#e8c88a"/>
+  </g>
+</svg>
