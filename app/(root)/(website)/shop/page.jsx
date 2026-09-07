@@ -60,21 +60,21 @@ const Shop = () => {
 
             <div className='lg:px-32 px-4 py-8'>
                 {/* Header row */}
-                <div className='flex justify-between items-center mb-6'>
+                <div className='flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 mb-6'>
                     <div>
                         {searchQuery ? (
                             <>
-                                <h1 className='text-2xl font-light'>
+                                <h1 className='text-base sm:text-2xl font-light'>
                                     Results for <span className='font-bold'>&ldquo;{searchQuery}&rdquo;</span>
                                 </h1>
-                                <p className='text-sm text-gray-500 mt-1'>{allProducts.length} products found</p>
+                                <p className='text-xs sm:text-sm text-gray-500 mt-1'>{allProducts.length} products found</p>
                             </>
                         ) : (
                             <>
-                                <h1 className='text-2xl font-light'>
+                                <h1 className='text-base sm:text-2xl font-light'>
                                     Our <span className='font-semibold'>Collection</span>
                                 </h1>
-                                <p className='text-sm text-gray-500 mt-1'>{allProducts.length} products found</p>
+                                <p className='text-xs sm:text-sm text-gray-500 mt-1'>{allProducts.length} products found</p>
                             </>
                         )}
                     </div>
@@ -87,7 +87,7 @@ const Shop = () => {
                             Filter
                         </button>
                         <Select value={sorting} onValueChange={setSorting}>
-                            <SelectTrigger className='w-[160px] bg-white text-sm'>
+                            <SelectTrigger className='w-[130px] sm:w-[160px] bg-white text-xs sm:text-sm'>
                                 <SelectValue placeholder='Default Sorting' />
                             </SelectTrigger>
                             <SelectContent>
