@@ -17,6 +17,7 @@ const BannerSlider = ({ slides, mobile, aspectClass }) => {
     const [active, setActive] = useState(0)
     const [transitioning, setTransitioning] = useState(false)
     const touchStartX = React.useRef(null)
+    const ready = Array.isArray(slides) && slides.length > 0
 
     const goTo = useCallback((idx) => {
         if (transitioning) return
@@ -35,18 +36,19 @@ const BannerSlider = ({ slides, mobile, aspectClass }) => {
     }
 
     useEffect(() => {
+        if (!ready) return
         const t = setInterval(() => goTo((active + 1) % slides.length), 5000)
         return () => clearInterval(t)
-    }, [active, goTo, slides.length])
+    }, [active, goTo, slides, ready])
 
     return (
         <section
             className={`relative bg-white px-4 lg:px-8 pt-10 ${mobile ? 'block md:hidden' : 'hidden md:block'}`}
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
+            onTouchStart={ready ? handleTouchStart : undefined}
+            onTouchEnd={ready ? handleTouchEnd : undefined}
         >
             <div className={`relative overflow-hidden border border-black bg-gray-100 ${aspectClass}`}>
-                {slides.map((sl, i) => (
+                {!ready ? null : slides.map((sl, i) => (
                     <img
                         key={i}
                         src={sl}
@@ -57,7 +59,7 @@ const BannerSlider = ({ slides, mobile, aspectClass }) => {
                     />
                 ))}
                 <div className='absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-2 z-10'>
-                    {slides.map((_, i) => (
+                    {(ready ? slides : []).map((_, i) => (
                         <button
                             key={i}
                             onClick={() => goTo(i)}
@@ -72,12 +74,17 @@ const BannerSlider = ({ slides, mobile, aspectClass }) => {
 }
 
 const HeroBannerVideo = () => {
-    const [desktopSlides, setDesktopSlides] = useState(STATIC_DESKTOP)
-    const [mobileSlides, setMobileSlides] = useState(STATIC_MOBILE)
+    // null until /api/banner resolves — avoids flashing the previous/static images
+    const [desktopSlides, setDesktopSlides] = useState(null)
+    const [mobileSlides, setMobileSlides] = useState(null)
 
     useEffect(() => {
         axios.get('/api/banner').then(res => {
-            if (!res.data.success) return
+            if (!res.data.success) {
+                setDesktopSlides(STATIC_DESKTOP)
+                setMobileSlides(STATIC_MOBILE)
+                return
+            }
             const bySlot = {}
             res.data.data.forEach(b => { bySlot[b.slot] = b })
 
@@ -86,7 +93,10 @@ const HeroBannerVideo = () => {
 
             setDesktopSlides(desktop)
             setMobileSlides(mobile)
-        }).catch(() => {})
+        }).catch(() => {
+            setDesktopSlides(STATIC_DESKTOP)
+            setMobileSlides(STATIC_MOBILE)
+        })
     }, [])
 
     return (
