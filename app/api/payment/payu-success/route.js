@@ -38,6 +38,7 @@ export async function POST(request) {
             await OrderModel.findByIdAndUpdate(mongoOrderId, {
                 payment_id: data.mihpayid || data.payuMoneyId || data.txnid,
                 status: paymentSuccess ? 'pending' : 'unverified',
+                paymentStatus: paymentSuccess ? 'paid' : 'failed',
             })
         }
 

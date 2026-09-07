@@ -27,7 +27,7 @@ export async function POST(request) {
         const result = await confirmOrder({
             order_id: razorpay_order_id,
             payment_id: razorpay_payment_id,
-            verified,
+            paymentStatus: verified ? 'paid' : 'failed',
         })
 
         if (!result.ok) {

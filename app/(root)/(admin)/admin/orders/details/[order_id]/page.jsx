@@ -86,8 +86,19 @@ const OrderDetails = ({ params }) => {
                         <div className="px-5 mb-5">
                             <div className="mb-5">
                                 <p><b>Order Id:</b> {orderData?.order_id}</p>
-                                <p><b>Transaction Id:</b> {orderData?.payment_id}</p>
-                                <p className="capitalize"><b>Status:</b> {orderData?.status}</p>
+                                <p><b>Transaction Id:</b> {orderData?.payment_id || '—'}</p>
+                                <p className="capitalize"><b>Fulfilment:</b> {orderData?.status}</p>
+                                <p className="flex items-center gap-2">
+                                    <b>Payment:</b>
+                                    <span className={`text-xs font-semibold px-2 py-0.5 rounded-full capitalize ${
+                                        orderData?.paymentStatus === 'paid' ? 'bg-green-100 text-green-700'
+                                        : orderData?.paymentStatus === 'failed' ? 'bg-red-100 text-red-700'
+                                        : orderData?.paymentStatus === 'refunded' ? 'bg-amber-100 text-amber-700'
+                                        : 'bg-gray-100 text-gray-600'
+                                    }`}>
+                                        {orderData?.paymentStatus || 'pending'}
+                                    </span>
+                                </p>
                             </div>
                             <table className="w-full border">
                                 <thead className="border-b bg-gray-50 dark:bg-card md:table-header-group hidden">
