@@ -1,25 +1,30 @@
+'use client'
+import React, { useEffect, useState } from 'react'
 import Link from 'next/link'
 import axios from 'axios'
 import CTABanner from './CTABanner'
 
 // Homepage advertisement slot (below "Steal the Deal").
 // Image is uploaded by the superadmin from Banners → Advertisement.
-// Falls back to the built-in CTA block until an image is set.
-const AdvertisementBanner = async () => {
-    let ad = null
-    try {
-        const { data } = await axios.get(`${process.env.NEXT_PUBLIC_API_BASE_URL}/ad-banner`, { timeout: 8000 })
-        if (data?.success) ad = data.data
-    } catch (_) {
-        // ignore — fall through to fallback
-    }
+// Shows the built-in CTA block until an image is set.
+const AdvertisementBanner = () => {
+    const [ad, setAd] = useState(undefined) // undefined = loading, null = none
 
-    const desktop = ad?.desktop?.secure_url
-    const mobile = ad?.mobile?.secure_url
+    useEffect(() => {
+        axios.get('/api/ad-banner')
+            .then(res => {
+                const d = res.data?.success ? res.data.data : null
+                setAd(d && (d.desktop?.secure_url || d.mobile?.secure_url) ? d : null)
+            })
+            .catch(() => setAd(null))
+    }, [])
 
-    if (!desktop && !mobile) return <CTABanner />
+    if (ad === undefined) return null
+    if (ad === null) return <CTABanner />
 
-    const href = ad?.href || '/shop'
+    const desktop = ad.desktop?.secure_url
+    const mobile = ad.mobile?.secure_url
+    const href = ad.href || '/shop'
 
     return (
         <section className='px-6 lg:px-16 py-8'>
