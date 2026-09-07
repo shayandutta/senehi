@@ -2,8 +2,9 @@ import crypto from 'crypto'
 import { NextResponse } from 'next/server'
 import { connectDB } from '@/lib/databaseConnection'
 import OrderModel from '@/models/Order.model'
+import UserModel from '@/models/User.model'
 import { sendMail } from '@/lib/sendMail'
-import { orderNotification } from '@/email/orderNotification'
+import { orderConfirmation } from '@/email/orderConfirmation'
 
 function verifyResponseHash(data, salt) {
     // Reverse of request hash (17 elements, 16 pipes):
@@ -42,13 +43,28 @@ export async function POST(request) {
 
         if (paymentSuccess) {
             try {
-                const mailData = {
-                    order_id: data.txnid,
-                    orderDetailsUrl: `${base}/order-details/${mongoOrderId}`,
-                }
-                const order = await OrderModel.findById(mongoOrderId)
+                const order = await OrderModel.findById(mongoOrderId).lean()
                 if (order) {
-                    await sendMail('Order placed successfully.', order.email, orderNotification(mailData))
+                    const recipient = order.user
+                        ? (await UserModel.findById(order.user).select('email').lean())?.email || order.email
+                        : order.email
+                    await sendMail(
+                        `Order confirmed — ${order.order_id}`,
+                        recipient,
+                        orderConfirmation({
+                            order_id: order.order_id,
+                            payment_id: order.payment_id,
+                            name: order.name,
+                            phone: order.phone,
+                            address: [order.ordernote, [order.city, order.state, order.pincode].filter(Boolean).join(', ')].filter(Boolean).join(' — '),
+                            items: (order.products || []).map(p => ({ name: p.name, qty: p.qty, sellingPrice: p.sellingPrice })),
+                            subtotal: order.subtotal,
+                            discount: order.discount,
+                            couponDiscountAmount: order.couponDiscountAmount,
+                            totalAmount: order.totalAmount,
+                            orderDetailsUrl: `${base}/order-details/${order.order_id}`,
+                        })
+                    )
                 }
             } catch (_) {}
 

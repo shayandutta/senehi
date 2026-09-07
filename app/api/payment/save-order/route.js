@@ -6,6 +6,7 @@ import { zSchema } from "@/lib/zodSchema";
 import OrderModel from "@/models/Order.model";
 import ProductModel from "@/models/Product.model";
 import VendorModel from "@/models/Vendor.model";
+import UserModel from "@/models/User.model";
 import { validatePaymentVerification } from "razorpay/dist/utils/razorpay-utils";
 import { z } from "zod";
 
@@ -111,9 +112,13 @@ export async function POST(request) {
                 [validatedData.city, validatedData.state, validatedData.pincode].filter(Boolean).join(', '),
             ].filter(Boolean).join(' — ')
 
+            const recipient = validatedData.userId
+                ? (await UserModel.findById(validatedData.userId).select('email').lean())?.email || validatedData.email
+                : validatedData.email
+
             await sendMail(
                 `Order confirmed — ${validatedData.razorpay_order_id}`,
-                validatedData.email,
+                recipient,
                 orderConfirmation({
                     order_id: validatedData.razorpay_order_id,
                     payment_id: validatedData.razorpay_payment_id,

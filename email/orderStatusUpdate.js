@@ -1,31 +1,36 @@
+import { emailShell, button, emailBrand } from './layout.js'
+
 const COPY = {
-    pending: { title: 'Order confirmed', line: 'We have received your order and it is being prepared.' },
-    processing: { title: 'Order is being processed', line: 'The seller is packing your order.' },
-    shipped: { title: 'Order shipped', line: 'Your order is on its way.' },
-    delivered: { title: 'Order delivered', line: 'Your order has been delivered. We hope you love it!' },
-    cancelled: { title: 'Order cancelled', line: 'Your order has been cancelled. Any payment will be refunded per our policy.' },
-    unverified: { title: 'Payment needs verification', line: 'We could not verify the payment for this order yet.' },
-    awaiting_payment: { title: 'Awaiting payment', line: 'Your order is waiting for payment to complete.' },
+    awaiting_payment: { h: 'Awaiting payment', l: 'Your order is waiting for the payment to complete.' },
+    pending: { h: 'Order confirmed', l: 'We have received your order and it is being prepared for dispatch.' },
+    processing: { h: 'Order is being packed', l: 'The seller is carefully packing your order.' },
+    shipped: { h: 'Your order has shipped', l: 'Your order is on its way to you.' },
+    delivered: { h: 'Order delivered', l: 'Your order has been delivered. We hope you love it — do share a review!' },
+    cancelled: { h: 'Order cancelled', l: 'Your order has been cancelled. Any payment made will be refunded as per our policy.' },
+    unverified: { h: 'Payment needs verification', l: 'We could not verify the payment for this order yet. Our team is looking into it.' },
 }
 
 // data: { order_id, name, status, orderDetailsUrl }
 export const orderStatusUpdate = (data) => {
-    const c = COPY[data.status] || { title: `Order ${data.status}`, line: `Your order status changed to "${data.status}".` }
-    return `
-<div style="font-family:Arial,Helvetica,sans-serif;max-width:560px;margin:0 auto;padding:24px;background:#fff">
-    <h1 style="font-size:20px;color:#111;margin:0 0 6px">${c.title}</h1>
-    <p style="font-size:14px;color:#555;margin:0 0 4px">Hi ${data.name || 'there'},</p>
-    <p style="font-size:14px;color:#555;margin:0 0 18px">${c.line}</p>
+    const B = emailBrand
+    const c = COPY[data.status] || { h: `Order ${data.status}`, l: `Your order status has changed to "${data.status}".` }
+    const pretty = String(data.status).replace('_', ' ')
 
-    <div style="border:1px solid #eee;border-radius:8px;padding:14px;margin-bottom:20px">
-        <p style="font-size:13px;color:#999;margin:0 0 4px">Order</p>
-        <p style="font-size:15px;color:#111;font-weight:700;margin:0">${data.order_id}</p>
-        <p style="font-size:13px;color:#999;margin:10px 0 4px">Status</p>
-        <p style="font-size:15px;color:#111;font-weight:700;margin:0;text-transform:capitalize">${String(data.status).replace('_', ' ')}</p>
-    </div>
+    const body = `
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid ${B.line};border-radius:8px">
+        <tr><td style="padding:16px 18px">
+          <p style="margin:0 0 4px;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:${B.muted}">Order</p>
+          <p style="margin:0 0 12px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;color:${B.ink}">${data.order_id}</p>
+          <p style="margin:0 0 4px;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:${B.muted}">Current status</p>
+          <p style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;color:${B.gold};text-transform:capitalize">${pretty}</p>
+        </td></tr>
+      </table>`
 
-    <a href="${data.orderDetailsUrl}" style="display:inline-block;background:#111;color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:12px 28px;border-radius:6px">View order</a>
-
-    <p style="font-size:12px;color:#aaa;margin-top:28px">Senehi</p>
-</div>`
+    return emailShell({
+        preheader: `Order ${data.order_id} — ${pretty}`,
+        heading: c.h,
+        intro: `Hi ${data.name || 'there'}, ${c.l}`,
+        body,
+        cta: button('View order', data.orderDetailsUrl),
+    })
 }
